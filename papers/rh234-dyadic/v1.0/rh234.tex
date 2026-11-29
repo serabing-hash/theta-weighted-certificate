@@ -1,0 +1,653 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{pdftex.map}{}{\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rad}{rad}
+\title{One-sided deviations on dyadic prime intervals:\\
+sparse-window criteria and limits of factorial covers}
+\author{Jongmin Choi\\{\small\href{https://orcid.org/0009-0008-7448-514X}{ORCID: 0009-0008-7448-514X}}}
+\date{Preprint, version 1.0}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the signed error in the Chebyshev mass of $(Y/2,Y]$. A finite
+odd M\"obius inversion removes the linear main term exactly, leaving
+a large-divisor sum up to $O(\sqrt Y\log Y)$. A gamma-localized comparison
+of real and complex Taylor coefficients yields a criterion for the
+Riemann hypothesis using one-sided counts at square arguments.
+Exact integer identities explain why short-shift averaging does not
+simplify a related gcd estimate. A verified critical-line zero
+then bounds the excess cost of two classes of factorial covers.
+The arithmetic upper bound required by the criterion is not established here.
+\end{abstract}
+
+\section{Scope and notation}
+Let $\Lambda$ be the von Mangoldt function, $\psi(Y)=\sum_{n\le Y}\Lambda(n)$,
+and put
+\[
+ G(Y)=\psi(Y)-\psi(Y/2)-Y/2,\qquad B=\sup_{0<\Re\rho<1,\ \zeta(\rho)=0}\Re\rho .
+\]
+Summatory functions are right-continuous. A criterion below is a logical
+equivalence, not a proof of its difficult direction. The obstructions
+in Sections~\ref{gcd}--\ref{covers} apply to specified methods and do
+not supply a counterexample concerning the location of zeta zeros.
+The proofs do not require that the supremum $B$ be attained.
+
+\section{Exact removal of the linear main term}
+Write $\sum^*$ for a sum over odd positive integers.
+Let $F(X)=\log(\lfloor X\rfloor!)$, $Tf(X)=f(X/2)$, and define
+\[
+ \begin{gathered}
+ K=(1-T)^2F,\qquad C(X)=\sum_{d\le X}^*1,\qquad h(X)=\sum_{d\le X}^*d^{-1},\\
+ c=\tfrac12(\log2-1-\gamma),\qquad R(X)=K(X)-\tfrac X2h(X)-cC(X).
+ \end{gathered}
+\]
+where $\gamma$ is Euler's constant and $0!=1$.
+\begin{proposition}\label{mob}
+For real $Y\ge1$,
+\[
+ \begin{gathered}
+ G(Y)=c+\sum_{m\le Y}^*\mu(m)R(Y/m),\\
+ W(Y):=\sum_{\sqrt Y<m\le Y}^*\mu(m)R(Y/m)
+       =G(Y)+O(\sqrt Y\log(2Y)).
+ \end{gathered}
+\]
+\end{proposition}
+\begin{proof}
+The divisor identity for $\log n$ gives $F(Y)=\sum_{k\le Y}\psi(Y/k)$.
+Convolving this sum with the odd M\"obius function selects just powers
+of $2$, since the sum of $\mu$ over the odd divisors of an integer is
+$1$ exactly when its odd part is $1$. Applying $(1-T)^2$ gives
+$\sum_{m\le Y}^*\mu(m)K(Y/m)=\psi(Y)-\psi(Y/2)$.
+The same divisor cancellation gives
+\[
+ \sum^*_{m\le Y}\mu(m)C(Y/m)=1,\qquad
+ \sum^*_{m\le Y}\mu(m)h(Y/m)/m=1.
+\]
+Thus the subtraction of $Y/2$ is exact, even at jump points.
+Stirling's formula, first for the floor and then using the derivative
+of $x\log x-x$ to remove the floor, gives
+\[
+ K(X)=\tfrac X4\log X+(\tfrac12\log2-\tfrac14)X+O(\log(2X)).
+\]
+Also $C(X)=X/2+O(1)$ and
+$h(X)=\tfrac12(\log X+\gamma+\log2)+O(X^{-1})$ by subtracting the even
+terms from the harmonic sum. Thus $R(X)=O(\log(2X))$ for $X\ge1$.
+The cost of deleting $m\le\sqrt Y$ is $O(\sqrt Y\log(2Y))$.
+\end{proof}
+
+\subsection{The role of the dyadic cutoff}
+Write $u=\lfloor Y/m\rfloor$. When $u$ is held fixed, the three
+factorial arguments in $K(Y/m)$ are $u$, $\lfloor u/2\rfloor$,
+and $\lfloor u/4\rfloor$, while $h(Y/m)=h(u)$ and $C(Y/m)=C(u)$.
+Consequently
+\begin{equation}\label{eq:localweight}
+ R(Y/m)=R(u)-\frac{h(u)}2(Y/m-u).
+\end{equation}
+This identity keeps the signed correction explicit. For example, let
+$M(v)=\sum_{m\le v}^{*}\mu(m)$ and
+$A(v)=\sum_{m\le v}^{*}\mu(m)/m$. On an interval $(l,r]$ of
+indices with constant $u$, the contribution is exactly
+\[
+ R(u)\bigl(M(r)-M(l)\bigr)
+ -\frac{h(u)}2\bigl(Y(A(r)-A(l))-u(M(r)-M(l))\bigr).
+\]
+The expression in the second parentheses is one weighted signed sum,
+with weights in $[0,1)$ before multiplication by $h(u)/2$.
+Treating the two terms in those parentheses as unrelated discards
+their algebraic cancellation. Even when this cancellation is retained,
+Proposition~\ref{mob} gives no power saving for the large indices.
+
+The comparison with $\vartheta(Y)=\sum_{p\le Y}\log p$ does not hide
+the obstruction in prime powers. For $Y\ge 2$,
+\[
+ 0\le\psi(Y)-\vartheta(Y)
+ =\sum_{2\le j\le \log Y/\log 2}\vartheta(Y^{1/j})
+ \ll \sqrt{Y}+Y^{1/3}\log(2Y)\ll\sqrt{Y}.
+\]
+Here the elementary Chebyshev estimate is enough.
+Thus replacing both Chebyshev masses in $G$ by prime-only masses
+changes the answer by $O(\sqrt{Y})$. At any fixed $b>1/2$,
+one may transfer threshold tests between these quantities by allowing
+an arbitrarily small fixed separation between the exponents.
+
+\section{Gamma localization and square samples}\label{density}
+Set $f(t)=e^{-t}W(e^t)$ for $t\ge0$ and $[u]_+=\max(u,0)$.
+\begin{theorem}\label{rate}
+Fix $\delta>0$ and $0<a<1/2$. If $B>1-a$, then for either sign
+$s\in\{-1,1\}$,
+\[
+ J_s(H)=\int_H^{(1+\delta)H}e^{at}[sf(t)]_+\,dt,\qquad
+ \lim_{H\to\infty}H^{-1}\log J_s(H)=(1+\delta)(B+a-1).
+\]
+\end{theorem}
+\begin{proof}
+The Chebyshev bound gives $f=O(1)$. Its Laplace transform $\mathcal L(z)$
+differs, by a function holomorphic in $\Re z>-1/2$ (Proposition~\ref{mob}),
+from
+\[
+ -\frac{1-2^{-u}}{u}\frac{\zeta'(u)}{\zeta(u)}
+ -\frac{1}{2(u-1)},\qquad u=z+1.
+\]
+For $\Re u>1$ this follows by integrating each $\Lambda(n)$ term from
+$Y=n$ and $Y=2n$, respectively, and using the classical Dirichlet series
+for $-\zeta'/\zeta$ \cite{dlmf}. The pole at $u=1$ cancels.
+The remaining poles in $\Re z>-1/2$ are simple, with residues
+$-m_\rho(1-2^{-\rho})/\rho\ne0$ at $z=\rho-1$.
+There are no real poles there.
+
+Fix a zero with $\Re\rho=\beta>1-a$. For a large positive real center
+$\sigma$, the nearest pole has distance
+$r\le \sigma+1-\beta+O_\rho(\sigma^{-1})<\sigma+a$,
+by comparison with this zero. Move the center vertically to the
+nearest pole's height. The distance decreases strictly since that pole
+is not real. A slight height perturbation makes the nearest pole unique
+at distance $d<r$. Indeed, the relevant disk lies compactly in
+$\Re z>-1/2$ and only finitely many poles compete locally; equal
+distances occur at isolated heights because all poles are to the left
+of the center line. Choose $d<R_0<r$ smaller than the next pole distance
+and the distance to the boundary half-plane.
+
+For $p_j(t)=t^je^{-\sigma t}/j!$, Cauchy's estimates at $\sigma$ and at
+the complex center $\sigma+i\tau$, subtracting the unique simple pole
+at the latter, give
+\[
+ \left|\int_0^\infty fp_j\right|=O(R_0^{-j}),\quad
+ \left|\int_0^\infty f(t)e^{-i\tau t}p_j(t)\,dt\right|
+       \ge |A|d^{-j-1}-O(R_0^{-j}),\quad A\ne0 .
+\]
+Here $A$ is the residue of the selected pole, not necessarily of the
+original zero. The identity $2[sf]_+=|f|+sf$ and the triangle inequality
+give $\int_0^\infty[sf]_+p_j\gg d^{-j}$ for each sign separately.
+Fix $1<\kappa<1+\delta$ and put $j=\lfloor\kappa\sigma H\rfloor$.
+The normalized gamma density $\sigma^{j+1}p_j$ has mass
+$O(e^{-c_{\kappa,\delta}j})$ outside the window, by exponential Markov
+bounds using its moment-generating function $(1-z/\sigma)^{-j-1}$.
+Since $f$ is bounded and $d/\sigma\le1+O_\rho(\sigma^{-1})$, this
+tail costs $o(d^{-j})$ for large fixed $\sigma$.
+Maximizing $e^{-at}p_j(t)$ and applying Stirling yields
+$\sup e^{-at}p_j(t)\ll j^{-1/2}(\sigma+a)^{-j}$.
+Consequently $J_s(H)\gg\sqrt j\,((\sigma+a)/d)^j$.
+Taking $H\to\infty$ first, then arbitrarily large fixed $\sigma$,
+then $\kappa\uparrow1+\delta$ and $\beta\uparrow B$, proves the lower rate.
+
+For the upper rate the classical truncated explicit formula gives
+$\psi(Y)-Y=O_\epsilon(Y^{B+\epsilon})$ \cite{hildebrand}.
+In that formula one may take a half-integer argument, truncation
+height of order $Y$ away from zero ordinates, and use
+$\sum_{|\Im\rho|\le T}|\rho|^{-1}=O(\log^2(2T))$.
+The half-integer adjustment costs $O(\log(2Y))$.
+For $B=1$ the elementary Chebyshev bound suffices.
+Proposition~\ref{mob} now gives the upper rate on letting
+$\epsilon\downarrow0$.
+\end{proof}
+
+\subsection{Quantitative cutoffs in the localization proof}
+Here is a way to keep the order of the limiting parameters explicit.
+Fix the centers, radii, and nearest pole first. Let $M_0$ be the
+supremum of $|\mathcal L|$ on the real-center circle of radius
+$R_0$, and $M_1$ the supremum of the pole-subtracted transform on
+the other circle of the same radius. For $j$ satisfying
+\[
+ j\log(R_0/d)\ \ge\ \log^+\!\bigl(2d(M_0+M_1)/|A|\bigr)
+\]
+the previous comparison gives
+$\int [sf]_+p_j\ge |A|d^{-j-1}/4$ for each sign.
+In particular, a small pole residue or a small separation of
+radii can increase the necessary window start. No estimate
+uniform in all zero ordinates is being assumed.
+
+For the gamma step, if $V$ has shape $N=j+1$ and rate
+$\sigma$, then applying exponential Markov on either tail and
+optimizing at the corresponding saddle gives
+\[
+ \begin{aligned}
+ \Pr(V\le vN/\sigma)&\le e^{-N I(v)}&&(0<v<1),\\
+ \Pr(V\ge vN/\sigma)&\le e^{-N I(v)}&&(1<v),\\
+ I(v)&=v-1-\log v.
+ \end{aligned}
+\]
+Indeed, the minimizing moment parameter is $\sigma(1-1/v)$,
+negative for the lower tail and positive for the upper tail.
+With $j=\lfloor\kappa\sigma H\rfloor$, the ratios for the two
+edges tend to $1/\kappa$ and $(1+\delta)/\kappa$.
+Both values of $I$ are positive. For any fixed smaller positive
+constant in the exponential tail bound, the bound holds for all
+sufficiently large $H$. We may choose the fixed $\sigma$ large
+enough to absorb this cost because $d/\sigma\le1+O_\rho(1/\sigma)$.
+This argument does not assert a small numerical starting point.
+
+For the last limit, the geometric estimate for the chosen complex
+center implies
+\[
+ \liminf_{\sigma\to\infty}\sigma\log\frac{\sigma+a}{d}
+ \ \ge\ a+\beta-1 .
+\]
+The residue and all implied constants were fixed during the
+$H\to\infty$ limit. Varying $\sigma$ and then $\beta$ is therefore
+an optimization over separate asymptotic inequalities, not an
+interchange of the pole sum with a moving window limit.
+
+\begin{corollary}\label{sq}
+Let $Q_{b,s}(H)$ be the sum of $2/k$ over integers with
+$H\le2\log k\le(1+\delta)H$ and $sW(k^2)>k^{2b}$.
+If $1/2<b<B$, then $H^{-1}\log Q_{b,s}(H)\to0$ for either sign.
+The Riemann hypothesis is equivalent to the following condition:
+there is a sequence $b_i\downarrow1/2$, $b_i>1/2$, such that for
+each $i$ some sign and $\eta_i>0$ give
+$Q_{b_i,s}(H)\ll_i e^{-\eta_i H}$ on an unbounded sequence of $H$.
+\end{corollary}
+\begin{proof}
+Take $b<b'<B$, $1-b'<a<1/2$, and
+$E=\{t\in[H,(1+\delta)H]:sW(e^t)>e^{b't}\}$.
+The integrand in Theorem~\ref{rate} on the complement of $E$ contributes
+$O(H e^{(1+\delta)(a+b'-1)H})$, of strictly smaller rate.
+On $E$ it is $O_\epsilon(e^{(1+\delta)(a+B-1+\epsilon)H})$.
+Thus $|E|\ge e^{-\nu H}$ eventually for every $\nu>0$.
+For $k^2\le Y<(k+1)^2$, counting the Chebyshev jumps and using
+Proposition~\ref{mob} gives $W(Y)-W(k^2)=O(k\log(2k))$.
+An interior cell intersecting $E$ therefore gives a square crossing
+the lower threshold $b$, for all large $H$. The log-length of that cell
+is at most $2/k$. The boundary loss is $O(e^{-H/2})$, absorbed by
+taking $\nu<1/2$. The total weight is $O(1+H)$, proving the limit.
+If $B>1/2$, the claimed exponential upper bound is impossible for
+any $b_i<B$. Conversely, under the Riemann hypothesis the explicit
+formula bound in Theorem~\ref{rate} makes each such set eventually empty.
+The functional equation identifies $B=1/2$ with the hypothesis.
+\end{proof}
+A sufficient arithmetic input for the upper bound would be
+$O_i(K^{1-\vartheta_i})$ one-sided violations per dyadic block
+$K\le k<2K$ intersected with the same selected window, with one common
+constant and $\vartheta_i>0$. Summing block weights gives
+$O_i(e^{-\vartheta_i H/2})$; no such input is proved here.
+
+\subsection{A bounded test for the missing one-sided bound}
+The density test allows exceptions with large amplitude. This is
+why an ordinary second moment is not the minimal target. Define,
+for $p>0$ and $b>1/2$,
+\[
+ Z_{b,s}(k)=\frac{[sW(k^2)]_+}{k^{2b}},\qquad
+ T_{p,b,s}(H)=\sum_{H\le2\log k\le(1+\delta)H}
+          \frac{2}{k}\min\{1,Z_{b,s}(k)^p\}.
+\]
+For any $1/2<u<b$,
+\begin{equation}\label{eq:trunc}
+ Q_{b,s}(H)\ \le\ T_{p,b,s}(H)\
+ \le\ Q_{u,s}(H)+O_\delta\bigl((1+H)e^{-p(b-u)H}\bigr).
+\end{equation}
+A point counted by $Q_{b,s}$ has summand $2/k$ in $T$.
+For the upper bound, give all points counted by $Q_{u,s}$ full
+weight. At every other point $Z_{b,s}(k)\le k^{-2(b-u)}$;
+the total log-weight is $O(1+H)$. This proves both inequalities,
+including their threshold directions. A bound for this truncated
+moment on suitable late windows would suffice for the criterion.
+By contrast, a full moment imposes a penalty proportional to
+the size of each exceptional value.
+
+\subsection{Why estimating the top divisor block separately is difficult}
+The range $Y/2<m\le Y$ in Proposition~\ref{mob} is already a detector
+of right-hand zeros. Let $U(Y)$ denote this range's contribution,
+so that, since $1\le Y/m<2$, the three factorials in $K$ are $1$,
+and $h=C=1$ on that interval,
+\[
+ U(Y)=\sum_{Y/2<m\le Y}^*\mu(m)(-Y/(2m)-c).
+\]
+For $\Re z>1$, absolute convergence allows integration termwise:
+\begin{equation}\label{eq:topmellin}
+ \int_1^\infty U(Y)Y^{-z-1}\,dY
+ =\frac{P_0(z)}{(1-2^{-z})\zeta(z)},\qquad
+ P_0(z)=\int_1^2(-x/2-c)x^{-z-1}\,dx .
+\end{equation}
+The substitution is $Y=mx$; the sum over odd $\mu(m)$ is the
+Euler product for $1/\zeta(z)$ with the factor at $2$ removed.
+
+The numerator is nonzero in $0\le\Re z\le1$. Write $z=\sigma+i\tau$
+and $x=e^v$, with $\ell=\log 2$. Then $-P_0(z)$ is the Fourier
+integral on $[0,\ell]$ of
+$w(v)=\tfrac12e^{(1-\sigma)v}+ce^{-\sigma v}$.
+We have $c<0$, $w(0)=(\log2-\gamma)/2>0$ and $w'(v)>0$.
+The inequalities for $\gamma$ here can also be checked from
+$H_n-\log n-1/n<\gamma<H_n-\log n$ at $n=10$.
+For $\tau=0$ the integral is positive. If it vanished when
+$\tau\ne0$, integration by parts would give
+$w(\ell)e^{-i\tau\ell}=w(0)+\int_0^\ell w'(v)e^{-i\tau v}\,dv$.
+The modulus of the right side is strictly less than $w(\ell)$
+because the integrand's unit phases vary on an interval with
+positive weight. This is impossible.
+
+Thus each nontrivial zero with real part $>1/2$ is a pole in
+\eqref{eq:topmellin}, possibly of higher order. To see the
+one-sided obstruction directly, suppose a fixed sign satisfies
+$sU(Y)\ll Y^b$ on unboundedly late logarithmic windows, and fix a
+zero with $\beta>b>1/2$. Apply the lower-bound proof of
+Theorem~\ref{rate} to $e^{-t}U(e^t)$ and choose $a$ with
+$1-\beta<a<1-b$. The function is bounded, its transform has no
+real pole in the relevant half-plane, and the real and complex
+center comparison still applies: a pole of order $m$ contributes
+a leading coefficient of size $\asymp j^{m-1}d^{-j}$,
+with lower powers of $j$ from the other terms of its principal
+part. The resulting positive-part integral grows exponentially
+for each sign on all sufficiently late windows, contrary to
+$O(H e^{(a+b-1)H})$ on the chosen windows. The absence of real
+zeros in $0<z<1$ can alternatively be seen by the alternating
+Dirichlet series for $\eta(z)$, which is positive there.
+The boundedness used in this argument follows from
+$|U(Y)|\ll Y$ directly. This block exhibits a real loss of
+information when the goal is changed from the combined large-divisor
+sum to separate absolute or signed estimates on every block.
+
+\section{Exact gcd and short-shift identities}\label{gcd}
+Let $L(n)=\mathrm{lcm}(1,\ldots,n)$, $T_n=L(2n)/L(n)$,
+$C_n=\binom{2n}{n}$, and $D_n=C_n/T_n$.
+In Legendre's formula for $C_n$, each layer $p^r$ contributes $0$ or
+$1$, and each layer in $(n,2n]$ contributes exactly $1$.
+Thus $T_n\mid C_n$ and $D_n\mid L(n)$.
+For $n\ge4$, put $J=\lfloor\log_2\sqrt n\rfloor$,
+$k_j=\lfloor n/2^j\rfloor$, and set
+\[
+ B_0=\binom{2k_J}{k_J}^{2}\prod_{1\le j<J}\binom{2k_j}{k_j},\
+ G_1=\gcd(C_n,B_0),\
+ R_0=L(k_J)\prod_{\substack{0\le j<J\\ k_j\ {\rm odd}}}k_j .
+\]
+\begin{proposition}\label{gcdprop}
+With $F_0=\prod_{n<p^r\le2n,\ r\ge2}p$,
+\[
+ D_n/\gcd(D_n,R_0)\mid G_1\mid D_nF_0,\qquad
+ \log G_1=2n\log2-\log T_n+O(\sqrt n+\log^2 n).
+\]
+\end{proposition}
+\begin{proof}
+The layers $p^r\le k_J$ are covered by $L(k_J)$. Each other layer
+belongs to $k_{j+1}<p^r\le k_j$ and contributes to
+$\binom{2k_{j+1}}{k_{j+1}}$, unless $p^r=k_j=2k_{j+1}+1$,
+in which case the endpoint factor $k_j$ covers it.
+Therefore $L(n)\mid B_0R_0$, giving the lower divisibility.
+Primes $p>n$ are absent from $B_0$, and the only extra layer
+at a prime $p\le n$ in $C_n$ beyond $D_n$ must be a power with
+$r\ge2$ in $(n,2n]$. There is at most one such layer per prime.
+This gives the upper divisibility. The Chebyshev bound yields
+$\log F_0=O(\sqrt n)$ and $\log R_0=O(\sqrt n+\log^2 n)$.
+Stirling's formula for $C_n$ concludes the proof.
+\end{proof}
+Since $\log T_n=\psi(2n)-\psi(n)$, the gcd lower bound with main term
+$(2\log2-1)n$ and error $O_\epsilon(n^{1/2+\epsilon})$
+is equivalent, at the same evaluation points, to an upper bound
+on $\log T_n$ with main term $n$ and that error.
+
+\begin{proposition}\label{shift}
+For $0\le h\le n$,
+\[
+ \gcd_{0\le j\le h}T_{n+j}
+   =\mathrm{lcm}(2,L(2n)/L(n+h)),\qquad
+ \mathrm{lcm}_{0\le j\le h}T_{n+j}
+   =\rad(L(2n+2h)/L(n)).
+\]
+For $1\le h\le n$, uniformly in $j$,
+$\log T_{n+j}=\log(L(2n)/L(n+h))+O(h\log(en/h))$.
+\end{proposition}
+\begin{proof}
+The prime $p$ occurs in the squarefree $T_u$ when a layer $q=p^r$
+satisfies $\lceil q/2\rceil\le u<q$. For odd $p$, the integer ranges
+for consecutive powers have a missing integer between them, so a
+single range must cover the entire shift block for $p$ to be in the gcd.
+The prime $2$ always occurs. The lcm follows from the union of the
+layer windows, $(n,2n+2h]$. For the estimate, use
+$L(x+v)/L(x)\mid\binom{x+v}{v}$ for $v\le x$:
+each layer in $(x,x+v]$ contributes exactly $1$ to that binomial
+valuation, and all others are nonnegative. Bound each of the two
+boundary parts by the respective $v\log(e(x+v)/v)$.
+\end{proof}
+Normalized weights of bounded total absolute sum retain the unknown
+common log-value with coefficient $1$. Weights summing to zero remove
+it; a new estimate is then needed to recover its size.
+
+\subsection{A worked valuation example and a disjoint comparison}
+For $n=16$ the grid is $(k_0,k_1,k_2)=(16,8,4)$,
+with weights $1,2$ at its lower levels. The exact integers are
+\[
+\begin{array}{r@{\ =\ }r@{\qquad}r@{\ =\ }r}
+ C_{16}&601080390 & T_{16}&200360130\\
+ D_{16}&3 & B_0&63063000\\
+ G_1&90 & \gcd(T_{16},T_{17},T_{18},T_{19})&620310 .
+\end{array}
+\]
+The fact that $G_1>D_{16}$ illustrates why the upper factor
+$F_0$ must account for prime powers. In particular the layers
+$25$ and $27$ lie in $(16,32]$; their underlying primes also
+occur in the lower grid. This is not a discrepancy in the
+correspondence between $T_n$ and the Chebyshev difference.
+
+There is an exact statement even for adjacent nonoverlapping
+dyadic intervals:
+\[
+ \gcd(T_n,T_{2n})=
+ \begin{cases}
+ 6,& n<3^r\le4n/3\text{ for some integer }r\ge1,\\
+ 2,& \text{otherwise}.
+ \end{cases}
+\]
+If a prime occurs in each factor then distinct powers of it lie
+in $(n,4n]$, forcing $p<4$. The prime $2$ always appears,
+and for $p=3$ the powers must be consecutive and satisfy
+$n<3^r\le2n<3^{r+1}\le4n$. These conditions reduce to the
+displayed interval. The small gcd is a genuine separation of
+prime-power layers, but supplies no estimate for either log-size
+individually: their product is simply $L(4n)/L(n)$.
+
+\section{Quantitative limits of factorial covers}\label{covers}
+Let $0<a_i\le1$ and $c_i\in\mathbb Z$ form a finite system with
+$\sum_i c_i a_i=0$. Define
+\[
+ f_0(t)=\sum_i c_i\lfloor a_i t\rfloor,\quad
+ P(x)=\prod_i(\lfloor a_i x\rfloor!)^{c_i},\quad A=\sum_i|c_i|,\quad
+ r(t)=f_0(t)-\mathbf1_{[1,2)}(t).
+\]
+Write $E_\pm=\int_0^\infty[\pm r(t)]_+t^{-2}\,dt$.
+Fix one rigorously verified critical-line zero $\rho$ \cite{platt}
+and set $\mathcal C=|(1-2^{-\rho})/\rho|>0$.
+\begin{theorem}\label{coverthm}
+(i) If $r\ge0$ pointwise and $M=\|f_0\|_\infty$, then
+$ME_+\ge\mathcal C^2/4$ and
+$\log P(x)=x(1/2+E_+)+O(A\log(2+x))$.
+For fixed $0<\delta<1/2$ and $A\le x^{1/2-\delta}$ this implies
+$\log P(x)-x/2\gg x/A$ uniformly for large $x$.
+
+(ii) For each integer $X$, allow a new system, fixed throughout
+$[X,2X]$. Suppose $P(x)$ is an integer divisible by
+$L(x)/L(\lfloor x/2\rfloor)$ at every integer $x$ in the block.
+Assume no pointwise sign on $r$. For fixed $0<\delta<1/4$ and
+$A\le X^{1/4-\delta}$, one has $\log P(x)-x/2\gg X/A$
+at every such $x$ for all sufficiently large $X$.
+\end{theorem}
+\begin{proof}
+Since $f_0=0$ on $(0,1)$ and $|f_0|\le A$ by balance, its Mellin
+integral is holomorphic in $\Re s>0$. Direct integration of the
+floor functions for $\Re s>1$ gives
+$\int_0^\infty f_0(t)t^{-s-1}\,dt=\zeta(s)\sum_i c_i a_i^s/s$.
+The pole at $s=1$ is removable by balance. Evaluating at $\rho$
+and at $1$ gives
+\[
+ \mathcal C\le\int_0^\infty|r(t)|t^{-3/2}\,dt,\qquad
+ \sum_i c_i a_i\log a_i=\tfrac12+E_+-E_- .
+\]
+Stirling with floors uniformly for $0<a_i\le1$ now gives
+$\log P(x)=x(1/2+E_+-E_-)+O(A\log(2+x))$.
+For a nonnegative term $g(t)$ of height at most $M'$, put
+$u=1/t$. Its mass against $t^{-2}dt$ becomes unweighted mass $E$,
+and its integral against $t^{-3/2}dt$ becomes one against $u^{-1/2}du$.
+Moving the mass to $[0,E/M']$ at height $M'$ maximizes the latter,
+giving $2\sqrt{M'E}$. For (i), $E_-=0$, $M'=M\le A$, and the
+Stirling error is $o(x/A)$. Legendre's formula also shows that pointwise
+$r\ge0$ directly gives the desired divisibility.
+
+For (ii), take $T=\sqrt X/2$. For $1\le t\le T$, Bertrand's postulate
+gives a prime $X/t<p\le2X/t$ (apply its integer form at $\lfloor X/t\rfloor$).
+With $x=\lceil pt\rceil$ one has $X\le x\le2X$ and $p^2>x$.
+Thus $v_p(P(x))=f_0(x/p)$, and the assumptions give $r(x/p)\ge0$.
+Also $0\le x/p-t\le t/X$. Hence $[-r(t)]_+$ is at most the
+total absolute jump size in $[t,t+t/X]$. A jump of size $d$ at $u$
+can contribute at most $O_\beta(du^{-\beta}/X)$ to the integral
+against $t^{-1-\beta}dt$ on $[1,T]$. The floor jumps are at $u=k/a_i$;
+their weighted sum up to $(1+1/X)T$ is $O_\beta(AT^{1-\beta})$
+if $0<\beta<1$, or $O(A\log(2T))$ if $\beta=1$.
+Include the two indicator jumps; bound the tail by $A+1$. This gives
+\[
+ \int_0^\infty[-r(t)]_+t^{-3/2}\,dt\ll (A+1)X^{-1/4},\qquad
+ E_-\ll(A+1)X^{-1/2}.
+\]
+The first is $o(1)$ under the budget, so the positive weighted integral
+is at least $\mathcal C/2$ eventually. The same mass transfer with
+$M'=A+1$ gives $E_+\gg1/(A+1)$. Since $E_-=o(1/(A+1))$ and
+the Stirling error is $o(X/A)$, the result follows; the divisibility
+forces $A\ge1$ for sufficiently large $X$.
+\end{proof}
+The use of fractional-part Mellin transforms and zero evaluation is
+related to the Nyman--Beurling literature \cite{baez,burnol}. The
+quantity here is a positive weighted excess translated into factorial
+size; no optimal Hilbert-space approximation rate or priority for
+the general technique is claimed.
+
+\subsection{A square-only variant of the valuation test}
+The use of all integers in Theorem~\ref{coverthm}(ii) is not
+essential if the observation block has a little extra room.
+\begin{proposition}\label{squarecover}
+Fix $0<\delta<1/4$. For each integer $X$ let one system of
+factorial factors, as in Theorem~\ref{coverthm}, be fixed on
+$[X,4X]$, with $A\le X^{1/4-\delta}$. Assume integrality
+and divisibility by $L(x)/L(\lfloor x/2\rfloor)$ only at
+perfect squares $x$ in this block. Then at each such square,
+$\log P(x)-x/2\gg X/A$ for all sufficiently large $X$.
+\end{proposition}
+\begin{proof}
+Take $1\le t\le T=\sqrt X/2$ and, by Bertrand's postulate,
+choose $5X/(4t)<p\le5X/(2t)$. Let
+$x=\lceil\sqrt{pt}\rceil^2$. For large $X$ one has
+$X<x\le 5X/2+2\sqrt{5X/2}+1<4X$. Also
+$p>(5/2)\sqrt X$ so that $p^2>x$. Thus
+$r(x/p)\ge0$ follows from the assumed valuation at this
+square, while
+\[
+   0\le x/p-t\le (2\sqrt{pt}+1)/p \ll t/\sqrt X .
+\]
+Apply the jump bound of Theorem~\ref{coverthm} with this
+relative gap. For the $t^{-3/2}$ integral up to $T$ the cost
+is $O((A+1)T^{1/2}/\sqrt X)$; for the $t^{-2}$ integral it is
+$O((A+1)\log(2T)/\sqrt X)$. Beyond $T$ the costs are
+$O((A+1)T^{-1/2})$ and $O((A+1)T^{-1})$, respectively.
+Hence the two negative integrals are now bounded by
+$O((A+1)X^{-1/4})$ and $O((A+1)X^{-1/2}\log(2X))$.
+They are still $o(1)$ and $o(1/(A+1))$, respectively,
+under the stated budget. Evaluating at the same zero and
+repeating the mass comparison proves the assertion.
+\end{proof}
+The hypothesis concerns a factorial multiple that works at
+\emph{every} square of one enlarged block. It does not cover
+a system selected separately for each square or a set of
+squares with uncontrolled gaps. In particular it gives no
+upper bound on the exceptional set in Corollary~\ref{sq}.
+
+\section{Open input and a guide to failed routes}
+\begin{itemize}
+\item \textbf{Dropping signs.} Proposition~\ref{mob} permits absolute
+values for small divisors. The same move on the remaining
+$O(Y)$ terms has no cancellation and does not yield a square-root bound.
+\item \textbf{Using a short shift as a baseline.}
+Proposition~\ref{shift} shows precisely which unknown common size is
+retained. Substituting the desired prime estimate in
+Proposition~\ref{gcdprop} merely restates the original burden.
+\item \textbf{Certifying a cheap factorial multiple.}
+Theorem~\ref{coverthm} excludes direct square-root precision within
+its two stated coefficient budgets, for error exponent smaller
+than $\delta$ in (i), or smaller than $1/4+\delta$ in (ii).
+It does not exclude larger budgets, cancellation between covers,
+or varying the coefficients inside the observation block.
+\item \textbf{Replacing a sparse-window theorem with a finite test.}
+Corollary~\ref{sq} requires unbounded windows and thresholds approaching
+$1/2$. No finite list of squares or verified zeros settles that quantifier.
+\end{itemize}
+The missing input is the unconditional one-sided density upper bound
+of Corollary~\ref{sq}, not an analytic detection step. The present
+work remains a collection of reductions and mathematical obstructions,
+not a claimed proof or disproof of the Riemann hypothesis.
+
+\section{Reproducibility}
+GitHub research repository:\par
+\noindent\url{https://github.com/serabing-hash/theta-weighted-certificate}\par
+Companion directory: \href{https://github.com/serabing-hash/theta-weighted-certificate/tree/main/papers/rh234-dyadic/v1.0}{\texttt{papers/rh234-dyadic/v1.0/}}.
+The companion replay checks finite cases of the arithmetic identities.
+AI tools assisted with drafting and arithmetic
+checks; no AI response is used as a mathematical premise.
+
+\subsection*{Audit checklist}
+The companion script uses Python integers and exact fractions.
+It tests both integer and half-integer inputs in the finite
+odd inversion. Exponentiating the identity for the $K$-sum
+avoids floating-point logarithms: with $u_m=\lfloor Y/m\rfloor$,
+the checked equality is
+\[
+ \prod_{\substack{m\le Y\\m\ \mathrm{odd}}}
+ \left(\frac{u_m!\,\lfloor u_m/4\rfloor!}
+                  {(\lfloor u_m/2\rfloor!)^2}\right)^{\mu(m)}
+ =\frac{L(\lfloor Y\rfloor)}{L(\lfloor Y/2\rfloor)}.
+\]
+The two harmonic and counting inverse identities are checked
+on the same inputs. The next loop constructs the two
+divisibility bounds for $G_1$ using a finite prime list, while
+the last loop computes gcd and lcm on the entire shift block
+and compares to the layer formula independently. The expected
+output is:
+\begin{verbatim}
+PASS: inversion=320, gcd=497, shift=3320
+\end{verbatim}
+No numerical fitting or unchecked zeta sample enters these
+tests. To check the artifact bytes, use
+\texttt{sha256sum -c SHA256SUMS} from the companion directory.
+The source compiles with two runs of \texttt{pdflatex} and
+ordinary TeX Live packages. The checklist makes the finite
+arithmetic reproducible; the proofs in the paper are needed
+for the arbitrarily late windows.
+
+\subsection*{Relation to the first public draft}
+The \href{https://github.com/serabing-hash/theta-weighted-certificate/tree/04a80be76010098a792111c352db09056e0b8a7c/papers/rh234-dyadic}{version 0.1 snapshot}
+is preserved for comparison \cite{draft}.
+The expanded version adds the local remainder formula
+\eqref{eq:localweight}, cutoffs for the gamma argument,
+the clipped test \eqref{eq:trunc}, the top-block detector
+\eqref{eq:topmellin}, a worked gcd comparison, and the square-only cover test in Proposition~\ref{squarecover}.
+The research boundary is unchanged: the arithmetic density
+bound, not the analytic detector, remains to be proved by
+this method. No claim of a proof or disproof of the
+Riemann hypothesis is made.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/27.4.E12}{Eq.~27.4.12},
+Euler products and Dirichlet series.
+\bibitem{hildebrand} A. J. Hildebrand,
+\emph{Introduction to Analytic Number Theory}, lecture notes,
+Theorem 5.19 (explicit formula for $\psi$) and associated truncation estimates. See also \cite{trunc}.
+\bibitem{platt} D. J. Platt and T. S. Trudgian,
+The Riemann hypothesis is true up to $3\cdot10^{12}$,
+\emph{Bull. Lond. Math. Soc.} 53 (2021), 792--797,
+\href{https://doi.org/10.1112/blms.12460}{doi:10.1112/blms.12460}.
+\bibitem{baez} L. B\'aez-Duarte, A strengthening of the Nyman--Beurling
+criterion for the Riemann hypothesis,
+\href{https://arxiv.org/abs/math/0202141}{arXiv:math/0202141}.
+\bibitem{burnol} J.-F. Burnol, A lower bound in an approximation problem
+involving the zeros of the Riemann zeta function,
+\href{https://arxiv.org/abs/math/0103058}{arXiv:math/0103058}.
+\bibitem{trunc} M. Cully-Hugill and D. R. Johnston,
+On the error term in the explicit formula of Riemann--von Mangoldt II,
+\href{https://arxiv.org/abs/2402.04272}{arXiv:2402.04272}.
+\bibitem{draft} J. Choi, One-sided deviations on dyadic prime intervals,
+research manuscript v0.1, GitHub archival snapshot,
+\href{https://github.com/serabing-hash/theta-weighted-certificate/commit/04a80be76010098a792111c352db09056e0b8a7c}{commit 04a80be}.
+\end{thebibliography}
+\end{document}
