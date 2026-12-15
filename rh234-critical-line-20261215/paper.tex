@@ -1,0 +1,1317 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{mathtools,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={From a one-sided prime remainder to the critical line},pdfauthor={Jongmin Choi}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1em}
+\linespread{1.045}
+\begin{document}
+\title[From a one-sided prime remainder to the critical line]{From a one-sided prime remainder to the critical line: an exposition of the fixed-modulus argument}
+\author{Jongmin Choi}
+\thanks{Independent Researcher, Seoul, Korea. \texttt{24ping@naver.com}.
+ORCID iD: \href{https://orcid.org/0009-0008-7448-514X}{0009-0008-7448-514X}.}
+\date{15 December 2026}
+\subjclass[2020]{Primary 11M26; Secondary 11M06, 11M20, 11N05, 11L40, 42A10}
+\keywords{Riemann hypothesis, critical line, one-sided prime remainder, Landau principle, quadratic twists, Mellin transform, fixed-ratio prime correlation}
+\begin{abstract}
+We give a fixed-modulus, human-readable derivation of the Riemann hypothesis
+from the one-sided prime-remainder theorem in the public Lean development
+associated with Alp\"oge's proof. This is an exposition of a known implication,
+not an independent proof of the imported bound or a priority claim. The
+critical-line endpoint follows by choosing an auxiliary real boundary strictly
+between one hypothetical zero and \(1/2\); no estimate uniform as the boundary
+approaches \(1/2\) is required. We give a direct fixed-box twist calculation and
+track the sign of the real residue of a nonnegative Mellin transform. As a
+separate application, a smooth explicit formula and an edge estimate yield an
+\(O_{h,r}(X\log^2 X)\) bound for a fixed-ratio correlation of the actual
+prime-discrepancy measure. The external input, deductions, and computational
+checks are distinguished throughout.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+Write \(\Lambda\) for the von Mangoldt function, \(\theta(x)=\sum_{p\le x}\log p\)
+for Chebyshev's prime sum, and \(\zeta\) for the Riemann zeta function. The
+Riemann hypothesis (RH) is the statement that every zero of \(\zeta\) in
+\(0<\Re s<1\) has real part \(1/2\). The short Lean development of the
+Alp\"oge proof already formally establishes RH and the corresponding
+assertion for Dirichlet \(L\)-functions \cite{lean,verify}. The present note
+does not replace that proof. We use its intermediate arithmetic
+inequality and present explicitly the classical-analytic deduction in
+one fixed modulus. In particular we neither import its final theorem
+nor claim that our deduction is new relative to its existing analytic
+criterion.
+
+For clarity, there are two distinct mathematical assertions in this note.
+The first is an implication: the externally established one-sided
+remainder bound with every exponent \(-1/2+\epsilon\) implies RH.
+We prove the implication in ordinary mathematical prose, using standard
+facts about Dirichlet \(L\)-functions. The second concerns a two-variable
+prime statistic. We show how the endpoint conclusion bounds a sharp
+fixed-ratio correlation without replacing the discrete prime measure
+by a continuous model at the ratio edge. The latter calculation is
+separate from the proof of the implication. It is not offered as a
+converse or an independent way to establish the arithmetic input.
+
+The endpoint issue is one of quantifiers. Proving that a family of twists
+has no zeros on one prescribed region to the right of \(1/2\) is not
+the same as finding one twist whose \(L\)-function is zero-free on the
+whole half-plane. The latter is unnecessary here. Having assumed a
+hypothetical right-hand zero, we may choose a box depending on its
+height and real part. A different auxiliary prime may be used for each
+box. This order of choices permits the exponent savings in
+Section~\ref{sec:box} to deteriorate as the left edge approaches
+\(1/2\).
+
+The main proof is in Sections~\ref{sec:input}--\ref{sec:endpoint}.
+Sections~\ref{sec:moments}--\ref{sec:correlation} give the application.
+Appendix~\ref{app:audit} records the logical dependencies and sign checks.
+Appendix~\ref{app:repro} describes reproducible finite checks and their
+limitations.
+
+\section{The arithmetic input and its exact normalization}\label{sec:input}
+Throughout the endpoint argument set
+\[
+ q=18480,\qquad d_0=q/2-1=9239,\qquad a=1/\varphi(q).
+\]
+We have \(d_0\equiv7\bmod 8\), \((d_0,q)=1\), and only use primes
+\(d\equiv d_0\bmod q\). Indeed, any common divisor of \(q\) and
+\(q/2-1\) divides \(2\), and \(q/2-1\) is odd. Write
+\(\chi_d(n)=(n/d)\) for the Legendre symbol extended by zero on multiples
+of \(d\). Define
+\begin{equation}\label{eq:defs}
+ \begin{gathered}
+ \lambda_d(n)=\1_{n\equiv1\bmod q}\Lambda(n)(1-\chi_d(n)),\\
+ P_d(v)=\sum_{n\le v}\lambda_d(n),\qquad
+ A_d(s)=\sum_{n\ge1}\lambda_d(n)n^{-s}.
+ \end{gathered}
+\end{equation}
+The finite set of Dirichlet characters modulo \(q\) includes imprimitive
+characters. They are extended by zero away from the units, as usual.
+For \(\Re s>1\), orthogonality of all these characters gives
+\begin{equation}\label{eq:logderiv}
+ A_d(s)=a\sum_{\xi\bmod q}
+ \left(\frac{L'}{L}(s,\xi\chi_d)-\frac{L'}{L}(s,\xi)\right).
+\end{equation}
+In the first term the product is treated as a character modulo \(qd\).
+The sign follows from
+\(-L'/L(s,\xi)=\sum_n\Lambda(n)\xi(n)n^{-s}\).
+No character \(\xi\chi_d\) is principal, since its \(d\)-component is
+\(\chi_d\) and \(d\nmid q\). The only principal character in the
+untwisted sum has \(L\)-function
+\(\zeta(s)\prod_{p\mid q}(1-p^{-s})\).
+All other factors in \eqref{eq:logderiv} are nonzero at \(s=1\) by the
+classical theorem of Dirichlet. Hence \(A_d(s)-a/(s-1)\) is holomorphic
+near \(1\).
+
+\begin{lemma}[Centering constant]\label{lem:constant}
+The number
+\[
+ c_d=\lim_{s\to1}\left(A_d(s)-\frac{as}{s-1}\right)
+\]
+is finite and is precisely the constant for which
+\begin{equation}\label{eq:remainder}
+ R_d(y)=\sum_{n\le y}\lambda_d(n)(n^{-1}-y^{-1})
+              -a\log y-c_d
+\end{equation}
+tends to zero as \(y\to\infty\) through real values.
+\end{lemma}
+\begin{proof}
+For each fixed \(d\), the prime number theorem in the fixed modulus
+\(qd\) implies
+\(P_d(v)=a v+O_{d,M}(v(\log(2v))^{-M})\) for any fixed \(M>0\).
+For the main term, the \(q\)-component of a reduced residue class
+must be \(1\), and the average of \(1-\chi_d\) over the \(d\)-component
+is \(1\). Prime powers not coprime to \(qd\) add at most a constant
+times \(\log(2v)\), since the set of primes dividing \(qd\) is fixed.
+The fixed-modulus estimate used here does not require any uniformity
+in \(d\), and follows from the classical prime number theorem in
+arithmetic progressions; see \cite{dav,mvbook}.
+
+Integrating the step function \(P_d\) gives
+\[
+ \begin{aligned}
+ \sum_{n\le y}\lambda_d(n)(n^{-1}-y^{-1})
+   &= \int_1^y P_d(v)v^{-2}\dd v,\\
+ A_d(s)&=s\int_1^\infty P_d(v)v^{-s-1}\dd v \qquad(\Re s>1).
+ \end{aligned}
+\]
+In the first formula the \(n=y\) term, when present, has weight zero.
+Subtract the continuous terms \(a\log y\) and \(as/(s-1)\),
+respectively. Using the fixed-modulus estimate with \(M>1\) for dominated
+convergence along \(s\downarrow1\) yields
+\[
+ c_d=\int_1^\infty(P_d(v)-a v)v^{-2}\dd v.
+\]
+Thus both normalizations give the same number. The integral of this
+error from \(y\) to infinity tends to zero.
+\end{proof}
+
+\begin{theorem}[External arithmetic input]\label{thm:input}
+For every such prime \(d\) and every \(\epsilon>0\),
+\[
+ R_d(y)\le y^{-1/2+\epsilon}\qquad\text{for all sufficiently large real }y .
+\]
+\end{theorem}
+This is the specialization \(q_0=q\) of
+\texttt{New.eventually\_primeRemainder\_le\_rpow} in
+\texttt{New/Reduction/OneSidedBound.lean}, at the commit identified
+in \cite{lean}. The remainder used there is the one in
+\eqref{eq:remainder}; Lemma~\ref{lem:constant} fixes its constant
+independently by the zero-limit condition. No estimate of the same
+power for \(-R_d(y)\) is assumed, and the threshold for \(y\) may
+depend on \(d,\epsilon\). For any \(1/2<\alpha<1\), continuity on
+compact intervals allows us to use
+\begin{equation}\label{eq:alpha-input}
+ R_d(y)\le C_{d,\alpha}y^{\alpha-1}\qquad(y\ge1),
+\end{equation}
+by taking \(\epsilon=\alpha-1/2\). Continuity follows directly from
+the zero weight of a newly entered summand at every integer
+breakpoint. The inequality \eqref{eq:alpha-input}, not the
+nonvanishing criterion in the same Lean repository, is the input
+to the proof below.
+
+\section{A twist avoiding an arbitrary fixed box}\label{sec:box}
+Let \(1/2<\alpha<1\) and \(T\ge1\) be fixed and let
+\[
+ K=\{s:\alpha\le\Re s\le1,\ |\Im s|\le T\}.
+\]
+We now prove that some arbitrarily large admissible prime \(d\)
+makes every \(L(s,\xi\chi_d)\), \(\xi\bmod q\), nonvanishing on \(K\).
+The general fixed-box twist selection is part of the existing analytic
+proof \cite{lean}. We include a direct calculation for the modulus
+needed here, to make clear that there is no positive lower limit on
+\(\alpha-1/2\).
+
+Choose \(0<\delta<\alpha-1/2\), set \(\sigma=1/2+\delta\), and enclose
+\(K\) in the interior of a compact rectangle \(K'\) in \(\Re s\ge\sigma\).
+Let \(U\) tend to infinity, and write
+\[
+ \mathcal{D}_U=\{d\text{ prime}: U<d\le2U,\ d\equiv d_0\bmod q\},\qquad
+ M=\sqrt U .
+\]
+The prime number theorem for the fixed modulus \(q\) gives
+\(\#\mathcal{D}_U\sim U/(\varphi(q)\log U)\).
+
+\subsection{A dyadic character moment}
+For a nonsquare positive integer \(k\), the function
+\(m\mapsto(k/m)\) on odd \(m\), extended by zero to even \(m\),
+is a nonprincipal Dirichlet character induced to modulus \(8k\).
+One way to check nonprincipality is to write \(k=k_0t^2\) with
+\(k_0>1\) squarefree. On the units the quadratic character is
+that associated with \(k_0\); choose a nonresidue at an odd prime
+dividing \(k_0\), keeping the other local factors fixed by the
+Chinese remainder theorem. If \(k_0=2\), the supplementary law
+gives a nontrivial character at \(8\). Vanishing on nonunits
+causes no problem for the imprimitive form of P\'olya--Vinogradov
+\cite{dav}. Thus, uniformly for \(U\ge2\),
+\begin{equation}\label{eq:pv}
+ \left|\sum_{\substack{U<m\le2U\\ m\ \mathrm{odd}}}(k/m)\right|
+     \ll \sqrt{k}\log(2k)\qquad(k\ \text{nonsquare}).
+\end{equation}
+For square \(k\) we only use the bound \(O(U)\).
+
+\begin{lemma}[Dyadic moment]\label{lem:dyadic}
+For \(J\ge1\), and complex coefficients \(z_n\) with \(|z_n|\le Z\),
+\begin{equation}\label{eq:dyadic}
+ \sum_{d\in\mathcal{D}_U}\left|\sum_{J\le n<2J}z_n\chi_d(n)\right|^2
+ \ll Z^2(UJ+J^3)\log(2J).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Enlarge the nonnegative outer squares to all odd \(m\) in the
+interval, with \(\chi_d(n)\) replaced by the Jacobi symbol \((n/m)\).
+Only then expand. The terms with \(n_1n_2\) square may be grouped as
+\(n_1=b u^2,\ n_2=b v^2\), where \(b\) is squarefree. There are
+\(O(J/b)\) pairs for each \(b\le 2J\), hence \(O(J\log(2J))\) pairs.
+These terms contribute at most \(O(Z^2 UJ\log(2J))\).
+For the other \(O(J^2)\) pairs the absolute bound
+\eqref{eq:pv} is \(O(J\log(2J))\). This proves \eqref{eq:dyadic}.
+In particular \eqref{eq:pv} has not been applied to a sum over
+prime moduli; the enlargement is essential.
+\end{proof}
+
+\subsection{A smoothed initial segment and the dual tail}
+Fix \(\vartheta\in C^\infty([0,\infty))\), equal to one on \([0,1]\)
+and to zero on \([2,\infty)\), with \(0\le\vartheta\le1\). Set
+\[
+ P_{d,\xi}(s)=\sum_{n\ge1}\xi(n)\chi_d(n)n^{-s}\vartheta(n/M).
+\]
+We use the same letter \(P\) with two subscripts here only; \(P_d(v)\)
+in \eqref{eq:defs} denotes a different, real-variable prime sum.
+The nonprincipal Dirichlet series converges locally uniformly for
+\(\Re s>0\), by periodicity and bounded partial sums for each fixed
+\(d\). Consequently \(L-P_{d,\xi}\) is exactly the sum of the smooth
+pieces with \(N=2^jM\), \(j\ge0\), and weight
+\(w(n/N)=\vartheta(n/(2N))-\vartheta(n/N)\). To see the identity, sum
+the smooth weights up to \(j=L\), telescope, and let \(L\to\infty\).
+Partial summation with bounded partial sums shows that the final
+smoothed partial sum tends to \(L\), locally uniformly for the
+fixed character.
+
+Define \(W_s(z)=\int_0^\infty w(v)v^{-s}e(-z v)\dd v\), with
+\(e(x)=\exp(2\pi i x)\). The Fourier transform \(W_s\) and its first
+derivative are rapidly decreasing uniformly for \(s\in K'\).
+The smooth compact support of \(w(v)v^{-s}\) is separated from zero,
+so this follows by integration by parts, also for the derivative
+whose integrand has one extra factor of \(v\).
+
+\begin{lemma}[Poisson formula for one piece]\label{lem:poisson}
+For fixed \(N\) the corresponding smooth piece equals
+\begin{equation}\label{eq:poisson}
+ \frac{N^{1-s}\tau(\chi_d)\chi_d(q)}{d}
+ \sum_{b\ne0} c_\xi(b)\chi_d(b)W_s\!\left(\frac{bN}{qd}\right),
+ \qquad
+ c_\xi(b)=\frac1q\sum_{x\bmod q}\xi(x)e(bx\overline{d_0}/q),
+\end{equation}
+where \(\overline{d_0}\) is an inverse modulo \(q\) and
+\(|\tau(\chi_d)|=\sqrt d\).
+\end{lemma}
+\begin{proof}
+Apply Poisson summation to the integer progression \(n\equiv x\bmod qd\)
+and sum over \(x\). The transform of \(w(n/N)n^{-s}\) at frequency
+\(b/(qd)\) is \(N^{1-s}W_s(bN/(qd))\); the progression contributes
+the factor \(1/(qd)\) and the phase \(e(bx/(qd))\). Write
+\(x=u d\bar d + v q\bar q\bmod qd\) with
+\(u\bmod q\), \(v\bmod d\).
+The Fourier coefficient separates as
+\[
+ \sum_{u\bmod q}\xi(u)e(bu\bar d/q)
+ \sum_{v\bmod d}\chi_d(v)e(bv\bar q/d)
+       =q\,c_\xi(b)\,\tau(\chi_d)\chi_d(b)\chi_d(q).
+\]
+The Gauss identity holds also when \(b\equiv0\bmod d\), since both
+sides then vanish. The factor \(\chi_d(\bar q)=\chi_d(q)\) uses the
+quadratic character. No Gauss-sum estimate for the potentially
+imprimitive \(\xi\) is needed: \(|c_\xi(b)|\le1\) is sufficient.
+\end{proof}
+
+\begin{lemma}[Tail moment]\label{lem:tail}
+Uniformly for \(s\in K'\) and \(\xi\bmod q\),
+\begin{equation}\label{eq:tail}
+ \sum_{d\in\mathcal{D}_U}|L(s,\xi\chi_d)-P_{d,\xi}(s)|^2
+     \ll_{K',q}U^{3/2-\sigma}\log(2U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In \eqref{eq:poisson} put \(v=d/U\) and \(M_1=qU/N\).
+The signs for negative frequencies may be folded onto the positive
+ones because \(\chi_d(-1)=-1\). On a dyadic block \(J\le b<2J\)
+the resulting coefficient \(B_b(v)\) and its \(v\)-derivative
+are \(O_A((1+J/M_1)^{-A})\), for \(1\le v\le2\).
+Indeed the derivative introduces a factor at most \(2J/M_1\),
+which is absorbed by rapid decrease. For the block sum
+\(F_d(v)=\sum_{J\le b<2J}B_b(v)\chi_d(b)\),
+\[
+ \sup_{1\le v\le2}|F_d(v)|^2
+ \le 2|F_d(1)|^2+2\int_1^2 |F_d'(v)|^2\dd v.
+\]
+Apply Lemma~\ref{lem:dyadic} to the two terms at fixed values of \(v\),
+and only then evaluate at the varying \(d/U\). This justifies an
+\(\ell^2(\mathcal{D}_U)\) estimate for the frequency sum bounded by
+\begin{equation}\label{eq:frequency-block}
+ \ll\sum_{J\ \mathrm{dyadic}}
+ \bigl((UJ+J^3)\log(2J)\bigr)^{1/2}(1+J/M_1)^{-4}
+ \ll_q \bigl(UM_1\log(2U)\bigr)^{1/2}.
+\end{equation}
+For \(M_1\ge1\), split at \(J=M_1\) and use
+\(M_1\le q\sqrt U\), so \(M_1^3\le q^2 U M_1\). Below the split, sum
+geometrically; above it, the fourth power dominates either increasing
+power of \(J\) and the logarithm. For \(M_1<1\), the left sum is
+\(O(\sqrt U M_1^4)\) by summing from \(J=1\), which is even smaller
+than the claimed bound. Multiplication by the absolute Gauss
+prefactor, at most \(N^{1-\sigma}/\sqrt U\), gives
+\[
+ \|\text{\(N\)-piece}\|_{\ell^2(\mathcal{D}_U)}
+     \ll_{K',q}\sqrt{U\log(2U)}\,N^{1/2-\sigma}.
+\]
+The geometric sum over \(N=2^j M\) converges for every fixed
+\(\sigma>1/2\). Its squared bound is \(O(U\log(2U) M^{1-2\sigma})\),
+which is \eqref{eq:tail}.
+\end{proof}
+
+\subsection{The inverse polynomial and passage to the full box}
+Take \(W=\lfloor U^{\delta/8}\rfloor\), \(Y=2MW\), and set
+\[
+ V_{d,\xi}(s)=\sum_{l\le W}\mu(l)\xi(l)\chi_d(l)l^{-s}.
+\]
+Here \(\mu\) is the M\"obius function, not a prime-discrepancy measure.
+For \(U\) sufficiently large \(W<M\). Multiplication gives
+\begin{equation}\label{eq:inverse}
+ P_{d,\xi}V_{d,\xi}-1
+ =\sum_{W<n\le Y} z(n)\xi(n)\chi_d(n)n^{-s},\qquad
+ z(n)=\sum_{\substack{l\mid n\\l\le W}}\mu(l)\vartheta(n/(lM)).
+\end{equation}
+The cancellation for \(2\le n\le W\) is exact:
+every divisor occurs and every smooth weight is one. For all \(n\),
+\(|z(n)|\le\tau(n)\), with \(\tau(n)\) now the divisor-counting function.
+
+\begin{lemma}[Inverse moment]\label{lem:inverse}
+Uniformly on \(K'\),
+\begin{equation}\label{eq:inv-moment}
+ \sum_{d\in\mathcal{D}_U}|P_{d,\xi}V_{d,\xi}-1|^2
+ \ll_{K',q}U W^{1-2\sigma+\delta}+Y^{3-2\sigma+\delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand the squares after the same enlargement as in
+Lemma~\ref{lem:dyadic}. In the square case \(nm=k^2\) we have \(k>W\).
+The total number of pairs with their two divisor factors is bounded
+by \(\tau(k^2)^3\ll_\delta k^\delta\);
+this uses \(\tau(n),\tau(m)\le\tau(k^2)\) for divisors of \(k^2\).
+Their contribution is bounded by
+\(U\sum_{k>W}k^{-2\sigma+\delta}\), which gives the first term because
+\(-2\sigma+\delta=-1-\delta<-1\).
+For the nonsquare pairs we use \eqref{eq:pv} and
+\(\log(2nm)\ll\log(2n)\log(2m)\). Then apply
+\(\tau(n)\log(2n)\ll_\delta n^{\delta/2}\) to each variable.
+The contribution is bounded by
+\[
+ O_\delta\left(\left[\sum_{n\le Y}n^{1/2-\sigma+\delta/2}\right]^2\right)
+ = O_\delta(Y^{3-2\sigma+\delta}).
+\]
+The exponent of \(n\) in the sum is greater than \(-1\).
+\end{proof}
+
+\begin{proposition}[Simultaneous fixed-box selection]\label{prop:box}
+For arbitrarily large \(d\equiv d_0\bmod q\) prime, every
+\(L(s,\xi\chi_d)\), \(\xi\bmod q\), is nonzero on \(K\).
+\end{proposition}
+\begin{proof}
+The first term of \eqref{eq:inv-moment} has \(U\)-exponent
+\(1-\delta^2/8\); the second has exponent
+\[
+ (1/2+\delta/8)(2-\delta)=1-\delta/4-\delta^2/8.
+\]
+The floor in \(W\) changes only bounded factors for sufficiently large
+\(U\). Since \(|V_{d,\xi}(s)|\ll W^{1-\sigma}\), the cost of replacing
+\(P_{d,\xi}\) by \(L(s,\xi\chi_d)\) in the moment, by
+Lemma~\ref{lem:tail}, is
+\[
+ O\!\left(U^{\,1-\delta+(\delta/8)(1-2\delta)}\log(2U)\right)
+     =o(U/\log U).
+\]
+All three costs are \(o(U/\log U)\) for any fixed \(\delta>0\) as
+chosen above. The estimates are uniform on \(K'\). For an analytic
+function \(F\) in a neighborhood of \(K'\), the disk mean-value
+inequality gives
+\(\sup_K|F|^2\le C_{K,K'}\int_{K'}|F|^2\dd\mathrm{area}\): center a disk
+of fixed positive radius at each point of \(K\), with the disk lying
+in \(K'\). Apply this to \(F=L V-1\). The sum over \(d\in\mathcal{D}_U\)
+and finitely many \(\xi\bmod q\) of the resulting suprema is
+\(o(\#\mathcal{D}_U)\). For all sufficiently large \(U\), at least one
+\(d\) makes every supremum of \(|LV-1|\) less than \(1/2\).
+At a zero of \(L\), this quantity would be \(1\).
+\end{proof}
+
+\section{The real-axis obstruction and the exact endpoint}\label{sec:endpoint}
+\begin{lemma}[Landau principle in the required sign convention]\label{lem:landau}
+Let \(g\ge0\) be locally integrable on \([1,\infty)\), and suppose the
+integral \(G(s)=\int_1^\infty g(y)y^{-s}\dd y\) has finite real abscissa
+of convergence \(b\). Then \(G\) does not extend holomorphically to a
+neighborhood of \(b\). If \(G\) has a simple pole there, its residue
+is positive.
+\end{lemma}
+\begin{proof}
+The integral is holomorphic in \(\Re s>b\); for differentiation on a
+compact subregion, a slightly smaller real exponent still exceeds
+\(b\) and absorbs every fixed power of \(\log y\).
+At real \(s_0>b\), the Taylor coefficients of \(G(s_0-z)\) are
+\(\int_1^\infty g(y)y^{-s_0}(\log y)^j\dd y/j!\ge0\).
+If \(G\) were holomorphic across \(b\), choose \(s_0\) close enough
+to \(b\) that the Taylor disk contains a real \(z>s_0-b\).
+The nonnegative exponential series and monotone convergence imply
+convergence of \(G(s_0-z)\) as an integral, contrary to the definition
+of \(b\). If the singularity is a simple pole, positivity on the real
+axis immediately to its right excludes a negative residue, and a
+zero residue would be removable.
+\end{proof}
+
+\begin{theorem}[Endpoint deduction from Theorem~\ref{thm:input}]\label{thm:rh}
+Assume the family of one-sided inequalities in Theorem~\ref{thm:input}.
+Then every nontrivial zero of the Riemann zeta function lies on
+\(\Re s=1/2\).
+\end{theorem}
+\begin{proof}
+Suppose that a zero \(\rho\) satisfies \(1/2<\Re\rho<1\).
+The part of \(\Re s\ge1\) other than the pole is classically free of
+zeros. Choose \(1/2<\alpha<\Re\rho\) and \(T>|\Im\rho|\).
+Choose \(d\) according to Proposition~\ref{prop:box}. Abbreviate
+\(A=A_d\), \(R=R_d\), \(c=c_d\), and choose \(C=C_{d,\alpha}\) so that
+\(g(y)=C y^{\alpha-1}-R(y)\ge0\) on \(y\ge1\), as in
+\eqref{eq:alpha-input}. Its transform, initially on \(\Re s>1\), is
+\begin{equation}\label{eq:transform}
+ G(s)=\frac{C}{s-\alpha}
+        -\frac{A(s)}{s(s-1)}+\frac{a}{(s-1)^2}+\frac{c}{s-1}.
+\end{equation}
+Indeed for real \(n\ge1\) and \(\Re s>1\),
+\[
+ \int_n^\infty(n^{-1}-y^{-1})y^{-s}\dd y
+ = \frac{n^{-s}}{s-1}-\frac{n^{-s}}s
+ = \frac{n^{-s}}{s(s-1)}.
+\]
+Absolute convergence follows from \(\lambda_d(n)\le2\Lambda(n)\).
+The other integrals in \eqref{eq:transform} are elementary.
+By Lemma~\ref{lem:constant} the Laurent expression of \(A\) at \(1\) is
+\(as/(s-1)+c+O(s-1)\); thus the double and simple poles at \(1\) in
+\eqref{eq:transform} cancel. The right side gives meromorphic
+continuation into a neighborhood of each point needed below.
+
+By \eqref{eq:logderiv}, at \(\rho\) the residue of \(A\) is
+\(-a m_\rho\), where \(m_\rho\) is the sum of the multiplicities of
+zeros of the untwisted factors there. It is positive as a multiplicity
+sum because the principal factor contains the zero of \(\zeta\), none
+of its omitted Euler factors vanishes in \(\Re s>0\), and the twisted
+factors do not vanish in \(K\). All residues of the untwisted
+logarithmic derivatives enter with the same sign. It follows from
+\eqref{eq:transform} that \(G\) has a nonremovable pole at \(\rho\).
+
+Let \(b\) be the abscissa of convergence of the nonnegative integral.
+The integrability for \(\Re s>1\) gives \(b\le1\). If \(b<\Re\rho\)
+(including \(b=-\infty\)), the integral would be holomorphic at
+\(\rho\), contradicting the meromorphic identity. Hence
+\(1\ge b\ge\Re\rho>\alpha\). If \(b=1\), the removability of the
+pole at \(1\) contradicts Lemma~\ref{lem:landau}. If \(\alpha<b<1\),
+the twisted terms are regular at \(b\), and the only candidate poles
+are untwisted real zeros. In their absence \(G\) is regular at \(b\).
+If some are present, their total multiplicity \(m_b>0\) gives residue
+\begin{equation}\label{eq:negative}
+  \Res_{s=b}G(s)= \frac{a m_b}{b(b-1)}<0.
+\end{equation}
+Both possibilities contradict Lemma~\ref{lem:landau}. Thus no
+right-hand zero exists. The symmetry
+\(\rho\mapsto1-\rho\) of the nontrivial zeros under the functional
+equation excludes any zero with real part less than \(1/2\).
+\end{proof}
+
+\begin{remark}[What the endpoint does and does not require]
+Theorem~\ref{thm:rh} does not take a limit of constants in an estimate
+at \(\Re s=\alpha\). For a hypothetical zero an admissible
+\(\alpha\), a finite height, and a single prime \(d\) are selected in
+that order. All later limits in \(y\) use this fixed \(d\).
+Nor does positivity of \(g\) prescribe the sign of a residue at a
+nonreal pole. It forces a real singularity on the abscissa, and
+\eqref{eq:negative} excludes the only possible real polar sign there.
+\end{remark}
+
+\section{Prime moments as a consequence of the endpoint}\label{sec:moments}
+We turn to an application in which the location of the zeros, rather
+than their independent derivation, is the required input. Put
+\(\dd\mathsf{p}(u)=\dd\theta(u)-\dd u\) on \((0,\infty)\) and
+\[
+ S_{X,F}(t)=\int_0^\infty F(\log(u/X))\exp(it\log(u/X))\dd\mathsf{p}(u),
+ \qquad X\ge2,\quad t\in\R .
+\]
+A fixed smooth \(F\) can depend on \(X\) as long as the supports lie in
+a common compact interval and the finitely many derivative bounds
+used below are uniform. Constants in this section may depend on
+these bounds. In particular the parameter \(t\) does not enter those
+derivative bounds: we handle its oscillatory factor by translating
+the imaginary argument of the Mellin transform.
+
+\begin{proposition}[Uniform smooth moments]\label{prop:smooth}
+Under the conclusion of Theorem~\ref{thm:rh},
+\begin{equation}\label{eq:smooth-moment}
+  |S_{X,F}(t)|\ll_F \sqrt X\log(2+|t|),\qquad t\in\R.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Define \(\widetilde F(z)=\int_{\R} F(u)e^{zu}\dd u\). On any fixed
+vertical strip and for an integer \(A>0\), integration by parts in \(u\)
+gives
+\begin{equation}\label{eq:decay}
+ |\widetilde F(\sigma+i v)|\ll_{F,A}(1+|v|)^{-A}.
+\end{equation}
+This also proves the stated uniformity for families of \(F\).
+We apply the classical smooth explicit formula in the normalization
+\begin{equation}\label{eq:ef}
+ \sum_{n\ge1}\Lambda(n)F(\log(n/X))e^{it\log(n/X)}
+ = X\widetilde F(1+it)
+   -\sum_\rho X^\rho \widetilde F(\rho+it)+ I_{X,F,t},
+\end{equation}
+where the sum is over nontrivial zeros, with multiplicity. One may take
+\[
+ I_{X,F,t}=\frac{1}{2\pi i}\int_{\Re s=-1}
+       -\frac{\zeta'}{\zeta}(s)\, X^s\widetilde F(s+it)\dd s .
+\]
+To justify the contour identity, start with the absolutely convergent
+Mellin inversion on \(\Re s=2\), and cross the pole at \(1\) and
+nontrivial zeros, but not the trivial zeros at \(-2,-4,\ldots\).
+On horizontal edges at heights tending to infinity and staying
+\(\gg1/\log(2+|v|)\) from any zero ordinate, the classical local
+logarithmic derivative bound is \(O(\log^2(2+|v|))\) on the fixed
+strip. Such heights exist by the standard
+\(O(\log(2+|v|))\) bound for the number of zero ordinates in unit
+intervals, with multiplicities. Both facts follow from the classical
+zero-counting formula and the local partial fraction expansion
+\cite[Chapters IX and XIV]{titch}. For each fixed \(t\),
+\eqref{eq:decay} makes the horizontal integrals tend to zero. This
+pointwise contour argument establishes the exact identity for each
+\(t\), after which the terms on the right are estimated uniformly in
+\(t\).
+
+On \(\Re s=-1\), the functional equation and the absolutely
+convergent logarithmic derivative at \(1-s\) give
+\(\zeta'/\zeta(s)=O(\log(2+|\Im s|))\). The line has no zeros or poles,
+and the bound extends to the compact part of the line by continuity.
+Thus \(I_{X,F,t}=O_F(X^{-1}\log(2+|t|))\) by \eqref{eq:decay}.
+For the zero sum, all \(\Re\rho=1/2\), and
+\[
+ \sum_\rho(1+|\Im\rho+t|)^{-3}\ll \log(2+|t|).
+\]
+For this estimate divide the ordinates into unit intervals relative
+to \(-t\), use the unit-interval zero count, and sum
+\((1+|j|)^{-3}\bigl[\log(2+|t|)+\log(2+|j|)\bigr]\).
+This justifies absolute convergence as well. The main term of
+\eqref{eq:ef} is precisely
+\(\int_0^\infty F(\log(u/X))e^{it\log(u/X)}\dd u\),
+by the change of variables \(u=Xe^v\).
+
+Finally, the prime-power terms with exponent at least two can be
+discarded at cost \(O_F(\sqrt X)\). To see this, the support restricts
+\(u\le A_0 X\) for a fixed \(A_0\), and Chebyshev's
+\(\theta(w)\ll w\) gives
+\(\sum_{k\ge2}\theta((A_0 X)^{1/k})
+ \ll \sqrt X+X^{1/3}\log(2X)\ll \sqrt X\).
+The bound is uniform in \(t\) because the weight \(e^{it\log(u/X)}\)
+has magnitude one. Combining these steps proves \eqref{eq:smooth-moment}.
+\end{proof}
+
+\begin{corollary}[The linear fixed test]
+For a fixed \(h\in C_c^\infty((0,\infty))\), the input of
+Theorem~\ref{thm:input} gives
+\[
+ \left|\sum_p(\log p)h(p/B)-B\int_0^\infty h(v)\dd v\right|
+       \ll_h \sqrt B .
+\]
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{prop:smooth} with \(X=B\), \(t=0\), and
+\(F(v)=h(e^v)\).
+\end{proof}
+
+\begin{remark}
+The fixed-test bound is not a claim that the sharp error
+\(\theta(x)-x\) is \(O(\sqrt x)\). Smoothness is essential for summing
+the zero contributions absolutely against a rapidly decreasing
+transform. In particular the two-variable calculation below must
+treat its sharp cutoff separately, even though the product weight
+is smooth.
+\end{remark}
+
+\section{A sharp fixed-ratio correlation}\label{sec:correlation}
+Fix \(r>1\) and \(h\in C_c^\infty((0,\infty))\). We take \(X\) large
+enough, depending on the support of \(h\), that the denominator
+\(\log(uv)\) stays positive on the region used below. Define
+\begin{equation}\label{eq:Q}
+ Q_{h,r}(X)=
+ \iint_{\substack{u,v>0\\ u/r\le v\le ru}}
+ \frac{h(uv/X^2)}{\log(uv)}\dd\mathsf{p}(u)\dd\mathsf{p}(v).
+\end{equation}
+The kernel is interpreted as zero outside the support of its
+numerator; its values on the ratio-boundary rays are included in
+the integral, also when both coordinates are prime. No averaging
+over \(r\) is made. We use total variation only to estimate the
+mass near a moved edge, not to estimate the signed moment itself.
+
+\begin{theorem}[Sharp-edge application]\label{thm:corr}
+Under the input in Theorem~\ref{thm:input},
+\begin{equation}\label{eq:mainQ}
+ |Q_{h,r}(X)|\ll_{h,r} X(\log(2X))^2 .
+\end{equation}
+\end{theorem}
+We give the smoothing construction and estimates individually.
+This makes explicit why the prime atoms do not disappear when the
+cutoff is regularized.
+
+\subsection{Logarithmic coordinates and support}
+Write \(\ell=\log X\), \(x=\log(u/X)\), \(y=\log(v/X)\), and
+\(a_r=\log r\). The cutoff is \(|x-y|\le a_r\).
+The product weight in logarithmic coordinates is
+\[
+ H_X(w)=\frac{h(e^w)}{2\ell+w},\quad w=x+y,
+\]
+defined to be zero outside a fixed compact interval containing the
+support of \(h(e^w)\). For all sufficiently large \(X\) this is smooth
+on \(\R\) and its derivatives of every fixed order are
+\(O_h(1/\ell)\). Whenever the original kernel is nonzero,
+both \(x\) and \(y\) lie in a fixed compact interval, since
+\(2x=(x+y)+(x-y)\) and \(2y=(x+y)-(x-y)\).
+Choose an even real nonnegative cutoff \(\chi\in C_c^\infty(\R)\),
+\(0\le\chi\le1\), identically one on that interval and compactly
+supported in a slightly larger interval \([-D,D]\).
+Multiplying the original kernel by \(\chi(x)\chi(y)\) leaves it
+unchanged.
+
+Choose a circle of circumference \(P>0\) large enough that
+\([-2D,2D]\), the product-weight support, and neighborhoods of
+\(\pm a_r\) are all contained in \((-P/2,P/2)\). Periodize \(H_X\)
+and the interval indicator \(g=\1_{[-a_r,a_r]}\) from this
+fundamental interval. The original \(g(x-y)\), when
+\(\chi(x)\chi(y)\ne0\), has no spurious periodic copy.
+If \(\omega=2\pi/P\) and Fourier coefficients use
+\(P^{-1}\int_{-P/2}^{P/2} f(z)e^{-i\omega k z}\dd z\), then
+\begin{equation}\label{eq:fourier-coeff}
+ |\widehat H_X(m)|\ll_{h,P,A}\ell^{-1}(1+|m|)^{-A},
+ \qquad |\widehat g(k)|\ll_{P,r}(1+|k|)^{-1}.
+\end{equation}
+The first follows by repeated integration by parts. The second
+follows by integrating an exponential on one interval, including
+its constant coefficient. No regularity at the endpoints of \(g\)
+is needed for the estimate.
+
+\subsection{Smoothing without dropping boundary atoms}
+For \(N\ge2\), let \(J_N\) be the nonnegative even trigonometric
+polynomial on this circle obtained by normalizing
+\(\bigl(\sin(N\omega z/2)/\sin(\omega z/2)\bigr)^4\) to probability
+mass one with respect to \(\dd z\). It has degree at most
+\(2(N-1)\); indeed the squared quotient is the square modulus
+of a geometric sum, so its own degree is \(N-1\).
+Its first absolute moment satisfies
+\begin{equation}\label{eq:jack}
+  \int_{-P/2}^{P/2}|z|J_N(z)\dd z\ll_P N^{-1}.
+\end{equation}
+For details, the quotient is \(O_P(\min(N,1/|z|))\) in the
+fundamental interval; it is \(\gg_P N\) on \(|z|\le c_P/N\).
+The normalizing integral of its fourth power is therefore
+\(\asymp_P N^3\). Integrate
+\(N^{-3}|z|\min(N,|z|^{-1})^4\) on the two ranges
+\(|z|\le N^{-1}\) and \(N^{-1}\le|z|\le P/2\) to get
+\eqref{eq:jack}. This is the elementary Jackson kernel estimate
+in the normalization used here; see also \cite{katz}.
+Define \(g_N(z)=\int_{-P/2}^{P/2}g(z-v)J_N(v)\dd v\).
+It is a trigonometric polynomial and its Fourier coefficients are
+bounded in magnitude by \(|\widehat g(k)|\), since the convolution
+multiplier of the probability kernel has absolute value at most one.
+
+\begin{lemma}[Edge mass]\label{lem:edge}
+With the support cutoffs just chosen, replacing \(g(x-y)\) by
+\(g_N(x-y)\) in \eqref{eq:Q} costs
+\[
+ O_{h,r,P}(X+X^2/N).
+\]
+This estimate includes atoms on the two boundary rays.
+\end{lemma}
+\begin{proof}
+For a shift \(v_0\in[-P/2,P/2]\), if
+\(g(x-y)\ne g(x-y-v_0)\), the difference \(x-y\) on the circle lies
+within circular distance \(|v_0|\) of one of the two endpoints.
+This holds also at the exact boundary, with the indicator taken
+closed. For fixed \(x\), the corresponding set of \(y\) in
+\([-D,D]\) lies in a bounded number of intervals of length
+\(O(|v_0|)\), allowing endpoint singletons. Under \(u=Xe^y\)
+each has length \(O_D(X|v_0|)\). On such an interval at physical
+scale \(X\), the positive measure \(\dd\theta(u)\) is bounded by
+the number of integers in the interval times \(O_D(\log X)\).
+Hence \(\dd|\mathsf{p}|\) assigns it at most
+\(O_D((X|v_0|+1)\log X)\), also for a singleton.
+The outer total variation mass on the fixed multiplicative
+support is \(O_D(X)\) by Chebyshev's bound; the product weight is
+\(O_h(1/\ell)\). Multiplying yields \(O_{h,r,P}(X^2|v_0|+X)\).
+Integrating against \(J_N\) and using \eqref{eq:jack} proves
+the claim. The additive term from integer spacing is why the
+smoothing argument remains valid for measures with atoms.
+\end{proof}
+
+\subsection{Summation of the smooth moments}
+For each fixed \(N\), expand the finite series \(g_N(x-y)\) and the
+absolutely convergent series \(H_X(x+y)\). In the two coordinates a
+term with indices \(m,k\) is exactly a product of moments of
+\(\chi\) at \(t=\omega(m+k)\) and \(t=\omega(m-k)\).
+The phases are expressed in the rescaled coordinates \(x,y\),
+so no hidden \(X\)-dependent modulus enters these factors.
+By Fubini for finite measures on a compact support and
+\eqref{eq:fourier-coeff}, the expansion is justified before
+estimating any of the moments. Proposition~\ref{prop:smooth}
+then gives for the smoothed correlation the bound
+\begin{equation}\label{eq:mode-sum}
+\begin{aligned}
+ &{}\ll_{h,r,P}
+ \frac{X}{\ell}
+ \sum_{|k|\le 2N}
+  \frac{1}{1+|k|}
+  \sum_{m\in\mathbb Z}
+   \frac{\log(2+|m+k|)\log(2+|m-k|)}{(1+|m|)^4}
+ \\[-2pt]
+ &{}\ll_{h,r,P}\frac{X}{\ell}(\log(2+N))^3 .
+ \end{aligned}
+\end{equation}
+For the last step bound each logarithm by a constant multiple of
+\(\log(2+|m|)+\log(2+|k|)\). The inner sum is then
+\(O((\log(2+|k|))^2)\), and the remaining sum has the stated
+cubic logarithm by integral comparison.
+Taking \(N=\lceil X\rceil\) and adding the edge cost of
+Lemma~\ref{lem:edge} proves Theorem~\ref{thm:corr}.
+
+\begin{remark}[Boundaries, diagonal, and fixed parameters]
+The estimates require \(r\) and \(h\) fixed; they do not control any
+implicit constants while \(r\) varies with \(X\). The indicator
+contains the diagonal \(u=v\) because \(r>1\).
+The prime-atom diagonal alone is
+\[
+ \sum_p \frac{(\log p)^2}{\log(p^2)}h(p^2/X^2)
+      =\frac12\sum_p(\log p)h(p^2/X^2)=O_h(X).
+\]
+The terms of the product measure involving a Lebesgue coordinate
+put no mass on this line. Thus the diagonal can be retained
+as in \eqref{eq:Q} or removed at an \(O_h(X)\) cost. Neither this
+observation nor the edge bound asserts pointwise cancellation
+at an individual prime gap.
+\end{remark}
+
+\appendix
+\section{Proof dependencies and sign audit}\label{app:audit}
+This appendix separates source obligations from consequences, for
+checking the mathematical claim without needing to read the whole
+Lean development. The public verification report \cite{verify}
+checks the formal upstream development. It does not verify the
+prose arguments, the new smoothed-moment calculation, or an
+independent derivation of the cited arithmetic theorem.
+
+\subsection{Input, deduction, and scope}
+The logical order is as follows:
+\[
+\begin{array}{c}
+ \text{external one-sided prime-remainder theorem}\\[-1pt]
+ +\ \text{fixed-box twist selection}\\
+ \Downarrow\\[-1pt]
+ \text{nonnegative Mellin transform and real-pole sign}\\
+ \Downarrow\\[-1pt]
+ \text{no zeta zeros to the right of }1/2\\
+ \Downarrow\quad\text{functional equation}\\[-1pt]
+ \text{RH}\\
+ \Downarrow\quad\text{smooth explicit formula and ratio-edge estimate}\\[-1pt]
+ \text{fixed-ratio correlation bound}.
+\end{array}
+\]
+The arithmetic input is not deduced from the output of this note.
+Sections~\ref{sec:box} and \ref{sec:endpoint} make no use of
+Proposition~\ref{prop:smooth}. The latter requires RH (through
+Theorem~\ref{thm:rh}) to put the factor \(X^\rho\) at scale \(\sqrt X\).
+It would be circular to insert that moment estimate into an
+independent proof of the same endpoint.
+
+The public Lean project already contains the general one-sided
+nonvanishing criterion, in \texttt{New/Reduction/Zeros/Criterion.lean}.
+Its proof selects a quadratic twist and uses a real-axis Landau
+argument. It also already carries out the deduction at arbitrary
+boundaries between a hypothetical zero and \(1/2\).
+This note specializes the argument and presents a direct
+Poisson/mollifier calculation for twist selection. That is a
+difference of presentation, not a claim of priority for the
+analytic implication. The quantitative application in
+Theorem~\ref{thm:corr} is stated as a consequence of this input,
+without claiming optimum logarithms or priority for the estimate.
+
+\subsection{Order of choices}
+An audit of the quantifiers can proceed as follows.
+\begin{enumerate}
+ \item Fix an alleged right-hand zeta zero \(\rho\) with \(\Re\rho<1\).
+ \item Choose \(1/2<\alpha<\Re\rho\); fix \(T>|\Im\rho|\) and an
+       expanded box with \(\sigma=1/2+\delta<\alpha\).
+ \item Let \(U\to\infty\) with these choices fixed. The quadratic-twist
+       moment gives some admissible \(d\) for the chosen box.
+ \item Now hold \(d\) fixed. Use the arithmetic input at
+       \(\epsilon=\alpha-1/2\), and then choose the single constant
+       \(C_{d,\alpha}\) in \eqref{eq:alpha-input}.
+ \item The variable \(y\) in the Mellin integral is independent of
+       \(U\). Every limit in \(y\) is made with \(d,\alpha,T\) fixed.
+\end{enumerate}
+The proof is not based on a sequence of computed
+zero-free regions and does not assert a single usable \(d\) for an
+infinite rectangle. The fact that the exponent savings in the
+twist argument tend to zero as \(\delta\downarrow0\) is harmless:
+every application has a strictly positive fixed \(\delta\).
+
+\subsection{Three sign checks}
+At a zero of order \(m\), the logarithmic derivative has residue
+\(+m\), whether or not the zero is simple. Thus:
+\begin{enumerate}
+ \item The untwisted contribution to \(A(s)\) at such a zero is
+       \(-am\), not \(+am\). A principal Euler factor does not
+       change this in \(\Re s>0\).
+ \item We transform \(Cy^{\alpha-1}-R(y)\) rather than \(R(y)\).
+       The coefficient of \(A(s)\) in this transform is
+       \(-1/[s(s-1)]\).
+ \item At \(b\in(\alpha,1)\) their product is
+       \(+am/[b(b-1)]<0\). The quadratic denominator should
+       not be replaced by its absolute value.
+\end{enumerate}
+At \(s=1\), one must subtract \(as/(s-1)\) when defining \(c_d\).
+If one instead subtracts \(a/(s-1)\), the limiting constant
+is larger by \(a\). Inserting that different number into the
+weight would leave a false, nonzero \(1/(s-1)\) term and invalidate
+the proof at \(b=1\). These checks explain why the exact weight
+\(1/n-1/y\) and its normalization matter.
+
+\subsection{Absolute convergence and local uniformity checklist}
+The Euler products and logarithmic derivative series are first
+used in \(\Re s>1\), where absolute convergence justifies
+orthogonality. The nonprincipal twist Dirichlet series is
+continued to \(\Re s>0\) using bounded partial sums for the
+given modulus; no conductor-uniform partial-sum bound is assumed.
+The subsequent uniformity over \(d\in\mathcal{D}_U\) is obtained
+from the quadratic moment and dual Poisson expansion, not from
+this convergence fact. The term-by-term Mellin integration
+for \(A(s)\) is performed in \(\Re s>1\) before a meromorphic
+identity is used. Lastly, after the fixed box is selected,
+the candidate real boundary \(b\) lies in \((\alpha,1]\), where
+the required meromorphic continuation is provided by
+\eqref{eq:transform}. There is no assumption of global
+integral convergence to its left.
+
+\section{What the imported family gives for other fixed moduli}\label{app:moduli}
+We include this extension to identify exactly which arithmetic
+hypotheses in Section~\ref{sec:box} depend on the choice of \(q\), and
+to separate an input about a single modulus from an input about the
+whole family. This is another exposition of an implication already
+present in the upstream development \cite{lean}. It is not required
+for Theorem~\ref{thm:rh}.
+
+\begin{proposition}[Nonvanishing for a fixed \(\psi\)]\label{prop:general}
+Suppose the external theorem in \cite{lean} is available for every
+positive multiple of \(18480\). Let \(m_0\ge1\) be fixed and let
+\(\psi\) be a Dirichlet character modulo \(m_0\). Then
+\(L(s,\psi)\ne0\) in \(1/2<\Re s<1\).
+This applies also to imprimitive \(\psi\).
+\end{proposition}
+\begin{proof}
+Take \(q'=18480m_0\) and \(d_0'=q'/2-1\). Then \(q'\) is divisible by
+\(16\), hence \(d_0'\equiv7\bmod8\). The relation
+\(q'=2(d_0'+1)\) and oddness of \(d_0'\) give
+\((d_0',q')=1\). The required admissible primes exist in the fixed
+progression \(d\equiv d_0'\bmod q'\), and for them the upstream bound
+applies with exactly the same exponent and the normalized
+main term \(a'=1/\varphi(q')\).
+Let \(\psi'\) be the character induced modulo \(q'\) by \(\psi\).
+In \(\Re s>1\) and then by continuation,
+\[
+ L(s,\psi')=L(s,\psi)
+        \prod_{\substack{p\mid q'\\p\nmid m_0}}
+          (1-\psi(p)p^{-s}).
+\]
+Each extra factor is nonzero in \(\Re s>0\), so any putative zero
+of \(L(s,\psi)\) in \(1/2<\Re s<1\) is a zero of one of the
+untwisted factors at the larger modulus.
+
+We record why each proof step continues to apply. The character
+orthogonality sum in \eqref{eq:logderiv} is now over all characters
+modulo \(q'\), still a fixed finite set. Poisson separation
+\eqref{eq:poisson} uses only \((d,q')=1\) and
+\(\bar d\equiv\overline{d_0'}\bmod q'\). The term \(c_\xi(b)\)
+is now the normalized finite Fourier sum modulo \(q'\);
+its bound by one neither distinguishes primitive characters
+nor depends on \(d\). The length of the dual sum is
+\(q'U/N\le q'\sqrt U\), so the proof of \eqref{eq:frequency-block}
+applies with an implicit constant depending on \(q'\).
+The growth of the progression and the divisor bounds are the
+same. Thus Proposition~\ref{prop:box} holds for \(q'\)
+and gives a single \(d\) for all twisted characters modulo \(q'\).
+The Laurent cancellation at \(1\) uses the unique principal
+character modulo \(q'\) and its residue weight \(a'\). At a zero
+of \(\psi'\), the untwisted multiplicity sum is positive, giving
+a pole. The contradiction at the real abscissa is exactly
+\eqref{eq:negative} with \(a'\) instead of \(a\).
+\end{proof}
+
+A single \(q\) suffices for the zeta result because the principal
+character modulo that \(q\) has the desired zeta factor. It does
+not logically imply the upstream arithmetic inequalities for
+all moduli. Conversely, the proposition is useful for separating
+the analytic argument from the arithmetic input: if an input
+were proved for some other fixed progression with the same
+prime-remainder structure, one could apply this method to the
+untwisted characters of its modulus. We make no claim that
+such an input follows from a finite set of asymptotic tests.
+
+\subsection{Why real untwisted zeros need not be ruled out first}
+For a nonprincipal real character an untwisted real zero inside
+the box would not violate the algebra of \eqref{eq:logderiv}.
+It would contribute to the same nonnegative multiplicity sum
+as every other untwisted zero. Rather than eliminating it by
+a separate zero-free-region argument, the method uses its
+negative contribution to the real residue of the \emph{positive}
+transform. This distinction is important for comparing methods:
+assuming absence of real zeros for all the relevant characters
+would be a stronger hypothesis than the proof needs.
+
+There are two exceptional-looking points that require no such
+assumption. At \(s=1\) the pole of the principal \(L\)-function
+is removed in \eqref{eq:transform} by the exact main term and
+centering. At \(s=0\) the Mellin kernel denominator can vanish,
+but the candidate real abscissa satisfies \(b>\alpha>1/2\);
+this point is never encountered. Imprimitive Euler factors
+may have zeros on the imaginary axis, which likewise
+do not affect the argument. The only divisor powers
+whose logs enter the centering problem have been retained
+in the original \(\Lambda\)-weighted input.
+
+\subsection{A sufficient abstract condition and some non-implications}
+For a proposed zero \(\rho\), the proof only needs one \(d\) for which
+two properties hold simultaneously:
+\begin{itemize}
+ \item \(R_d(y)\le C y^{\alpha-1}\) eventually for some
+       \(1/2<\alpha<\Re\rho\);
+ \item no twisted term vanishes either at \(\rho\) or on the real
+       interval \((\alpha,1)\).
+\end{itemize}
+The nested-box construction is one way to guarantee the second,
+more than pointwise nonvanishing at a single complex number.
+The all-\(d\) arithmetic input guarantees that the selected
+twist also satisfies the first. A remainder bound for one
+arbitrarily chosen \(d\) does not suffice for this reasoning
+unless the second property is separately checked for that same
+\(d\). An absolute bound for a sum of different \(R_d\)'s could
+also lose the detectable pole, so it is not automatically a
+substitute for the hypotheses here.
+
+Likewise, an upper bound \(R_d(y)\ll(\log y)^{-A}\) for arbitrary
+fixed \(A\) does not allow the use of \(Cy^{\alpha-1}\) at a fixed
+\(\alpha<1\). For any fixed \(A\) and any \(\alpha<1\),
+\(y^{1-\alpha}(\log y)^{-A}\to\infty\). The fact that
+Lemma~\ref{lem:constant} gets this sort of rapid logarithmic
+decay from a classical theorem is useful for normalization but
+does not establish the essential positive-integrand assertion.
+
+\section{A separate linear criterion for comparison}\label{app:linear}
+To compare the imported one-sided statement with the more familiar
+one-sided prime-counting problem, we give a criterion for the
+ordinary \(\theta\) error. It is not used to establish
+Theorem~\ref{thm:rh}; its purpose is to mark a possible independent
+arithmetic target without treating it as already proved.
+
+\begin{proposition}[One-sided linear detection]\label{prop:linear-detect}
+Fix \(1/2<\alpha<1\). If \(\theta(x)-x\ll_\alpha^+ x^\alpha\)
+for all sufficiently large real \(x\), meaning an upper bound only,
+then \(\zeta\) has no zeros with \(\Re\rho>\alpha\).
+\end{proposition}
+\begin{proof}
+Put \(E(x)=\theta(x)-x\) and increase a positive \(C\)
+until \(Cx^\alpha-E(x)\ge0\) for \(x\ge1\). For \(\Re s>1\),
+partial summation and the definition of \(\Lambda\) give
+\begin{equation}\label{eq:e-theta}
+ \begin{split}
+ s\int_1^\infty E(x)x^{-s-1}\dd x
+   &=\sum_{p}(\log p)p^{-s}-\frac{s}{s-1}\\
+   &=-\frac{\zeta'}{\zeta}(s)-\frac{s}{s-1}
+        -\sum_{\substack{p\\k\ge2}}(\log p)p^{-ks}.
+ \end{split}
+\end{equation}
+The prime-power series is absolutely convergent in
+\(\Re s>1/2\), locally uniformly there, by
+\(\sum_{k\ge2}p^{-k\sigma}=p^{-2\sigma}/(1-p^{-\sigma})\)
+for fixed \(\sigma>1/2\). The two terms with a pole at \(s=1\)
+have opposite residues, so the resulting expression is
+holomorphic at \(1\). At any zero \(\rho\) in the testing
+half-plane \(\Re s>1/2\), its residue is \(-m_\rho\).
+In \(0<s<1\) on the real axis there are no zeta zeros: the
+alternating Dirichlet eta series is positive there by grouping
+its consecutive pairs, while its conversion factor
+\(1-2^{1-s}\) is nonzero. On \(s>1\) use the Euler product.
+
+The transform
+\[
+ \int_1^\infty [Cx^\alpha-E(x)]x^{-s-1}\dd x
+       =\frac{C}{s-\alpha}
+          -\frac{1}{s}\left(
+          -\frac{\zeta'}{\zeta}(s)-\frac{s}{s-1}
+          -\sum_{p,k\ge2}(\log p)p^{-ks}\right)
+\]
+therefore has no real singularity to the right of \(\alpha\).
+If a nonreal pole lies to its right, the abscissa of the
+nonnegative integral lies at least as far to the right as that
+pole. Lemma~\ref{lem:landau}, applied to the nonnegative
+function divided by \(x\), gives a contradiction.
+\end{proof}
+
+In this linear criterion the real-axis argument is especially simple,
+since \(\zeta\) has no zeros on the positive real interval \((0,1)\).
+There is no assertion that the given one-sided premise follows
+directly by dropping the twist in \eqref{eq:remainder}. The
+weights \((1-\chi_d(n))\1_{n\equiv1\bmod q}\) cannot be
+discarded from a signed error by monotonicity. In the proof of
+Theorem~\ref{thm:rh} they were handled instead by the analytic
+twist selection and the real-residue sign. Subject to
+Theorem~\ref{thm:rh}, one can of course derive the ordinary
+sharp bound by the standard explicit formula, as reviewed
+next. In this direction the deduction is a consequence of the
+external input, not an independent proof of the one-sided premise.
+
+\subsection{From the endpoint to the sharp linear error}
+For reference, we detail a classical smoothing argument that keeps
+track of the logarithmic loss from a sharp cutoff. This clarifies
+the distinction between the sharp counting bound and the smooth
+\(O_h(\sqrt B)\) bound of Section~\ref{sec:moments}.
+
+Fix \(X\) large. Choose a smooth function \(\eta\) on \(\R\) with
+\(0\le\eta\le1\), \(\eta=1\) for \(v\le-1\) and
+\(\eta=0\) for \(v\ge1\); it is chosen once and for all.
+Let \(\varepsilon=X^{-1}\) and choose a fixed smooth
+\(\omega_0\) supported in \([\log(1/4),\log 2]\).
+For a local weighted count ending at \(X\) use
+\[
+  F_{X}(v)=\omega_0(v)\eta(v/\varepsilon).
+\]
+We bound its explicit formula with \(t=0\), without invoking the
+uniform derivative assumption of Proposition~\ref{prop:smooth}.
+For \(-1\le\sigma\le2\), the integrals of the absolute values of the
+first and second derivatives of \(F_X(v)e^{\sigma v}\) are
+\(O(1)\) and \(O(1/\varepsilon)\), respectively: derivatives of
+\(\eta(v/\varepsilon)\) are supported on an interval of length
+\(2\varepsilon\), and each introduces \(1/\varepsilon\).
+The function itself has \(L^1\) norm \(O(1)\).
+Thus its transform is bounded for \(z=\sigma+it\) by
+\begin{equation}\label{eq:cut-sharp}
+ \left|\widetilde F_X(z)\right|
+ \ll \min\{1,(1+|t|)^{-1},
+                \varepsilon^{-1}(1+|t|)^{-2}\}.
+\end{equation}
+The constant is independent of \(X\). For each fixed \(X\),
+\(F_X\) is smooth with arbitrary finite derivative bounds, so
+the contour identity \eqref{eq:ef} is applicable. Assume RH
+for the moment. Sum \eqref{eq:cut-sharp} over zero ordinates
+using the unit-interval count. Splitting at
+\(\varepsilon^{-1}\) gives
+\[
+ \sum_\rho |\widetilde F_X(\rho)|
+  \ll
+ \sum_{1\le k\le \varepsilon^{-1}}\frac{\log(2+k)}k
+    + \varepsilon^{-1}\sum_{k>\varepsilon^{-1}}
+                            \frac{\log(2+k)}{k^2} + 1
+  \ll \log^2(2/\varepsilon).
+\]
+On \(\Re s=-1\) the integrand is estimated the same way,
+by ordinary integration with the weight
+\(\log(2+|\Im s|)\) and the factor \(X^{-1}\).
+Removing higher prime powers costs \(O(\sqrt X)\) as before.
+The smooth cutoff \(F_X(v)\) can be replaced, on both the prime
+and Lebesgue sides, by \(\omega_0(v)\1_{v\le0}\), at cost
+\(O(\log X)\). Indeed the difference is supported on
+\(|v|\le X^{-1}\), an interval of bounded length in the
+physical variable \(u=Xe^v\), so it contains a bounded number
+of integers, even if one endpoint is prime. Therefore
+\begin{equation}\label{eq:local-sharp}
+ \left|\int_0^X \omega_0(\log(u/X))\dd\mathsf{p}(u)\right|
+           \ll_{\omega_0} \sqrt X\log^2(2X).
+\end{equation}
+
+To obtain the full cumulative error without losing a logarithm,
+take \(b\in C^\infty(\R)\), \(b=1\) for \(u\le1\), \(b=0\) for
+\(u\ge2\), with \(0\le b\le1\). In the physical scale define
+\[
+ f(u)=b(u)-b(2u)\quad(u>0),\qquad f_0(u)=1-b(2u)
+                                  \quad(0<u\le1).
+\]
+For \(0<u\le1\), the elementary telescoping identity is
+\[
+ f_0(u)+\sum_{j\ge1} f(2^j u)
+  =1-b(2u)+\sum_{j\ge1}\bigl(b(2^j u)-b(2^{j+1}u)\bigr)
+  =1.
+\]
+In fact \(f_0(u)=f(u)\) for \(0<u\le1\), but this notation
+separates the top restricted block from the lower smooth
+ones. The support of \(f\) is in \([1/2,2]\).
+The \(j=0\) block is exactly of the form \eqref{eq:local-sharp}
+with \(\omega_0(v)=f(e^v)\), whose support is allowed there.
+For \(j\ge1\) the function \(u\mapsto f(2^j u/X)\) vanishes
+when \(u>X\); thus one can remove the sharp restriction
+in those blocks. Apply the fixed smooth moment at scale
+\(X/2^j\) while that scale is at least \(2\). Their sum of
+bounds is
+\(\ll_f\sum_{j\ge1}\sqrt{X/2^j}\ll_f\sqrt X\).
+The leftover block weights are supported on a fixed bounded
+physical range and are uniformly locally finite in the number of
+nonzero terms at each \(u>0\); their total integral is bounded
+against both \(\dd\theta(u)\) and \(\dd u\).
+We obtain
+\begin{equation}\label{eq:pointwise}
+ |\theta(X)-X|\ll \sqrt X\log^2(2X).
+\end{equation}
+This is a standard non-explicit RH consequence; the calculation
+here is included to make the two uses of smoothing transparent.
+The absolute implied constant depends only on the fixed choice of
+\(b,\eta\).
+
+\begin{corollary}[A criterion, not an independent argument]
+For every \(\varepsilon>0\) the upper bound
+\(\theta(x)-x\le C_\varepsilon x^{1/2+\varepsilon}\) for all
+sufficiently large \(x\) is equivalent to the zeta RH.
+\end{corollary}
+\begin{proof}
+If the family holds, choose \(1/2+\varepsilon<\Re\rho\) at any
+putative right-hand zero and use Proposition~\ref{prop:linear-detect}.
+The functional equation gives the full conclusion. If RH is known,
+\eqref{eq:pointwise} proves the entire family by absorbing logarithms.
+\end{proof}
+The two one-sided statements of this article should therefore not be
+confused. The \(R_d\) bound is an imported weighted inequality in a
+fixed progression, with a twist varying over admissible primes.
+The ordinary \(\theta\) upper bound, even without the lower bound,
+would already solve the endpoint problem if proved independently.
+
+\section{Bandwidth, one-sidedness, and comparison cases}\label{app:bandwidth}
+The fixed-ratio proof quantifies the choices that do not enter the
+main endpoint deduction. It is useful to record them independently
+so that comparisons of alternative numerical regimes do not change
+the analytic input.
+
+\subsection{Keeping the approximation bandwidth explicit}
+Before optimizing the parameter \(N\), the proof gives, under
+the endpoint conclusion,
+\begin{equation}\label{eq:fullN}
+ |Q_{h,r}(X)|\ll_{h,r,P}
+ X+\frac{X^2}{N}+\frac{X}{\log X}(\log(2+N))^3 .
+\end{equation}
+Taking \(N\asymp X\) bounds the geometric error by \(O(X)\).
+Taking \(N\asymp X^{1/2}\) instead gives an \(O(X^{3/2})\)
+geometric error, regardless of any cancellation in the smooth
+Fourier contribution. The larger \(N\) is legitimate only because
+Proposition~\ref{prop:smooth} gives uniform dependence on the
+frequency. A statement at each fixed harmonic with an unspecified
+constant cannot be substituted into \eqref{eq:mode-sum}.
+
+The geometric \(X^2/N\) term is a worst-case bound from the
+absolute number of atoms in the moving edge. It is not an
+asserted lower bound and does not preclude a sharper estimate. It
+also does not establish any cancellation in the omitted strips.
+In particular, taking an absolute bound on the entire two-variable
+kernel would give a much larger quantity. The only place where
+this proof uses the total variation measure is Lemma~\ref{lem:edge}.
+
+\subsection{A weaker zero-free input and the scale of the conclusion}
+Suppose, separately, a zero-free half-plane
+\(\Re s>\alpha_0\) is known for some \(1/2<\alpha_0<1\).
+Using the same explicit formula with all \(\Re\rho\le\alpha_0\)
+gives \(S_{X,F}(t)\ll X^{\alpha_0}\log(2+|t|)\), because
+\eqref{eq:decay} and the zero count are uniform for the real parts
+of all nontrivial zeros. Nothing is required about whether a
+zero with real part exactly \(\alpha_0\) exists. The summation
+of modes then yields
+\[
+ |Q_{h,r}(X)|\ll_{h,r,\alpha_0} X^{2\alpha_0}\log^2(2X)+X
+ \qquad(N=\lceil X\rceil).
+\]
+Thus the quadratic statistic can have useful saving while the
+linear endpoint is still strictly above \(1/2\).
+No converse from a bound for just one fixed \(h,r\) is established
+here, and the correlation calculation does not constitute a proof of
+the stronger zero locations. The logical direction in this note is
+always from the zero-free input to the correlation bound.
+
+\subsection{Fixed smooth weights and possible missed zeros}
+For a fixed \(h\), a linear transform of the smoothed prime sum can
+record a zero with a coefficient proportional to a Mellin value of
+\(h\) at that zero. That coefficient need not be nonzero for
+every hypothetical off-line zero. A theorem about a single fixed
+weight, or about a family with unverified Mellin nonvanishing,
+should therefore not be reported as an equivalent characterization
+of RH. The linear criterion of Proposition~\ref{prop:linear-detect}
+avoids this issue by using the full cumulative prime error, whose
+transform has the factor \(1/s\) and a nonzero residue at each
+candidate zero in the testing half-plane. The bounded correlation
+in Theorem~\ref{thm:corr} is an application for the unchanged fixed
+weight, not a detection assertion.
+
+\subsection{Numerical reproducibility versus verification of implication}
+The accompanying finite audit has separate tests for the exact
+rational factors in the Mellin transform and for the finite
+quadratic Gauss separation. These can detect, for example, use of
+\(\bar d\) in the wrong CRT component, or a lost minus sign in
+\eqref{eq:negative}. They cannot verify a statement about all
+large \(y\), the existence of good twists in arbitrarily large
+intervals, or the analytic conclusion by testing finitely many
+zeros. Kernel verification of the external statement and mathematical
+review of the exposition are different forms of checking. The
+scope of the present manuscript is the latter derivation and its
+application, with the former source credited explicitly.
+
+\section{Reproducibility and finite diagnostics}\label{app:repro}
+The accompanying \texttt{repro/REPRODUCIBILITY.md} describes the source
+build and a standard-library Python audit. It checks the exponent
+expressions for rational margins, the normalization of the Mellin
+kernel, the signs and removable terms, and the CRT/Gauss separation
+for finitely many moduli. The program deliberately uses bounded
+samples; it is not a numerical search for zeta zeros or an
+alternative to the proof. In particular, a passing finite check
+cannot prove Theorem~\ref{thm:input}. The arithmetic statement
+is reproducible separately by the pinned formal development
+and the public kernel verification described in \cite{verify}.
+
+The following table lists several quantities for spotting
+normalization errors in an independent derivation. The third row
+is the \emph{squared} \(\ell^2\) cost after multiplying by the
+pointwise bound for the inverse polynomial.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Term & exponent of \(U\) (ignoring logarithms)\\
+\midrule
+Square pairs in \(P V-1\) & \(1-\delta^2/8\)\\
+Nonsquare pairs in \(P V-1\) & \(1-\delta/4-\delta^2/8\)\\
+Tail times the inverse polynomial & \(1-7\delta/8-\delta^2/4\)\\
+Prime population in fixed progression & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three moment exponents are strictly less than one for each
+admissible fixed \(\delta>0\). The prime population costs a
+factor \(1/\log U\), which is absorbed by any of these fixed
+power gaps. The absolute moment \eqref{eq:jack}, by contrast,
+uses bandwidth of order \(X\) and keeps the additive \(X\)
+edge cost; the two calculations address different issues.
+
+\subsection*{Disclosure}
+This document is an expository preprint, not a peer-reviewed report.
+AI-assisted drafting and computational checks were used. The
+formal theorem imported in Theorem~\ref{thm:input} belongs to the
+cited development. The accompanying tests check finite
+identities and parameter algebra; they are not a formalization
+or a certification of this manuscript. No private research files
+or credentials are required to run them.
+
+\begin{thebibliography}{99}
+\bibitem{lean}
+L. Sernau, Anthropic colleagues, and Claude,
+\emph{Shorter Lean proof of RH and GRH for Dirichlet \(L\)-functions},
+readable edition \texttt{grh/}, commit
+\texttt{72fead102f663d5c7a407964a13dc0cf9d977207}, November 2026.
+\href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh}{Pinned repository}.
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L185-L190}{One-sided input};
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean}{upstream analytic criterion}.
+\bibitem{verify}
+A. V. Sutherland,
+\emph{Verification files for the shorter Lean proof of RH and of GRH for Dirichlet \(L\)-functions},
+27 November 2026.
+\href{https://math.mit.edu/~drew/shortgrh/}{Verification record}.
+\bibitem{dav}
+H. Davenport, \emph{Multiplicative Number Theory}, third ed.,
+revised by H. L. Montgomery, Graduate Texts in Mathematics 74,
+Springer, New York, 2000.
+\bibitem{mvbook}
+H. L. Montgomery and R. C. Vaughan,
+\emph{Multiplicative Number Theory I: Classical Theory},
+Cambridge Studies in Advanced Mathematics 97,
+Cambridge University Press, Cambridge, 2007.
+\bibitem{titch}
+E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-function},
+second ed., revised by D. R. Heath-Brown, Clarendon Press, Oxford, 1986.
+\bibitem{katz}
+Y. Katznelson, \emph{An Introduction to Harmonic Analysis}, third ed.,
+Cambridge Mathematical Library, Cambridge University Press, 2004.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+594 exact exponent checks
+480 exact Mellin checks; 511 residue signs; 4 centering checks
+240 finite CRT/Gauss checks; floating tolerance 3e-8
+No claim of proof certification.
