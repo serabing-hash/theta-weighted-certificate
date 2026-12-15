@@ -1,0 +1,83 @@
+{
+  "diagnostics": [
+    {
+      "D": 11,
+      "F_approx": -0.6494816684343334,
+      "L": 5,
+      "Q_approx": 4.835456956775374,
+      "Q_minus_F_over_XH_over_logX": 0.01890134221207288,
+      "X": 128,
+      "block_averaged_form": 1.0400286855641894,
+      "half_F_minus_grid_approx": 0.6260990801262378,
+      "odd_grid": {
+        "L_odd": -6.790425592132096,
+        "R_center": -0.29068429197850987,
+        "R_square": -0.7217185185957664,
+        "S1": -4.8271828672144155,
+        "S2": 0.0,
+        "one_direction": -0.9508399143434045
+      },
+      "quadrature_delta_F": 3.35805708573389e-07,
+      "quadrature_delta_Q": 1.2544882679321745e-06,
+      "raw_cell_form": 2.567222524137576
+    },
+    {
+      "D": 16,
+      "F_approx": -6.330295143748913,
+      "L": 6,
+      "Q_approx": 3.6264295711598606,
+      "Q_minus_F_over_XH_over_logX": 0.013479443391968791,
+      "X": 256,
+      "block_averaged_form": -0.25353440304338853,
+      "half_F_minus_grid_approx": -5.357911360018672,
+      "odd_grid": {
+        "L_odd": -17.918183633382633,
+        "R_center": -2.90821620874047,
+        "R_square": -0.05876097191100765,
+        "S1": -17.441360265168587,
+        "S2": 0.2973900242932154,
+        "one_direction": 2.192763788144216
+      },
+      "quadrature_delta_F": 9.335138884125627e-07,
+      "quadrature_delta_Q": 1.1848358667521097e-05,
+      "raw_cell_form": -0.4230678691920395
+    },
+    {
+      "D": 22,
+      "F_approx": -17.189257642884968,
+      "L": 7,
+      "Q_approx": 11.315530082151781,
+      "Q_minus_F_over_XH_over_logX": 0.015786763765537528,
+      "X": 512,
+      "block_averaged_form": 8.86488531709339,
+      "half_F_minus_grid_approx": -6.813170579322868,
+      "odd_grid": {
+        "L_odd": -4.527846853562875,
+        "R_center": -1.5829375346404506,
+        "R_square": 0.7958548107004556,
+        "S1": -1.495951309105488,
+        "S2": -0.4633545783977768,
+        "one_direction": -1.781458242119616
+      },
+      "quadrature_delta_F": 1.946292741195066e-06,
+      "quadrature_delta_Q": 4.847891796089243e-05,
+      "raw_cell_form": -0.4437595620205856
+    }
+  ],
+  "finite_checks": {
+    "crt_gauss": 208,
+    "divisor_coefficient": {
+      "integers": 10000,
+      "sawtooth_cutoffs": 474
+    },
+    "jackson": 30,
+    "mellin": 192
+  },
+  "schema": 1,
+  "test_window": {
+    "a": "13/20",
+    "b": "27/20",
+    "quadrature": 128,
+    "r": "3/2"
+  }
+}

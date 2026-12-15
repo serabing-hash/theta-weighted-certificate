@@ -1,0 +1,1469 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{mathtools,amssymb,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ellx}{\ell}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\Res}{Res}
+\hypersetup{pdftitle={Fixed-ratio correlations of prime discrepancies and an odd-grid divisor inequality},pdfauthor={Jongmin Choi}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Fixed-ratio correlations of prime discrepancies]{Fixed-ratio correlations of prime discrepancies and an odd-grid divisor inequality}
+\author{Jongmin Choi}
+\thanks{Independent Researcher, Seoul, Korea. Email: \href{mailto:24ping@naver.com}{\texttt{24ping@naver.com}}. ORCID iD: \href{https://orcid.org/0009-0008-7448-514X}{\mbox{0009-0008-7448-514X}}.}
+\date{15 December 2026}
+\subjclass[2020]{Primary 11N05; Secondary 11M06, 11M20, 42A10}
+\keywords{prime discrepancy, one-sided prime remainder, zero-free strip, Jackson kernel, odd grid, divisor decomposition}
+\begin{abstract}
+We study a quadratic correlation of the actual prime discrepancy measure
+\(\mathrm d\theta(t)-\mathrm dt\), with a fixed smooth product weight and a sharp
+ratio cutoff. Citing a one-sided prime-remainder theorem from a specified
+public Lean development, we give a proof route to a \(3/5\) zero-free
+boundary for the Riemann zeta function and derive the bound
+\(O_{h,r}(X^{5/4}\log^2 X)\) for the correlation. We then transfer this
+estimate to a block-averaged quadratic form and to an odd-grid divisor
+inequality with error \(O_{h,r}(X^{3/2}/\log X)\). The sharp cutoff is kept in
+the statements; the proof accounts for the error of smoothing it and for
+the diagonal, odd-grid normalization, and repeated large prime factors.
+The cited intermediate theorem is an essential input. Neither a new proof
+of the Riemann hypothesis nor a result independent of that input is
+claimed. This manuscript is a preprint; the transfer arguments are not
+asserted to have been formally verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statement of results}\label{sec:intro}
+The error in the prime number theorem controls a linear statistic of
+primes. In a quadratic statistic, the geometric boundary can matter as
+much as the decay of an individual prime sum. Here the relevant boundary
+is a sharp restriction on the ratio of two variables. A direct absolute
+estimate of the entire two-dimensional measure discards the cancellation
+of interest. A direct replacement of the cutoff by a smooth function
+without estimating its effect on the atoms is also insufficient.
+
+The purpose of this paper is to keep track of both issues in the same
+normalization. Three objects are related: a continuous signed correlation,
+a quadratic form in prime errors in short cells, and a one-directional
+sum on the odd integers obtained from the divisor identity
+\(\log m=\sum_{d\mid m}\Lambda(d)\). We give precise statements for each;
+they need not have the same optimal error term. In particular the block
+projection costs \(O(X^{3/2})\), whereas the correlation itself is bounded
+more strongly and can be used directly in the odd-grid argument.
+
+The arithmetic input is a one-sided prime-remainder theorem in the
+readable edition of \cite{Sernau}, pinned to a specific commit.
+The cited development already
+contains stronger final theorems. Our purpose is not to derive a new
+zero-free region relative to that development or to claim new progress
+on its final conjectures. Instead, we isolate the intermediate input,
+explain how it is used, and give the transfers to the fixed-ratio
+quantities explicitly. The novelty asserted here concerns this
+formulation and transfer, not priority for a zero-free estimate.
+
+\subsection{Notation and the correlation}
+Write \(\Lambda\) for the von Mangoldt function, \(\theta(t)=\sum_{p\le
+t}\log p\), and \(\psi(t)=\sum_{n\le t}\Lambda(n)\). The signed measure in
+the main correlation is \(\dd\mu(t)=\dd\theta(t)-\dd t\); in particular
+\(\mu\) does not denote the M\"obius function. Fix \(r>1\) and a real
+\(h\in C_c^\infty((0,\infty))\), which may be nonnegative as in the
+motivating application. Put \(\ell=\log X\) and
+\[
+ \Omega_r=\{(u,t)\in(0,\infty)^2:u/r\le t\le ru\},\qquad
+ K_X(u,t)=\frac{h(ut/X^2)}{\log(ut)}\one_{\Omega_r}(u,t).
+\]
+For \(X\) large enough, define this expression as zero wherever
+\(h(ut/X^2)=0\). There is no singular denominator on its support. Choose
+fixed \(0<c<C\), with slack at both ends, so that the support of \(K_X\)
+lies in \([cX,CX]^2\). This follows from the simultaneous product and
+ratio restrictions. We use \(O_{h,r}\) for constants depending on these
+fixed parameters, as well as on auxiliary cutoffs selected once from
+them. Set
+\[
+ Q_X=\iint K_X(u,t)\,\dd\mu(u)\dd\mu(t).
+\]
+All integrals against signed measures below are defined on compact sets
+unless a convergence half-plane is explicitly given. We write
+\(\langle t\rangle=1+|t|\) and \(e(t)=\exp(2\pi i t)\).
+
+\begin{theorem}[Fixed-ratio correlation]\label{thm:main}
+Using the one-sided arithmetic input stated in
+Theorem~\ref{thm:import}, for all sufficiently large real \(X\),
+\[
+ |Q_X|\ll_{h,r} X^{5/4}(\log X)^2.
+\]
+Moreover, the finite Fourier terms \(C_{n,j}\) defined in
+\eqref{eq:coeff} at degree \(N=\lfloor\sqrt X\rfloor\) satisfy
+\[
+ \sum_{|n|,|j|\le N}|C_{n,j}|\ll_{h,r}X^{5/4}(\log X)^2.
+\]
+No Riemann hypothesis or generalized Riemann hypothesis is assumed as a
+separate premise.
+\end{theorem}
+
+\subsection{Cell projection}
+Let \(\Delta=\lfloor\sqrt X\rfloor\) and partition an interval containing
+the support in each coordinate into successive half-open cells
+\(I_i=(x_i,x_i+\Delta]\). Any alignment is allowed; use enough complete
+cells to cover the support and keep them in a fixed compact dilation of
+\((0,\infty)\). Let \(c_i\) be the midpoint of \(I_i\), \(e_i=\mu(I_i)\),
+and define
+\[
+ A_{ij}=\one_{\{I_i\times I_j\subseteq\Omega_r\}}\,
+               \frac{h(c_ic_j/X^2)}{\log(c_ic_j)}.
+\]
+Partition the cells consecutively into groups of \(L=\lceil\ell\rceil\)
+cells, with a possibly shorter last group. Let \(P\) replace entries by
+their arithmetic mean in their group and set \(v=Pe\), where in this
+notation \(e=(e_i)_i\).
+
+\begin{theorem}[Block-averaged form]\label{thm:block}
+In the above setting,
+\[
+ e^\mathsf{T}Ae=Q_X+O_{h,r}(X\Delta/\ell),\qquad
+ v^\mathsf{T}Av=e^\mathsf{T}Ae+O_{h,r}(XL\Delta/\ell).
+\]
+Consequently \(|v^\mathsf{T}Av|\ll_{h,r}X^{3/2}\).
+\end{theorem}
+
+\subsection{One directional divisor inequality}
+Let \(D=H=\lfloor\sqrt X\rfloor\). For positive odd \(n\), put
+\(b_o(n)=\one_{\{n\text{ prime}\}}\log n-2\) and let
+\[
+ U_X(m)=\sum_{n\text{ positive odd}}b_o(n)K_X(n,m)\one_{\{m>n+H\}} .
+\]
+When we apply total variation, \(m\) runs over the positive real axis.
+The sums below take \(m\) odd. Put
+\begin{align*}
+ a_X&=\sum_{\substack{3\le p\le D\\p\ {\rm prime}}}\frac{\log p}{p}
+       +\sum_{\substack{p\ge3,\ j\ge2\\p^j\le CX}}\frac{\log p}{p^j},\\
+ L_o&=\sum_{m\text{ positive odd}}U_X(m)(\log m-2-a_X),\\
+ S_1&=\sum_{\substack{k\ge3,\ k\ {\rm odd}\\ P^+(k)\le D}}
+              \sum_{p>D}\log p\,U_X(pk),\\
+ S_2&=\sum_{\substack{1\le a\le C\\a\ {\rm odd}}}
+              \sum_{D<p<p'}\log(pp')\,U_X(app').
+\end{align*}
+Here and below an index \(p\) or \(p'\) denotes a prime,
+\(P^+(k)\) denotes the largest prime factor of \(k>1\), and \(C\)
+can be enlarged to an integer without modifying the kernel.
+The normalization of the odd grid is \(2\) at each positive odd integer;
+using \(1\) changes the main term.
+
+\begin{theorem}[Odd-grid inequality]\label{thm:odd}
+In this notation,
+\[
+ S_1+S_2-L_o=-\tfrac12 Q_X+O_{h,r}(X^{3/2}/\log X).
+\]
+In particular
+\[
+ |S_1+S_2-L_o|\ll_{h,r}X^{3/2}/\log X .
+\]
+Thus the one-sided lower bound has the same error, with the original
+weights and without adjusting \(r\).
+\end{theorem}
+
+\subsection{Proof layout and dependence}
+Sections~\ref{sec:input}--\ref{sec:landau} isolate the cited arithmetic
+input and the selection of one quadratic twist for a fixed height.
+Section~\ref{sec:moments} derives estimates for smooth logarithmic
+moments. Sections~\ref{sec:fourier}--\ref{sec:transfers} give the three
+transfers, keeping all lattice normalizations explicit. The appendix
+collects review checks and optional consequences. No earlier manuscript
+of the author is needed as a premise. The computational supplement is
+only a reproducibility aid for finite identities and arithmetic
+classification, not evidence in place of a proof.
+
+\section{The imported one-sided arithmetic input}\label{sec:input}
+Throughout this section and the next two, \(q=18480\) is fixed and \(d\)
+denotes a prime with \(d\equiv9239\pmod q\); thus
+\((9239,q)=1\), \(q=2(9239+1)\), and \(d\equiv3\pmod4\).
+In particular \(q\mid 2(d+1)\) and \(q\nmid(d+1)\).
+Use \(\chi_d(n)=(n/d)\), the Legendre symbol, including its zero values.
+For \(j=1\) or \(q\), set
+\begin{align}
+ \lambda_{d,j}(n)&=\Lambda(n)\one_{\{n\equiv1\bmod j\}}(1-\chi_d(n)),
+                 &&n\ge1,\label{eq:lambda}\\
+ a_j&=\varphi(j)^{-1},\qquad
+ A_{d,j}(s)=\sum_{n\ge1}\lambda_{d,j}(n)n^{-s},
+                 &&\Re s>1.\label{eq:series}
+\end{align}
+Write \(c_{d,j}\) for the value at \(1\) of
+\(A_{d,j}(s)-a_j s/(s-1)\), and
+\begin{equation}\label{eq:remainder}
+ R_{d,j}(y)=
+ \sum_{n\le y}\lambda_{d,j}(n)(n^{-1}-y^{-1})-a_j\log y-c_{d,j}
+ \quad (y\ge1).
+\end{equation}
+In particular \(c_{d,j}\) is not the constant term of \(A_{d,j}\)
+itself; the two constants differ by \(a_j\).
+
+\begin{theorem}[External input, Sernau et al.]\label{thm:import}
+For each such fixed prime \(d\), there is a constant \(C_d\) such that
+\(R_{d,q}(y)\le C_d y^{-2/5}\) for all real \(y\ge1\).
+\end{theorem}
+
+\begin{proof}[Identification with the cited theorem]
+This is the specialization with \(\varepsilon=1/10\) of the intermediate
+theorem {\small\texttt{eventually\_\allowbreak primeRemainder\_\allowbreak le\_rpow}} in
+\texttt{OneSidedBound.lean} at the commit fixed in
+\cite{Sernau}. The parameter \(q\) is a positive multiple of \(18480\).
+For each selected \(d\), the above congruences and the lower bound on
+\(d\) for all sufficiently large choices supply the parameter
+requirements (equivalently use the specialized parameter constructor in
+the same development). The cited declaration supplies the inequality for
+sufficiently large real \(y\); continuity on compact intervals extends
+it to \(y\ge1\) after enlarging the constant. The next paragraph identifies
+the normalization in \eqref{eq:remainder}. We only need primes \(d\)
+beyond any fixed lower bound, and make no assertion about a bound uniform
+in \(d\).
+\end{proof}
+
+Let \(P_{d,j}(v)=\sum_{n\le v}\lambda_{d,j}(n)\). The prime number theorem
+in the fixed progression modulo \(jd\) gives, for each fixed \(M>0\),
+\begin{equation}\label{eq:fixed-pnt}
+ P_{d,j}(v)=a_j v+O_{d,j,M}(v(\log(2v))^{-M}).
+\end{equation}
+Indeed, averaging the two factors in \eqref{eq:lambda} over the reduced
+classes of the fixed modulus gives \(a_j\): by the Chinese remainder
+theorem the mean of \(\chi_d\) over its reduced classes is zero,
+whereas the progression indicator selects one class modulo \(j\).
+The terms at prime powers with prime dividing the modulus are bounded
+by a fixed multiple of \(\log(2v)\). Neither this estimate nor the
+usual fixed-modulus PNT is a uniform assertion in the modulus.
+
+For every \(y\ge1\) the uncentered sum in \eqref{eq:remainder} equals
+\(\int_1^y P_{d,j}(v)v^{-2}\dd v\), by integrating each indicator
+\(\one_{[n,\infty)}(v)\). Also, for \(\Re s>1\),
+\[
+ A_{d,j}(s)=s\int_1^\infty P_{d,j}(v)v^{-s-1}\dd v
+           =\frac{a_js}{s-1}
+               +s\int_1^\infty(P_{d,j}(v)-a_j v)v^{-s-1}\dd v.
+\]
+Approaching \(1\) along the real axis in the second term and using
+\eqref{eq:fixed-pnt} shows that
+\(c_{d,j}=\int_1^\infty(P_{d,j}(v)-a_j v)v^{-2}\dd v\).
+Character orthogonality confirms analyticity of the subtracted
+logarithmic derivative at \(1\), as also encoded in
+\texttt{PrimeError.lean} at the same commit.
+Thus the constant is the limiting constant of the weighted sum after
+subtracting \(a_j\log y\), not an adjustable parameter. In particular
+\[
+ R_{d,j}(y)=-\int_y^\infty (P_{d,j}(v)-a_jv)v^{-2}\dd v
+      =O_{d,j,M}((\log(2y))^{-M}),
+\]
+where the last statement uses a larger exponent in
+\eqref{eq:fixed-pnt}. This last classical estimate alone does not imply
+Theorem~\ref{thm:import}: logarithmic savings and a fixed power saving
+are different. The imported inequality is one-sided; no bound on
+\(-R_{d,q}\) of that strength is imported.
+
+The public verification report \cite{Sutherland} concerns the Lean
+development. It does not verify the deductions in this paper, nor does
+agreement of finite numerical tests verify the asymptotic claim.
+The use of the intermediate result in this article should be read with
+precisely that distinction.
+
+\section{A quadratic twist avoiding a fixed box}\label{sec:twists}
+This section supplies a simultaneous assertion for the finitely many
+characters of the fixed modulus \(q\). The height is held fixed while
+the auxiliary prime \(d\) is selected. It is not necessary to find a
+single twist which works at all heights.
+
+\begin{proposition}\label{prop:twist}
+Fix \(T_0\ge1\). There is a prime \(d\equiv9239\pmod q\), as large as
+desired, for which all Dirichlet characters \(\xi\bmod q\) satisfy
+\[
+ L(s,\xi\chi_d)\ne0,\qquad
+ s\in\mathcal K=\{s:3/5\le\Re s\le1,\ |\Im s|\le T_0\}.
+\]
+\end{proposition}
+
+We give the details because a fixed-box claim cannot be replaced by a
+uniform estimate as \(T_0\) grows. Let \(\sigma=7/12\) and let
+\(\mathcal K'\) be a closed rectangle strictly containing
+\(\mathcal K\) in its interior, with \(\Re s\ge\sigma\).
+For \(U\to\infty\) write
+\(\mathcal D_U=\{d: U<d\le2U,\ d\ {\rm prime},
+d\equiv9239\bmod q\}\). Its cardinality is asymptotic to
+\(U/(\varphi(q)\log U)\). Constants in this section may depend on
+\(\mathcal K'\) and \(q\), but not on \(U\).
+
+\subsection{A dyadic character moment}
+For a nonsquare positive integer \(k\), the Jacobi symbol
+\((k/d)\) on odd integers \(d\), extended by zero on even integers,
+is a nonprincipal Dirichlet character of modulus dividing \(8k\)
+or equivalently induced to modulus \(8k\). This follows by quadratic
+reciprocity and the supplementary law at 2: an odd prime with odd
+valuation can be tested in a reduced residue class while holding the
+other local components fixed, and in its absence the nonsquare part is
+2. P\'olya--Vinogradov, including the imprimitive case \cite{Davenport}, therefore gives
+\begin{equation}\label{eq:pv}
+ \left|\sum_{\substack{U<d\le2U\\ d\ {\rm odd}}}(k/d)\right|
+ \ll \sqrt{k}\log(2k).
+\end{equation}
+For a square \(k\) we only use the trivial bound \(O(U)\).
+Consequently, for \(J\ge1\) and arbitrary complex \(z_n\) with
+\(|z_n|\le Z\) for \(J\le n<2J\),
+\begin{equation}\label{eq:secondmoment}
+ \sum_{d\in\mathcal D_U}\left|\sum_{J\le n<2J}z_n\chi_d(n)\right|^2
+ \ll Z^2(UJ+J^3)\log(2J).
+\end{equation}
+To see this, first enlarge the outer sum of nonnegative squares to all
+odd \(d\). Then expand. If \(nm\) is a square, write
+\(n=av^2,\ m=aw^2\) with the same squarefree \(a\). There are
+\(O(J/a)\) such pairs for a fixed \(a\le2J\); summing gives
+\(O(J\log(2J))\). For nonsquare \(nm\) one uses \eqref{eq:pv} with
+\(k=nm\) and sums over \(O(J^2)\) pairs. Expanding after enlargement is
+essential: the individual terms in the expanded expression need not
+be nonnegative, and \eqref{eq:pv} is not applied to a sum over primes.
+
+\subsection{A smoothed initial sum and its tail}
+Let \(\vartheta\) be smooth with \(0\le\vartheta\le1\), equal to one on
+\([0,1]\) and zero on \([2,\infty)\). Put \(M=\sqrt U\) and
+\[
+ P_{d,\xi}(s)=
+ \sum_{n\ge1}\xi(n)\chi_d(n)n^{-s}\vartheta(n/M).
+\]
+We claim that, uniformly for \(s\in\mathcal K'\),
+\begin{equation}\label{eq:tail}
+ \sum_{d\in\mathcal D_U}|L(s,\xi\chi_d)-P_{d,\xi}(s)|^2
+       \ll U^{3/2-\sigma}\log(2U).
+\end{equation}
+The character \(\xi\chi_d\) modulo \(qd\) is nonprincipal, even when
+\(\xi\) is imprimitive. For fixed \(d\) its partial sums are bounded,
+so the Dirichlet series converges locally uniformly in \(\Re s>0\).
+Hence a telescoping smooth partition represents the tail exactly as
+a sum over \(N=2^j M\), \(j\ge0\), with weights
+\(w(n/N)\), where \(w(x)=\vartheta(x/2)-\vartheta(x)\).
+Let \(W_s(t)\) be the Fourier transform, with sign \(e(-tx)\), of
+\(w(x)x^{-s}\) on the positive real axis and zero elsewhere.
+Both \(W_s\) and its first derivative decrease faster than any fixed
+inverse power of \(\langle t\rangle\), uniformly in \(\mathcal K'\);
+the underlying function is smooth on a fixed compact subinterval of
+\((0,\infty)\).
+
+Poisson summation modulo \(qd\) evaluates the \(N\)-piece as
+\begin{equation}\label{eq:poisson}
+ \frac{N^{1-s}}{d}\,\tau(\chi_d)\chi_d(q)
+ \sum_{b\ne0} c_\xi(b)\chi_d(b)W_s\bigl(bN/(qd)\bigr),\qquad
+ c_\xi(b)=\frac1q\sum_{a\bmod q}\xi(a)e(ba\overline{9239}/q).
+\end{equation}
+Indeed, separate the residues modulo \(q\) and \(d\) by the Chinese
+remainder theorem. The residue \(d\bmod q\) is fixed, so the inverse of
+\(d\) in the first factor is \(\overline{9239}\). In the second factor
+the quadratic Gauss sum at frequency \(b\bar q\) is
+\(\tau(\chi_d)\chi_d(b)\chi_d(q)\), including zero if \(d\mid b\).
+The zero frequency disappears. We only use \(|c_\xi(b)|\le1\) and
+\(|\tau(\chi_d)|=\sqrt d\).
+
+Set \(M_1=qU/N\) and \(v=d/U\). Fold negative frequencies onto positive
+ones using \(\chi_d(-1)=-1\). For \(b>0\) the resulting coefficient is
+\[
+ B_b(v)=c_\xi(b)W_s(b/(M_1v))
+          -c_\xi(-b)W_s(-b/(M_1v)).
+\]
+On \(1\le v\le2\) and \(b\) in a dyadic range \([J,2J)\), \(B_b\)
+and \(\partial_v B_b\) are \(O_A((1+J/M_1)^{-A})\) for any fixed
+\(A>0\); differentiating introduces a factor \(b/M_1\) absorbed by
+rapid decrease. This dependence on \(v\) must be retained before
+applying \eqref{eq:secondmoment}. If
+\(B_d^*(v)=\sum_{J\le b<2J}B_b(v)\chi_d(b)\), the fundamental theorem
+of calculus and Cauchy--Schwarz give
+\[
+ \sup_{1\le v\le2}|B_d^*(v)|^2
+ \le 2|B_d^*(1)|^2+2\int_1^2|(B_d^*)'(v)|^2\dd v .
+\]
+Now apply \eqref{eq:secondmoment} at each fixed \(v\), for both terms,
+before evaluating at \(d/U\). The \(\ell^2(\mathcal D_U)\) norm of the
+sum in \eqref{eq:poisson} is at most a fixed multiple of
+\[
+ \sum_{\substack{J\ge1\\J\ {\rm dyadic}}}
+     \bigl((UJ+J^3)\log(2J)\bigr)^{1/2}(1+J/M_1)^{-4}
+ \ll_q \bigl(UM_1\log(2U)\bigr)^{1/2}.
+\]
+For \(1\le M_1\le q\sqrt U\), split at \(M_1\). Below it the
+successive powers are geometric, and \(M_1^3\le q^2UM_1\);
+above it the displayed decay makes both ranges summable.
+For \(M_1<1\), the left side is \(\ll\sqrt U\,M_1^4\), which is
+smaller than the right side. The prefactor in \eqref{eq:poisson} is
+\(\ll N^{1-\sigma}/\sqrt U\), so the entire \(N\)-piece has norm
+\(\ll_q \sqrt{U\log(2U)}\,N^{1/2-\sigma}\).
+The geometric sum over \(N\ge M\) converges because
+\(\sigma>1/2\), and squaring yields \eqref{eq:tail}.
+This argument permits the imprimitive \(\xi\) without any parity
+assumption on \(\xi\).
+
+\subsection{A short inverse and the fixed-box conclusion}
+Write \(\mu_{\mathrm M}\) for the M\"obius function, set
+\(W=\lfloor(\log U)^{24}\rfloor,\ Y=2MW\), and define
+\[
+ V_{d,\xi}(s)=\sum_{1\le l\le W}
+             \mu_{\mathrm M}(l)\xi(l)\chi_d(l)l^{-s}.
+\]
+For \(U\) sufficiently large \(W<M\). Expanding the product gives
+\begin{align*}
+ P_{d,\xi}(s)V_{d,\xi}(s)-1
+ &=\sum_{W<n\le Y}z(n)\xi(n)\chi_d(n)n^{-s},\\
+ z(n)&=\sum_{\substack{l\mid n\\l\le W}}\mu_{\mathrm M}(l)
+                                  \vartheta(n/(lM)).
+\end{align*}
+For \(n\le W\) the smooth factor is one; the divisor sum is zero
+except at \(n=1\). At all \(n\), \(|z(n)|\le\tau(n)\), where here
+\(\tau(n)\) is the number of divisors, not the Gauss sum. As above,
+expand the sum of squares over all odd \(d\), using \eqref{eq:pv}
+in the nonsquare case. For \(nm=k^2\) the possible pairs and their
+divisor factors are together \(O_\epsilon(k^\epsilon)\), from the
+elementary divisor bound, since they are bounded by \(\tau(k^2)^3\).
+Also \(k>W\). The nonsquare contribution is bounded via
+\(\sqrt{nm}\log(2nm)\) and separation of the two sums. For
+\(\epsilon=1/24\) we obtain, uniformly in the box,
+\begin{align}
+ \sum_{d\in\mathcal D_U}|P_{d,\xi}V_{d,\xi}-1|^2
+ &\ll U W^{1-2\sigma+\epsilon}+Y^{3-2\sigma+\epsilon}
+       =o(U/\log U). \label{eq:mollifier}
+\end{align}
+The two exponents can be checked separately:
+\(1-2\sigma+\epsilon=-1/8\), giving a third power of
+\((\log U)^{-1}\), and
+\(3-2\sigma+\epsilon=15/8\), giving \(U^{15/16}\) times a fixed
+power of \(\log U\). In the separation, one distributes the
+\(\epsilon\) between divisor bounds and the logarithm; no precise
+divisor asymptotic is needed.
+
+We have \(|V_{d,\xi}|\ll W^{1-\sigma}\). Multiplying \eqref{eq:tail}
+by the squared bound shows that replacing \(P_{d,\xi}\) by \(L\)
+in \eqref{eq:mollifier} costs
+\(O(U^{11/12}(\log U)^{21})=o(U/\log U)\).
+For the analytic function \(L(s,\xi\chi_d)V_{d,\xi}(s)-1\), the
+squared modulus at each \(s\in\mathcal K\) is at most its mean over
+a fixed-radius disk contained in \(\mathcal K'\). In particular the
+supremum on \(\mathcal K\) is bounded by a fixed multiple of its area
+integral on \(\mathcal K'\). Sum over the finitely many \(\xi\bmod q\)
+and over \(d\in\mathcal D_U\), and apply the uniform bound just proved.
+The result is \(o(\#\mathcal D_U)\). Hence for some such \(d\), all
+characters have \(\sup_{\mathcal K}|LV-1|<1/2\), implying that no
+factor \(L\) vanishes there. This proves Proposition~\ref{prop:twist}.
+
+\section{A real-axis singularity and the zero-free consequence}\label{sec:landau}
+We give the sign argument explicitly. Its input is
+Theorem~\ref{thm:import}, not the final zero-free criterion in the
+cited Lean development. The key is that a pole of a nonnegative
+Mellin transform on its real convergence boundary cannot have
+negative residue.
+
+\begin{lemma}[Real boundary of a positive Mellin transform]\label{lem:landau}
+Let \(g\ge0\) be locally integrable on \([1,\infty)\). Suppose
+\(G(s)=\int_1^\infty g(y)y^{-s}\dd y\) has finite abscissa of convergence
+\(b\). Then \(G\) cannot extend holomorphically to a neighborhood of
+\(b\). If it extends meromorphically there with at most a simple pole,
+the residue at a pole is strictly positive.
+\end{lemma}
+\begin{proof}
+For a real \(s_0>b\), differentiation in the initial half-plane gives
+the Taylor coefficients of \(G(s_0-z)\) as
+\(\int_1^\infty g(y)y^{-s_0}(\log y)^k\dd y/k!\), all nonnegative.
+If \(G\) is holomorphic in a neighborhood of \(b\), choose \(s_0>b\)
+close enough that its Taylor disk extends past \(z=s_0-b\). This is
+possible by taking a disk centered at \(b\), and a strictly smaller
+one centered at \(s_0\). For a real \(z>s_0-b\) in this disk, monotone
+convergence using the exponential series gives convergence of the
+integral at \(s_0-z<b\), a contradiction. If there is a simple pole at
+\(b\), a negative residue would make \(G(s)\) negative for real \(s>b\)
+sufficiently close to \(b\). A zero residue at a simple pole is
+impossible. This argument is the usual Landau principle in the
+normalization needed here; see also \cite{Titchmarsh}.
+\end{proof}
+
+\begin{proposition}\label{prop:zero}
+Theorem~\ref{thm:import} and Proposition~\ref{prop:twist} imply that
+\(\zeta(s)\ne0\) for \(\Re s>3/5\) wherever \(\zeta(s)\) is finite.
+\end{proposition}
+\begin{proof}
+Assume that \(\rho\) is a zero with \(\Re\rho>3/5\).
+Euler's product and the classical nonvanishing on \(\Re s=1\)
+allow us to assume \(3/5<\Re\rho<1\). Fix
+\(T_0>|\Im\rho|+1\) and choose \(d\) by Proposition~\ref{prop:twist}.
+Abbreviate \(A=A_{d,q},\ a=a_q\) and \(c_d=c_{d,q}\).
+Character orthogonality first gives, on \(\Re s>1\),
+\begin{equation}\label{eq:lprime}
+ A(s)=a\sum_{\xi\bmod q}
+        \left(\frac{L'}{L}(s,\xi\chi_d)-\frac{L'}{L}(s,\xi)\right),
+\end{equation}
+and the right side supplies meromorphic continuation.
+The Euler factors at primes dividing \(q\) in the principal
+character's \(L\)-function are nonzero at \(\rho\).
+The twisted factors are nonzero throughout \(\mathcal K\);
+none is principal. Hence \(A\) has at \(\rho\) a simple pole with
+residue \(-a m_\rho\), where \(m_\rho>0\) is the total multiplicity
+of the untwisted zeros there. In particular there is no cancellation
+between untwisted zeros.
+
+By the input, \(g(y)=C_d y^{-2/5}-R_{d,q}(y)\ge0\) for \(y\ge1\).
+For \(\Re s>1\), \eqref{eq:remainder} and direct integration give
+\begin{equation}\label{eq:mellin}
+ G(s)=\int_1^\infty g(y)y^{-s}\dd y
+   =\frac{C_d}{s-3/5}-\frac{A(s)}{s(s-1)}
+      +\frac{a}{(s-1)^2}+\frac{c_d}{s-1}.
+\end{equation}
+Indeed, \(\int_n^\infty(n^{-1}-y^{-1})y^{-s}\dd y
+=n^{-s}/(s(s-1))\). The interchange is absolutely convergent on
+this half-plane. Since \(A(s)=as/(s-1)+c_d+O(s-1)\), the point \(1\)
+in \eqref{eq:mellin} is removable: the double pole cancels exactly and
+the simple poles have opposite residues. At \(\rho\) the pole remains,
+since \(\rho\ne0,1\).
+
+Let \(b\) be the convergence abscissa of the integral. The integral is
+holomorphic on its convergence half-plane, and equals the meromorphic
+expression there by continuation. The pole at \(\rho\) implies
+\(b\ge\Re\rho\), while \eqref{eq:mellin} on the initial half-plane
+implies \(b\le1\). In particular \(b\) is finite. At \(b=1\) the function
+is holomorphic, in contradiction with Lemma~\ref{lem:landau}.
+If \(3/5<b<1\), twisted factors have no zeros at \(b\).
+The only possible singularity there comes from an untwisted real zero.
+If such a zero contributes multiplicity \(m_b>0\), the residue of
+\eqref{eq:mellin} is
+\[
+       \frac{a m_b}{b(b-1)}<0 .
+\]
+If no untwisted factor vanishes, the expression is holomorphic there.
+Both possibilities contradict Lemma~\ref{lem:landau}. This excludes
+\(\rho\). The choice of \(d\) may depend on the fixed box around the
+hypothetical zero; no estimate uniform in \(d\) enters the conclusion.
+\end{proof}
+
+\begin{remark}
+It would not suffice to infer a sign for a complex pole directly from
+\(g\ge0\). The argument instead transfers an obstruction at a complex
+point into a necessary real singularity at or to its right. The minus
+sign of the untwisted logarithmic derivative in \eqref{eq:lprime},
+the minus sign of \(A\) in \eqref{eq:mellin}, and the negative real
+factor \(b(b-1)\) all matter. Changing the definition of the remainder
+or centering it with the wrong constant can break this chain.
+\end{remark}
+
+\section{Uniform logarithmic moments of the prime measure}\label{sec:moments}
+Let \(F\in C_c^\infty(\R)\). For \(X\ge2\) and \(t\in\R\) define
+\[
+ \mathcal S_{X,F}(t)=\int F(\log(u/X))\exp(it\log(u/X))\,\dd\mu(u).
+\]
+We need a bound uniform in real \(t\), because the argument uses a
+number of Fourier modes that grows with \(X\). It is not enough to
+bound a fixed collection of modes.
+
+\begin{proposition}\label{prop:mom}
+Under Proposition~\ref{prop:zero},
+\[
+ |\mathcal S_{X,F}(t)|\ll_F X^{5/8}\log(2+|t|).
+\]
+The estimate is uniform over a family of \(F\) with common compact
+support and uniformly bounded derivatives up to any fixed orders used
+in Mellin inversion and integration by parts.
+\end{proposition}
+\begin{proof}
+We first justify the fixed-line estimate
+\begin{equation}\label{eq:logderiv}
+ \left|\frac{\zeta'}{\zeta}(\sigma'+iv)\right|
+ \ll \log(2+|v|),\quad 5/8\le\sigma'\le2,\quad |v|\ge4.
+\end{equation}
+The disk of radius \(1.395\) about \(2+iv\) lies in \(\Re s>3/5\)
+and avoids the pole at \(1\). There is a holomorphic logarithm of
+\(\zeta\) in this disk, normalized at its center using the Euler
+product. An elementary continuation formula,
+\(\zeta(s)=s/(s-1)-s\int_1^\infty\{x\}x^{-s-1}\dd x\) for \(\Re s>0\)
+away from \(1\), bounds \(|\zeta(s)|\) by a fixed power of \(2+|v|\)
+there. Thus the real part of the logarithm is \(O(\log(2+|v|))\) from
+above, and the value at the center is bounded. Apply
+Borel--Carath\'eodory on radius \(1.385\), then Cauchy's derivative
+estimate on radius \(1.375=2-5/8\), to get \eqref{eq:logderiv}.
+The compact remainder of the line \(\Re s=5/8\) is bounded by
+holomorphicity and nonvanishing; this compact segment does not meet
+the pole at \(1\).
+
+Set \(\widetilde F(s)=\int_{\R}F(x)\exp(sx)\dd x\).
+On a fixed vertical strip, integration by parts gives arbitrary fixed
+inverse powers of the imaginary part, uniformly for the stated
+families. Mellin inversion on \(\Re s=2\) represents the weighted
+\(\Lambda\) sum by
+\[
+ \frac1{2\pi i}\int_{(2)}
+      -\frac{\zeta'}{\zeta}(s)X^s\widetilde F(s+it)\dd s.
+\]
+Move to \(\Re s=5/8\), crossing the simple pole at \(s=1\) with
+residue \(+1\) of \(-\zeta'/\zeta\). The residue gives exactly the
+\(\dd u\) contribution; rapid decay for fixed \(t\) removes the
+horizontal segments. On the new line \eqref{eq:logderiv} and decay
+reduce the bound to
+\[
+ X^{5/8}\int_{\R}\langle v+t\rangle^{-3}\log(2+|v|)\dd v
+           \ll X^{5/8}\log(2+|t|).
+\]
+The last step follows from
+\(\log(2+|v|)\ll\log(2+|t|)+\log(2+|v+t|)\).
+Finally, on the support \(u\ll X\), the total \(\Lambda\) mass on
+powers \(p^j\) with \(j\ge2\) is \(O_F(\sqrt X)\):
+sum Chebyshev's estimate for \(\theta((CX)^{1/j})\), with the
+\(j=2\) term dominating the \(O(\log X)\) remaining terms. The error is
+uniform in \(t\) since the oscillatory weight has magnitude one.
+This proves the estimate for \(\dd\theta-\dd u\).
+\end{proof}
+
+\begin{corollary}\label{cor:linear}
+For any fixed smooth compactly supported \(h\) on \((0,\infty)\),
+\[
+ \left|\sum_p(\log p)h(p/B)-B\int_0^\infty h(u)\dd u\right|
+       \ll_h B^{5/8}\qquad (B\to\infty).
+\]
+In particular the \(B^{3/4}\) one-sided bound for this linear statistic
+follows with the same external input.
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{prop:mom} at \(t=0,\ X=B\) with \(F(x)=h(e^x)\).
+No change to \(h\) is made. This is a consequence of the imported
+input and is not used to infer an independent proof of it.
+\end{proof}
+
+\section{Fixed-ratio Fourier estimate}\label{sec:fourier}
+Let \(x=\log(u/X)\), \(y=\log(t/X)\) and \(a=\log r\).
+Choose \(M>0\) containing the support of either logarithmic coordinate
+of the genuine kernel in \([-M,M]\). Fix a real smooth
+\(\chi\) supported in \([-M-1,M+1]\), with \(\chi=1\) on \([-M,M]\).
+Choose a period \(P_0\) so large that \(|x+y|\), \(|x-y|\) on this
+larger support, the support of \(h(e^{\cdot})\), and \([-a,a]\)
+are all strictly inside \((-P_0/2,P_0/2)\).
+Set \(\omega=2\pi/P_0\). On the circle of circumference \(P_0\),
+let \(g_a(z)=\one_{\{|z|\le a\}}\) on the fundamental interval,
+and \(H_X(w)=h(e^w)/(2\ell+w)\) on its support, with zero elsewhere.
+The periodic extensions are unambiguous; no periodic copy meets the
+arguments of the genuine kernel on the cutoff square.
+Multiplying by \(\chi(x)\chi(y)\) leaves the original kernel unchanged.
+
+\subsection{Coefficients and summability}
+Let \(G_n,H_j\) denote the Fourier coefficients of \(g_a,H_X\) with
+normalization \(P_0^{-1}\int_{-P_0/2}^{P_0/2}\). Then
+\[
+ |G_n|\ll_r\langle n\rangle^{-1},\qquad
+ |H_j|\ll_{h,r}\ell^{-1}\langle j\rangle^{-4}.
+\]
+The first bound follows by direct integration over \([-a,a]\).
+For the second, derivatives of the numerator are fixed and
+derivatives of the reciprocal denominator on that compact support
+are \(O(\ell^{-1})\) or better; integrate by parts four times.
+Let
+\[
+ s_m=\int \chi(\log(u/X))
+               \exp(i\omega m\log(u/X))\,\dd\mu(u).
+\]
+For real \(\chi\), \(s_{-m}=\overline{s_m}\). By
+Proposition~\ref{prop:mom},
+\(\max_{|m|\le3X}|s_m|\ll_{h,r}X^{5/8}\ell\).
+If \(\kappa_n\) is the Fourier coefficient of a nonnegative even
+degree-\(N\) kernel of average one, then
+\(|\kappa_n|\le1\). The degree-\(N\) smoothed ratio function has
+coefficients \(\kappa_nG_n\). For \(|n|,|j|\le N\) define
+\begin{equation}\label{eq:coeff}
+ C_{n,j}=\kappa_nG_n\operatorname{Re}
+                 (H_j s_{n+j}\overline{s_{n-j}}).
+\end{equation}
+Here \(G_n\) and \(\kappa_n\) are real, since the functions are real
+and even. The signs of the indices are forced by
+\(n(x-y)+j(x+y)=(n+j)x+(j-n)y\). The real part is legitimate for the
+real integral and may be taken term-by-term in a finite sum.
+For \(N\le X\), these bounds give
+\begin{align}
+ \sum_{|n|,|j|\le N}|C_{n,j}|
+ &\ll_{h,r}
+ X^{5/4}\ell
+    \sum_{|n|\le N}\langle n\rangle^{-1}
+    \sum_{|j|\le N}\langle j\rangle^{-4} \notag\\
+ &\ll_{h,r} X^{5/4}\ell^2. \label{eq:coeffsum}
+\end{align}
+This includes the originally specified \(N=\lfloor\sqrt X\rfloor\).
+It does not rely on matching the signs of the largest coefficients.
+
+\subsection{Approximation of the sharp edges}
+For the sharp correlation, take a separate degree
+\(N'=\lfloor X\rfloor\). On the chosen circle let \(J\) be
+\(\big|\sum_{k=0}^{m-1}\exp(i\omega kz)\big|^4\) normalized to average
+one, where \(m=\lfloor N'/2\rfloor+1\). Its degree is at most \(N'\).
+The unnormalized average is of order \(m^3\): it counts
+quadruples in \(\{0,\ldots,m-1\}\) with equal pair sums.
+The elementary geometric-series bound therefore gives
+\begin{equation}\label{eq:jackson}
+ J(z)\ll_{P_0}m(1+m|z|)^{-4}
+ \quad (|z|\le P_0/2),\qquad
+ \frac1{P_0}\int_{-P_0/2}^{P_0/2}|z|J(z)\dd z\ll_{P_0}X^{-1}.
+\end{equation}
+Convolution uses normalized Haar measure on the circle; for general Fourier approximation background see \cite{Katznelson}.
+A shift of \(g_a\) by \(z\) changes its value only in a fixed number of
+arcs adjacent to its endpoints, each of length \(O(|z|)\), counting the
+closed endpoints. For fixed \(x\), the corresponding \(t\)-intervals
+on the cutoff support have length \(O_{h,r}(X|z|)\).
+We do not replace signed atomic weights by a continuous density.
+Instead, for an interval \(I\) in this support,
+\[
+ |\mu|(I)\le \sum_{p\in I}\log p+|I|
+             \ll_{h,r}(1+|I|)\ell .
+\]
+This covers an interval consisting of a single endpoint, without any
+generic-position hypothesis. The other variable has total absolute
+mass \(O_{h,r}(X)\) by Chebyshev's estimate. Thus replacing \(g_a\)
+by \(g_a*J\) in the double integral costs
+\[
+ O_{h,r}\!\left(
+   X\frac1{P_0}\int_{-P_0/2}^{P_0/2}(1+X|z|)J(z)\dd z
+ \right)=O_{h,r}(X).
+\]
+The factor \(\ell\) from the interval estimate has canceled against
+\(\|H_X\|_\infty\ll\ell^{-1}\).
+The cutoff factors are bounded and cause no loss. Because
+\(\sum_{|j|>N'}|H_j|\ll\ell^{-1}(N')^{-3}\), discarding this tail
+costs \(O(X^2 (N')^{-3}/\ell)\), using the total mass of both
+coordinates and \(\|g_a*J\|_\infty\le1\).
+The remaining integral equals \(\sum C_{n,j}\) at degree \(N'\).
+Applying \eqref{eq:coeffsum} and adding the approximation errors
+proves Theorem~\ref{thm:main}.
+
+\subsection{A fixed upper-strip restriction}\label{sec:upper}
+For interpretation, let \(b_h=\sup\supp h\), assuming \(h\ne0\), and
+\(v_*=\sqrt{b_h r}\,X\). Consider
+\[
+ \mathcal H=\bigl(\max(\sqrt{b_h}X,v_*/2),v_*\bigr),\qquad
+ A_{\mathcal H}
+   =\iint\one_{\mathcal H}(t)\frac{K_X(u,t)}{\log t}
+                         \,\dd\mu(u)\dd\mu(t).
+\]
+The interval is nonempty since \(r>1\). Two variables in \(\mathcal H\)
+have product strictly above \(b_h X^2\); this part is a mixed
+correlation, not a diagonal square. Also \(kt>v_*\) for \(k\ge2\)
+and \(t\in\mathcal H\); higher dilates are not available inside this
+support.
+
+Nevertheless \(A_{\mathcal H}\ll_{h,r}X^{5/4}\ell^2\).
+On the logarithmic circle, the extra multiplier
+\(\one_{\mathcal H}(Xe^y)/(\ell+y)\) has supremum and variation
+\(O_{h,r}(\ell^{-1})\) after extension by zero.
+Replace it by its convolution with \(J\). The endpoint error is
+\(O(X/\ell)\) by the preceding mass argument, as one extra
+denominator is present. Away from the endpoints the change is
+\(O(\ell^{-2}|z|)\), which costs no more. The analogous ratio-edge
+replacement can be made first, leaving this extra factor bounded.
+The truncated extra coefficients are
+\(O(\ell^{-1}\langle k\rangle^{-1})\), and hence have total absolute
+sum \(O(1)\). Their presence shifts one frequency to \(j-n+k\);
+the maximum absolute frequency stays at most \(3N'\), so the same
+estimate applies. This calculation bounds the actual mixed term
+without asserting that its kernel is positive semidefinite.
+
+One can see why positivity of the isolated kernel would be
+inappropriate. Pick \(t_0\in\mathcal H\), and \(w\) with
+\(h(w)>0\) and \(t_0^2/(rX^2)<w<b_h\), in the original
+nonnegative-weight case. Then \(u_0=wX^2/t_0<\sqrt{b_h}X\) and
+\(1<t_0/u_0<r\). The symmetrized two-point matrix has both diagonal
+entries zero and a strictly positive off-diagonal entry. Its
+determinant is negative. This tests arbitrary two-point measures and
+does not produce a counterexample for the primes.
+
+\section{Transfers to block and divisor forms}\label{sec:transfers}
+
+\subsection{Interval discrepancy and a useful mass estimate}
+For an interval \(I\subset[c'X,C'X]\) of length \(\asymp\sqrt X\),
+where \(c',C'>0\) are fixed, one has
+\begin{equation}\label{eq:shortmass}
+ |\mu|(I)\ll_{c',C'} |I|.
+\end{equation}
+Indeed Brun--Titchmarsh for modulus one bounds the number of primes
+in an interval of length \(Y\ge2\) by \(O(Y/\log Y)\)
+\cite{MV1973}. Multiplication by \(\log(C'X)\) is harmless when
+\(\log Y\asymp\log X\). Adding the Lebesgue mass proves the claim.
+A shorter subinterval can be enclosed in one of length \(\asymp\sqrt X\)
+and then charged at that scale. This bound is used for cell, near
+diagonal, and short-strip errors only. The Fourier-edge
+argument uses the cruder, but length-uniform, integer counting bound
+because its edge strips can have much smaller length.
+
+We will repeatedly integrate a compactly supported function \(g\) of
+bounded variation against the difference between an arithmetic grid and
+its mean. If the difference measure \(\nu\) has mass \(O(E)\) on every
+interval, including either choice of endpoints, then
+\begin{equation}\label{eq:bv}
+ \big|\int g\dd\nu\big|
+ \ll E\big(\|g\|_\infty+\vv(g)\big).
+\end{equation}
+One form of the proof is to approximate \(g\) by step functions with
+ordered interval endpoints and apply summation by parts using the
+bounded cumulative discrepancy. If a jump value is not chosen
+right-continuously, the difference is supported on its endpoints
+with total absolute jump cost bounded by the variation. This version
+therefore also applies when the kernel uses a strict edge on one
+side and a closed one on the other.
+
+\subsection{Projection to cells and blocks}
+Work in the setting of Theorem~\ref{thm:block}. The total variation
+of \(\mu\) on the individual cell is \(O(\Delta)\) by
+\eqref{eq:shortmass}, and the total over the support is \(O(X)\).
+Consequently
+\[
+ \max_i |e_i|+\max_i|v_i|\ll\Delta,\qquad
+ \|e\|_1+\|v\|_1\ll X.
+\]
+A boundary cell for a fixed \(I_i\) crosses \(t=u/r\) or \(t=ru\);
+the variation of the boundary height across \(I_i\) is \(O_r(\Delta)\).
+Hence at most \(O_r(1)\) cells in that row cross the boundary.
+A boundary rectangle costs \(O(\Delta^2/\ell)\); over
+\(O(X/\Delta)\) rows this is \(O(X\Delta/\ell)\).
+On a rectangle entirely inside the ratio strip, the smooth kernel
+has first partial derivatives \(O_{h,r}(1/(X\ell))\) on the dilated
+compact set. Replacing its value by that at \((c_i,c_j)\) costs
+\(O(\Delta/(X\ell))\) pointwise. The absolute product mass of
+all such rectangles is \(O(X^2)\), giving
+\(O(X\Delta/\ell)\) again. Exact boundary atoms are included in
+one of these errors. The rectangles entirely outside the strip
+contribute zero. This proves the first assertion of
+Theorem~\ref{thm:block}.
+
+For the second estimate, write \(w=e-v\).
+On each group of cells, \(w\) sums to zero and any running partial
+sum is \(O(L\Delta)\). The row \((A_{ij})_j\) has total variation
+\(O_{h,r}(1/\ell)\): within the contiguous interval allowed by the ratio condition it is
+a sample of the smooth kernel, with at most two endpoint jumps.
+The discrete summation-by-parts formula within each group has no
+terminal boundary cost because the group's sum is zero. Summing over
+groups uses the total variation of the single row once, even for
+the last shorter group. Therefore
+\(\|Aw\|_\infty\ll_{h,r}L\Delta/\ell\). By symmetry of \(A\),
+\[
+ e^\mathsf T A e-v^\mathsf T A v=(e+v)^\mathsf T A(e-v)
+                      =O_{h,r}(XL\Delta/\ell).
+\]
+Since \(L/\ell\) stays bounded and
+\(X^{5/4}\ell^2=o(X^{3/2})\), Theorem~\ref{thm:block} follows.
+We emphasize that this estimate controls the form for the actual \(v\);
+it is not a bound on the operator norm of \(A\) at the same scale.
+
+\subsection{Removing close pairs and changing to the odd grid}
+Let
+\[
+ K_X^H(u,t)=K_X(u,t)\one_{\{|u-t|>H\}},\qquad
+ F_X=\iint K_X^H(u,t)\,\dd\mu(u)\dd\mu(t).
+\]
+The inside mass of \(|u-t|\le H\) at fixed \(u\) is \(O(H)\) by
+\eqref{eq:shortmass}. Multiplying the supremum of the smooth weight
+and the outside mass gives
+\begin{equation}\label{eq:near}
+ F_X=Q_X+O_{h,r}(XH/\ell).
+\end{equation}
+The contribution of \(t>u+H\) is exactly \(F_X/2\), because
+the opposite strict half-plane gives the same integral upon swapping
+coordinates. They are disjoint and exhaust the far cutoff,
+including the case of pairs on either of the boundaries
+\(t=u\pm H\), which do not belong to the far cutoff.
+
+Let \(\dd\nu_o=\sum_{n>0,\ n\ \mathrm{odd}}b_o(n)\delta_n\).
+There is no atom at the prime 2 on the kernel support for all
+sufficiently large \(X\); on the support
+\(\mu-\nu_o=2\sum_{n>0,\ n\ \mathrm{odd}}\delta_n-\dd t\).
+This difference has \(O(1)\) discrepancy on every interval,
+regardless of strict or closed endpoints. For each fixed variable,
+the one-way kernel \(K_X(u,t)\one_{\{t>u+H\}}\) has sup norm and
+variation \(O_{h,r}(\ell^{-1})\). Its interval of allowed ratios
+and distances is intersected with the smooth weight at most at
+two new endpoints. Replacing one measure at a time by the odd
+measure using \eqref{eq:bv}, with other-coordinate total mass
+\(O(X)\) for either measure, yields
+\begin{equation}\label{eq:oddtransfer}
+ \frac12 F_X=\sum_{m>0,\ m\ \mathrm{odd}}U_X(m)b_o(m)
+                          +O_{h,r}(X/\ell).
+\end{equation}
+Similarly, summing the variation of the one-way rows against the
+absolute grid mass gives
+\begin{equation}\label{eq:Uvar}
+ \|U_X\|_\infty+\vv(U_X)\ll_{h,r}X/\ell.
+\end{equation}
+These bounds include closed ratio endpoints, whether or not individual
+pairs hit them exactly.
+
+\subsection{Classification of odd composite numbers}
+For an odd integer \(m\) inside the support, define
+\[
+ K_{\rm small}(m)=
+       \sum_{\substack{3\le p\le D\\p\mid m}}\log p
+       +\sum_{\substack{p\ge3,\ j\ge2\\p^j\mid m}}\log p .
+\]
+The second sum contains all higher powers, including those of
+the small primes already counted once in the first sum.
+By unique factorization,
+\[
+  \log m=\sum_{\substack{p>D\\p\mid m}}\log p+K_{\rm small}(m).
+\]
+For \(X\) sufficiently large the support requires \(m\asymp X\),
+so a prime \(m\) in it satisfies \(m>D\). If \(m\) is prime the
+large-prime sum equals \(\log m\). Thus on the support
+\begin{equation}\label{eq:composite}
+ b_o(m)=\log m-2-K_{\rm small}(m)
+      -\one_{\{m\ {\rm composite}\}}\sum_{\substack{p>D\\p\mid m}}\log p.
+\end{equation}
+The \(m=1\) case is outside the support.
+
+For every fixed positive odd \(l\), its multiples on the odd grid
+have density \(1/l\). The difference between the two counting
+functions on a consecutive run of odd integers is at most \(1\)
+in absolute value. This follows by reducing the odd progression
+modulo \(l\), since \(2\) is invertible modulo \(l\).
+Hence, by \eqref{eq:Uvar} and summation by parts, inside
+\(\sum_{m\ {\rm odd}}U_X(m)K_{\rm small}(m)\) one can replace each
+divisibility indicator by \(1/l\) at cost \(O_{h,r}(X/\ell)\),
+before multiplying by the logarithmic weight of that divisor.
+Chebyshev's estimate and the bound on higher powers give
+\[
+ \sum_{3\le p\le D}\log p
+      +\sum_{\substack{p\ge3,\ j\ge2\\p^j\le CX}}\log p
+       \ll_C \sqrt X.
+\]
+Therefore the whole replacement is
+\begin{equation}\label{eq:centersmall}
+ \sum_{m\ {\rm odd}} U_X(m)K_{\rm small}(m)
+      =a_X\sum_{m\ {\rm odd}} U_X(m)+O_{h,r}(X^{3/2}/\ell).
+\end{equation}
+
+We now account for the last term of \eqref{eq:composite} exactly.
+Since \(p>D\) means \(p>\sqrt X\), an integer \(m\le CX\) cannot
+have three such factors counted with multiplicity once \(\sqrt X>C\).
+The possibilities, excluding the already treated prime case, are:
+\begin{enumerate}
+\item There is no large prime factor. Then this term is zero.
+\item There is one large prime factor counted with multiplicity.
+Write \(m=pk\), where \(k\ge3\) is odd, and all its prime factors
+are at most \(D\). The contribution is \(\log p\); this is \(S_1\).
+\item There are two distinct large prime factors. Write uniquely
+\(m=app'\) with \(p<p'\) and \(a<C\), which is odd.
+The contribution is \(\log(pp')\), counted once in \(S_2\).
+\item The two large prime factors are equal. Then \(m=ap^2\),
+\(a<C\) odd, and the remaining large-base contribution is only
+\(\log p\). Its higher-power contribution was already in
+\(K_{\rm small}\).
+\end{enumerate}
+In the last case the weighted sum is
+\(\sum_{a\le C,\ a\ {\rm odd}}\sum_{p>D}\log p\,U_X(ap^2)\);
+its magnitude is
+\(O_C\big(\|U_X\|_\infty\theta(\sqrt{CX})\big)
+=O_{h,r}(X^{3/2}/\ell)\).
+In particular we neither count that term twice nor assume it vanishes.
+Combining \eqref{eq:composite}--\eqref{eq:centersmall} gives
+\[
+ \sum_{m\ {\rm odd}}U_X(m)b_o(m)
+     =L_o-S_1-S_2+O_{h,r}(X^{3/2}/\ell).
+\]
+By \eqref{eq:near} and \eqref{eq:oddtransfer}, this yields
+Theorem~\ref{thm:odd}, since \(X^{5/4}\ell^2=o(X^{3/2}/\ell)\).
+In particular the factor \(1/2\) and its sign appear before the final
+asymptotic comparison. The weaker block estimate alone is not used to
+obtain the sharper divisor-form error.
+
+\section{A centered truncated-divisor formulation}\label{sec:divisor}
+This section gives a separate finite-weight formulation directly in
+terms of a large-divisor sum. It supplies a version of the bookkeeping
+that does not rely on the three-way odd composite classification.
+
+Keep the symmetric far kernel \(W_X=K_X^H\) and define
+\begin{align*}
+ \tau_D(n)&=\sum_{\substack{d\mid n\\d>D}}
+                     \mu_{\mathrm M}(d)\log(n/d),&
+ f_D(u)&=\sum_{d\le D}\frac{\mu_{\mathrm M}(d)}d\log(u/d),\\
+ \mathcal T_D&=\sum_{n,m\ge1}\tau_D(n)\Lambda(m)W_X(n,m),&
+ \mathcal V_X&=\iint W_X(u,t)\dd u\dd t,\\
+ \mathcal Z_{X,D}
+   &=\mathcal T_D+\sum_m\Lambda(m)\int W_X(u,m)(f_D(u)-2)\dd u\\
+       &\quad+ \mathcal V_X.
+\end{align*}
+These definitions use a different letter \(f_D\) from the smooth
+test \(F\) in Proposition~\ref{prop:mom}; no weight in the main
+kernel has been changed.
+
+\begin{proposition}\label{prop:divisor}
+With \(D=H=\lfloor\sqrt X\rfloor\),
+\[
+ \mathcal Z_{X,D}=Q_X+O_{h,r}(X^{3/2}),\qquad
+ \mathcal Z_{X,D}=v^\mathsf TAv+O_{h,r}(X^{3/2}).
+\]
+Thus the two-sided estimate \(\mathcal Z_{X,D}\ll_{h,r}X^{3/2}\)
+in absolute value follows from Theorem~\ref{thm:main}.
+\end{proposition}
+\begin{proof}
+The identity \(\Lambda=\mu_{\mathrm M}*\log\) is the Möbius inverse
+of \(\log=1*\Lambda\). Inserting it in \(\tau_D\) gives the exact
+subtraction
+\[
+ \mathcal T_D=\sum_{n,m}\Lambda(n)\Lambda(m)W_X(n,m)
+     -\sum_m\Lambda(m)
+       \sum_{d\le D}\mu_{\mathrm M}(d)
+                \sum_{\substack{n\ge1\\d\mid n}}\log(n/d)W_X(n,m).
+\]
+For fixed \(d\le D\) and \(m\) in the support, the function
+\(u\mapsto\log(u/d)W_X(u,m)\) has sup norm and variation
+\(O_{h,r}(1)\). Indeed the smooth part has magnitude \(O(1)\) and
+derivative \(O(1/X)\) on the dilated compact support; the ratio
+and distance cuts create a fixed number of jumps. The difference
+between the grid \(d\mathbb Z_{>0}\) and \(\dd u/d\) has discrepancy
+\(O(1)\) on every interval, uniformly in \(d\). Thus
+\eqref{eq:bv} replaces the last inner sum by
+\(d^{-1}\int\log(u/d)W_X(u,m)\dd u+O_{h,r}(1)\).
+The total error is \(O_{h,r}(XD)\) by Chebyshev's estimate for
+\(\sum_{m\le CX}\Lambda(m)\). Consequently the \(f_D\) terms cancel
+and symmetry gives
+\[
+ \mathcal Z_{X,D}
+ =\iint W_X(u,t)\,(\dd\psi(u)-\dd u)(\dd\psi(t)-\dd t)
+            +O_{h,r}(XD).
+\]
+Replacing each \(\dd\psi\) by \(\dd\theta\) costs
+\(O_{h,r}(X^{3/2}/\ell)\): the higher-power mass on the support is
+\(O(\sqrt X)\), the other measure has mass \(O(X)\), and the kernel
+is \(O(\ell^{-1})\). Replacing \(W_X\) by \(K_X\) in the resulting
+signed correlation costs \(O_{h,r}(XH/\ell)\) by \eqref{eq:near}.
+Together these imply the first formula. The second follows by the
+cell and block transfer.
+\end{proof}
+
+
+\section{Quantitative variants and limits of transfer}\label{sec:variants}
+The following estimates isolate the parts of the proof that use
+oscillatory information about actual primes from the purely geometric
+and arithmetic transfers. The scales in the main theorems are not
+changed.
+
+\subsection{Dependence on the zero-free boundary}
+Suppose temporarily that \(\zeta(s)\) has no zeros in \(\Re s>\alpha\)
+for fixed \(\alpha\in[1/2,1)\). Fix \(\alpha<\beta<1\).
+In the proof of \eqref{eq:logderiv}, take two radii strictly between
+\(2-\beta\) and \(2-\alpha\). Apply Borel--Carath\'eodory on
+the smaller and Cauchy's derivative bound on radius \(2-\beta\).
+For \(|v|\ge4\) this gives
+\(O_{\alpha,\beta}(\log(2+|v|))\) on the line \(\Re s=\beta\).
+The compact remainder of that line is bounded by nonvanishing and
+continuity. Moving the Mellin contour to \(\beta\) now yields
+\[
+ |\mathcal S_{X,F}(t)|\ll_{F,\alpha,\beta}X^\beta\log(2+|t|).
+\]
+The contribution of powers \(p^j\), \(j\ge2\), remains \(O_F(\sqrt X)\)
+and is no larger than this estimate. Each of the two Fourier
+factors thus contributes \(X^\beta\), and the same summation as
+\eqref{eq:coeffsum} gives \(O_{h,r,\alpha,\beta}(X^{2\beta}\ell^2)\).
+The sharp-edge replacement error \(O(X)\) is unchanged. Consequently
+\begin{equation}\label{eq:alpha}
+ |Q_X|\ll_{h,r,\alpha,\beta} X^{2\beta}\ell^2+X.
+\end{equation}
+To reach the odd-grid bound using this argument one needs
+\(\beta<3/4\), so that \(X^{2\beta}\ell^2=o(X^{3/2}/\ell)\).
+If only a zero-free boundary at \(3/4\) is known, this argument does
+not yield the desired bound at the endpoint. Our choices
+\(\alpha=3/5\), \(\beta=5/8\) leave fixed room on both sides.
+Invoking full RH would instead give
+\(O_{\epsilon,h,r}(X^{1+\epsilon})\) by choosing a smaller
+offset from \(1/2\) and absorbing the logarithms. That stronger
+route is not used in the paper.
+
+\subsection{Varying the approximation bandwidth}
+For a Jackson kernel of degree at most \(M_0\), with
+\(2\le M_0\le X\), the first absolute moment is \(O(1/M_0)\).
+The ratio-edge argument then gives
+\(O_{h,r}(X+X^2/M_0)\), and the tail of \(H_X\) contributes
+\(O_{h,r}(X^2 M_0^{-3}/\ell)\).
+For the imported zero-free boundary, the Fourier contribution
+is at most \(O_{h,r}(X^{5/4}\ell\log(2+M_0))\).
+Indeed the harmonic sum in \eqref{eq:coeffsum} stops at \(M_0\);
+uniformity in frequency follows from the single logarithm in
+Proposition~\ref{prop:mom}. Taking \(M_0\asymp X\) ensures that the
+error from all geometrically displaced edges is only \(O(X)\).
+Using \(M_0\asymp\sqrt X\) in the same estimate would give an error of
+size \(O(X^{3/2})\), without the extra logarithmic saving needed in
+Theorem~\ref{thm:odd}. This describes the proof's cost, not a lower
+bound on what every approximation can achieve.
+
+There is also a distinction between smoothing a ratio cutoff and
+smoothing the entire product window. The product weight \(h\) was
+already fixed and smooth; the coefficient tail \(H_j\) uses that
+smoothness directly. The ratio cutoff \(g_a\) is only of bounded
+variation, and its harmonics contribute a logarithmic sum. A second
+logarithm enters through the two oscillatory prime factors after
+dividing by \(\log(ut)\). Neither calculation requires deforming the
+original kernel in the final statements.
+
+\subsection{Where the two final errors differ}
+The bound for the continuous signed quadratic form pays for the
+sharp ratio using \(N'\). In the next stage, removing close pairs
+costs \(O(XH/\ell)\), which is \(O(X^{3/2}/\ell)\) at the prescribed
+cutoff. Projecting the cell representation onto blocks instead costs
+\(O(XL\Delta/\ell)\), which is larger by \(L\) when \(H=\Delta\).
+This is why the sharper odd-grid statement follows from the
+continuous form directly and not simply from its block projection.
+The sign and factor in the odd-grid statement can be tracked without
+estimating the block projection first.
+
+The Fourier calculation treats the absolute coefficient sum, but it
+does not bypass the arithmetic issue. The estimates for logarithmic
+moments concern the actual prime discrepancy; Chebyshev's bound and
+local interval mass alone give no comparable power bound for those
+oscillatory moments. Exact divisor identities supply the precise
+centering and the correct signs; they do not substitute for the
+cited arithmetic input. Once the moment bound has been supplied, the
+proof does not need to pair the large coefficients of opposite signs
+individually.
+
+\subsection{Uniformity and special cases}
+The constants can depend on \(h\), \(r\), and the fixed auxiliary
+cutoff selected from them. We make no uniform assertion as \(r\)
+approaches \(1\), grows with \(X\), or the support and derivatives
+of \(h\) vary. A larger compact support for \(\chi\) is only a
+proof device: it lets us use periodically extended functions without
+changing the sharp kernel on its support. If \(h=0\), all the stated
+forms vanish. The proofs allow real signed \(h\) because norm estimates
+use absolute derivative and size bounds. Only the illustrative
+positive off-diagonal two-point example in Section~\ref{sec:upper}
+was formulated for a nonzero nonnegative \(h\).
+
+Finally, the use of all real \(X\), as opposed to a sparse
+subsequence, is explicit. The field-theoretic input applies to a
+different real scaling variable in \eqref{eq:remainder};
+the contradiction in Section~\ref{sec:landau} subsequently eliminates
+the hypothetical zero independent of \(X\). Every later smoothing,
+cell, and odd-grid estimate applies at the designated scales for
+each sufficiently large real \(X\). No passage from a finite sample
+or selected set of \(X\)'s is needed.
+
+\appendix
+\section{Finite identities and review checks}\label{app:audit}
+The following identities are included to make sign and normalization
+checks possible without tracing older drafts. The accompanying program
+uses finite arithmetic and numerical quadrature; it cannot certify a
+zero-free region or an asymptotic estimate.
+
+\subsection{Finite four-divisor identity}
+Suppose \(n=p^\alpha q^\beta v\) with distinct primes \(p<q\),
+\(\alpha,\beta\ge1\), and \((pq,v)=1\).
+Terms with nonzero Möbius value in the truncated sum \(\tau_D(n)\)
+can be grouped over \(d\mid v\) in the four-element families
+\(d,pd,qd,pqd\). For an individual family the untruncated sum is
+\[
+ \mu_{\mathrm M}(d)\left[
+ \log(n/d)-\log(n/(pd))-\log(n/(qd))+\log(n/(pqd))\right]=0.
+\]
+Only families crossing \(D\) survive. With the convention \(d>D\)
+for a retained divisor, the exact formula is
+\begin{align}
+ \tau_D(n)
+ &=\sum_{\substack{d\mid v\\ D/(pq)<d\le D/q}}
+       \mu_{\mathrm M}(d)\log(n/(pqd))\notag\\
+ &\quad-\log p\sum_{\substack{d\mid v\\ D/q<d\le D/p}}\mu_{\mathrm M}(d)
+       -\sum_{\substack{d\mid v\\ D/p<d\le D}}
+                           \mu_{\mathrm M}(d)\log(n/d).
+                    \label{eq:four}
+\end{align}
+For \(d\le D/(pq)\) none of the four is retained. On the first strip
+only \(pqd\) remains; on the second \(qd,pqd\) remain, with combined
+weight \(-\mu_{\mathrm M}(d)\log p\); on the third \(pd,qd,pqd\)
+remain, exactly minus the omitted \(d\)-term.
+For \(d>D\) all four cancel. This elementary identity is not
+in itself an estimate for the signed global correlation: the
+three strip sums have genuinely different signs and supports.
+
+\subsection{A logarithmic centering check}
+For fixed \(j,d\), consider the uncentered sum in
+\eqref{eq:remainder} and its Mellin transform in \(y\).
+Writing the test as \(n^{-1}-y^{-1}\) gives the two terms
+\[
+ \frac{n^{-s}}{s-1}\quad\hbox{and}\quad\frac{n^{-s}}s
+\]
+before subtraction; their difference is
+\(n^{-s}/(s(s-1))\). A change between \(\int y^{-s}\dd y\) in
+Section~\ref{sec:landau} and \(\int y^{-s-1}\dd y\) in the
+Dirichlet-series computation of \(c_{d,j}\) would incorrectly
+translate the abscissa. Also
+\(as/(s-1)=a/(s-1)+a\). It is necessary to remove the constant
+\(a\) as well as the polar part when identifying the
+experimentally centered prime remainder.
+
+\subsection{A check on the odd grid}
+For any integer interval of \(M\) consecutive positions on the odd
+grid, the number divisible by an odd \(l\) differs from \(M/l\)
+by less than one (or by at most one with either endpoint convention).
+The period \(l\), not \(2l\), is the period in the \emph{grid index}.
+On the continuous number axis the grid has spacing 2, and its
+average signed reference is Lebesgue measure only after multiplying
+each odd-grid atom by 2. The independent operations of splitting
+a symmetric far region into two and rescaling the odd-grid intensity
+should not be conflated. The first gives \(1/2\) in
+\eqref{eq:oddtransfer}; the second gives the constant \(2\) in
+\(b_o(n)\), and neither changes \(\log p\).
+
+The two-large-prime boundary provides a sensitive additional check:
+the large-base contribution to \(ap^2\) is \(\log p\), not
+\(\log(p^2)\), because the higher power already belongs to the
+small-and-higher-power term; the class \(S_2\) only uses \(p<p'\).
+The coefficient on \(app'\) is \(\log p+\log p'\), regardless of
+the parity of the number of factors in the cofactor \(a\).
+These exact bookkeeping statements survive for arbitrary
+finite test weights \(U_X\).
+
+\subsection{Parameters in the Fourier comparison}
+The characteristic ratio function has two endpoint jumps.
+It is useful to distinguish three scales:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & Scale & Role\\
+\midrule
+\(N\) & \(\lfloor\sqrt X\rfloor\) & specified finite coefficient sum\\
+\(N'\) & \(\lfloor X\rfloor\) & approximation of the sharp ratio edges\\
+\(L\Delta\) & \(\asymp\sqrt X\log X\) & averaging width in the cell form\\
+\bottomrule
+\end{tabular}
+\end{center}
+The degree \(N'\) in the proof of the sharp correlation does not
+change the statement about degree \(N\) or the cutoff \(r\).
+Likewise the short interval mass estimate is never invoked at
+length \(X/N'\asymp1\); it is used at cell scale \(\Delta\), while
+the sharp-edge estimate pays for a possible atom at each endpoint.
+The outside \(O(X)\) total absolute mass suffices because the
+smoothing measure has a first moment of order \(1/X\).
+These distinctions keep the odd-grid error \(X^{3/2}/\ell\)
+separate from the block error \(X^{3/2}\).
+
+\subsection{Scope of the arithmetic input and open direction}
+If the intermediate result is removed, the fixed-modulus PNT controls
+\eqref{eq:remainder} with logarithmic savings but supplies no
+fixed-power sign control. The exact four-divisor cancellation in
+\eqref{eq:four} and the exact odd-grid accounting do not close that
+gap. No inference of an independent bound follows from the signs of
+individual strip contributions. Conversely the toy two-point
+matrix in Section~\ref{sec:upper} only rules out a pointwise square
+argument for the isolated strip; it is not a counterexample to a
+correlation bound for actual prime data.
+
+The approach in Sections~\ref{sec:twists} and \ref{sec:landau}
+is a proof in the fixed setting of an analytic route whose more general
+versions already appear in the cited Lean sections
+\texttt{Lib/Analytic/QuadraticTwist.lean} and
+\texttt{New/Reduction/Zeros/Criterion.lean}. The proofs here are
+spelled out to make the dependence of the transfer transparent.
+We do not assume the final conclusion of the external development,
+and do not claim an independent replacement for its arithmetic input.
+In particular passing from the \(3/5\) boundary used here to the
+critical line is outside the claims of this manuscript.
+
+\section{Reproduction record and review protocol}\label{app:repro}
+\subsection{Reproducing finite calculations}
+The accompanying distribution contains \texttt{paper.tex}, the compiled
+PDF, a SHA-256 manifest, and source in \texttt{repro/}.
+The commands in \texttt{repro/REPRODUCIBILITY.md} specify the tested
+Python command, how to compare its output with the checked example,
+and how to inspect the imported Lean declaration at the pinned commit.
+The prime sample is generated by the distributed script, rather than
+downloaded as an opaque dataset. It includes examples using the exact
+large-prime classifications and numerical values for continuous
+integrals, with those two types of check distinguished in the output.
+
+Byte identity of output is a transport or reproducibility check on the
+listed environment, not an independent mathematical proof.
+None of the test sizes, error constants in a small sample, or
+signs in a finite experiment are used in any analytic inequality.
+The optional Lean probe inspects the cited declaration in its original
+environment. It does not formalize or certify the English proofs
+contained here.
+
+\subsection{Suggested independent review sequence}
+\begin{enumerate}
+\item Verify the exact parameter and coefficient translation of
+Theorem~\ref{thm:import}, with \(q=18480\), \(d\equiv9239\bmod q\),
+and \(\varepsilon=1/10\), in the pinned source. In particular check
+the finite-prime powers, the Legendre symbol at multiples of \(d\),
+and the constant subtracted in \eqref{eq:remainder}.
+\item Check that the nonsquare bound is applied after enlargement to
+all odd moduli, and that the \(v\)-dependent Fourier coefficients in
+the Poisson tail are handled before this enlargement. Check the
+uniformity over \(\mathcal K'\) before passing to the supremum on
+\(\mathcal K\).
+\item Recompute the two residues in Section~\ref{sec:landau}: the
+removable point at \(s=1\) and the negative real residue that would
+be required at the convergence boundary. Check that the chosen
+\(d\) depends only on the one fixed box in that contradiction.
+\item Verify the frequency identity in \eqref{eq:coeff}, the period
+choice, the case of atomic mass at a ratio endpoint, and the first
+moment of the normalized fourth-power kernel.
+\item Check the odd-grid \(2\), the far-symmetry factor \(1/2\), the
+two-distinct-large-prime condition, and the single \(\log p\)
+correction for a repeated large prime. These are distinct sources
+of sign and normalization errors.
+\end{enumerate}
+A report of a failing step should identify the exact formula, its
+parameters and the limiting regime, and distinguish the consequence
+for the correlated form from the validity of the cited external
+statement. In particular a failure of a finite diagnostic does not
+by itself refute an asymptotic statement, nor does an absence of such
+a failure establish one.
+
+\subsection{Author and verification disclosure}
+This research preprint is offered for independent review. Computational
+and AI assistance was used in drafting, checking calculations and
+producing the reproducibility package. The original formulations,
+the external mathematical input, and the subsequent deductions are
+distinguished in the text. No peer-review, journal acceptance, or
+full Lean verification of this manuscript is asserted.
+
+
+\section{Test cases for sharp boundaries}\label{app:testcases}
+The estimates in the main text are uniform with respect to where
+a ratio boundary falls relative to a point mass or a cell edge.
+We give separate checks of these aspects of the proof. Their role is
+to clarify the proof under exact or degenerate alignments, rather
+than to propose additional number-theoretic assumptions.
+
+\subsection{A prime exactly at the edge}
+For fixed \(u\), the right endpoint in the one-way sum is \(t=ru\).
+When this value is an odd prime it belongs to the closed ratio interval,
+provided the distance cutoff is strict in the required direction.
+If it also equals \(u+H\) the strict distance cutoff excludes it,
+both in the continuous signed representation and after replacing the
+background by the odd grid. A direct rule that always sends the
+endpoint to the neighboring cell could change this contribution.
+Instead \eqref{eq:shortmass} covers all cells met by either endpoint
+for the rounding step, and the bound used in the Fourier step is
+already valid for a singleton. The first moment of the Jackson
+kernel therefore need not imply pointwise convergence of a Fourier
+approximation at an atom.
+ 
+More explicitly, if \(a_X(u)\in[cX,CX]\) is an endpoint and
+\(\varepsilon>0\), the interval from \(a_X(u)\) to
+\(a_X(u)e^\varepsilon\) has length \(O_{h,r}(X\varepsilon)\) when
+\(\varepsilon\) is bounded; the corresponding negative shift is
+treated identically. Counting at most \(1+O(X\varepsilon)\) integers
+gives a bound \(O((1+X\varepsilon)\ell)\) even when the moved interval
+contains no interior integer but retains a single endpoint atom.
+In this argument the outer integral sees an absolute mass
+\(O(X)\). The Fourier method never assumes that prime samples avoid
+the endpoints.
+
+\subsection{A common charge at block boundaries}
+For a finite group \(I\) of consecutive coordinates, let the mean
+subtraction be \(w_i=e_i-v_i\) and put \(W_k=\sum_{i\le k,\ i\in I}w_i\).
+For any numbers \(a_i\) in this group the exact identity
+\[
+ \sum_{i\in I}a_i w_i
+   =-\sum_{\substack{k\in I\\k+1\in I}}W_k(a_{k+1}-a_k)
+\]
+has no left or right end contribution; the left running sum starts
+at zero and the last running sum is exactly zero. The same formula
+holds for a group of size one, both sides then being zero. This is
+the ingredient which prevents a factor equal to the number of
+groups in Theorem~\ref{thm:block}: after taking the supremum of
+\(|W_k|\), the remaining sum of differences is bounded by the
+variation of a single row, not the same variation times the number
+of groups. If one centered each group by a continuous predicted
+mean instead of its actual average, this exact endpoint cancellation
+would not hold.
+ 
+In particular a smooth weight certified for an unprojected matrix
+does not become an independent bound for the block matrix simply by
+choosing smaller cells or a different alignment. The signed
+relationship between actual prime mass in separate groups still
+enters through \(Q_X\). This is one reason to give the explicit
+transition rather than to infer a structural property of the
+matrix from the name of the projection.
+
+\subsection{Exact multiplicity and sign checks}
+One can test the composite classification without any limiting
+step. For example, with \(D=10\) and odd \(m=3\cdot11\),
+the two parts of \(\log m\) are \(\log 3\) and \(\log 11\).
+The pair appears in \(S_1\) with the latter coefficient. With
+\(m=11\cdot13\), it appears in \(S_2\) with
+\(\log 11+\log 13\). With \(m=121\), the exponent-two
+divisor supplies one \(\log 11\) in the higher-power part and the
+repeat correction supplies the other. Finally, for the prime
+\(m=11\), the composite correction is absent: its first-power
+\(\log 11\) is retained in \(b_o(11)=\log 11-2\).
+These local examples test the four relevant categories of the
+algebra; for the uniform large-\(X\) argument the at-most-two bound
+on large factors follows from the product inequality, not from
+such examples.
+
+The same distinction between a counted divisor and a counted
+factor appears in \eqref{eq:four}: when \(p\) divides \(n\) with
+exponent \(\alpha>1\), the Möbius weight only allows that prime
+once in a retained divisor, but \(\log(n/d)\) still contains the
+full multiplicities remaining after division. Thus the
+four-divisor grouping and the two-large-prime grouping make
+different uses of prime powers and neither can be substituted
+for the other without changing the coefficients.
+
+\section*{Conclusion}
+The external prime-remainder inequality, combined with the fixed-box
+twist argument and the signed Mellin transform, supplies the analytic
+input for the fixed-ratio estimate. The smooth approximation is used
+only inside the proof and is reconciled with the atoms of the measure.
+The final transfers preserve the block partition, the strict
+far-distance threshold, the closed ratio endpoints and the two
+different normalizations. The result closes the stated bounds
+using the cited arithmetic input; replacing that input by a new
+arithmetic argument remains separate.
+
+\begin{thebibliography}{99}
+\bibitem{Alpoge}
+L. Alp\"oge, \emph{Remark on the Lean development of the generalized
+Riemann hypothesis}, 2026.
+\href{https://alpo.ge/remark.pdf}{Author's public note}.
+
+\bibitem{Sernau}
+L. Sernau, with colleagues at Anthropic and Claude,
+\emph{GRH for Dirichlet \(L\)-functions: a shorter Lean formalization},
+readable edition, 2026.
+Commit \texttt{72fead10}; see the pinned URL for the full hash.
+\href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh}
+{Pinned source tree}.
+In particular:
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean}
+{\texttt{OneSidedBound.lean}};
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/PrimeError.lean}
+{\texttt{PrimeError.lean}};
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Zeros/Criterion.lean}
+{\texttt{Criterion.lean}}; and
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean}
+{\texttt{QuadraticTwist.lean}}.
+
+\bibitem{Sutherland}
+A. V. Sutherland, \emph{Verification files for the shorter Lean proof
+of RH and of GRH for Dirichlet \(L\)-functions}, 27 November 2026.
+\href{https://math.mit.edu/~drew/shortgrh/}{Verification record}.
+
+\bibitem{Davenport}
+H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by
+H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.
+\href{https://link.springer.com/book/9780387950976}{Publisher's record}.
+
+\bibitem{MV1973}
+H. L. Montgomery and R. C. Vaughan, The large sieve,
+\emph{Mathematika} \textbf{20} (1973), 119--134.
+\href{https://doi.org/10.1112/S0025579300004708}{DOI}.
+
+\bibitem{Titchmarsh}
+E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function},
+2nd ed., revised by D. R. Heath-Brown, Clarendon Press, Oxford, 1986.
+
+\bibitem{Katznelson}
+Y. Katznelson, \emph{An Introduction to Harmonic Analysis},
+3rd ed., Cambridge Mathematical Library, Cambridge University Press,
+2004.
+
+\end{thebibliography}
+\end{document}
