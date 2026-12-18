@@ -3,7 +3,7 @@
 **Jongmin Choi** · Independent Researcher, Seoul, Korea · [ORCID](https://orcid.org/0009-0008-7448-514X)  
 Preprint for review · 18 December 2026 · Version 2.0.0
 
-[Read the 30-page paper](Ising_Xi_Three_Stage/Ising_Xi_Integrated.pdf) · [LaTeX source](Ising_Xi_Three_Stage/Ising_Xi_Integrated.tex) · [Complete archive](Ising_Xi_Three_Stage.zip) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25385137)
+[Read the 30-page paper](Ising_Xi_Three_Stage/Ising_Xi_Integrated.pdf) · [LaTeX source](Ising_Xi_Three_Stage/Ising_Xi_Integrated.tex) · [Complete archive](Ising_Xi_Three_Stage.zip) · [Zenodo 2.0.0](https://zenodo.org/records/25385918) · [DOI 10.5281/zenodo.25385918](https://doi.org/10.5281/zenodo.25385918) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25385137)
 
 For a symmetric nearest-neighbour Ising path at fixed correlation in (0,1), the manuscript studies nonnegative square-summable spin weights in arbitrary order. It gives an obstruction to uniform approximation of the normalized Riemann xi function on the real interval [0,1]. The argument concerns fixed-coupling paths. The Riemann hypothesis and the approximation question for general graphs remain outside its conclusions.
 
