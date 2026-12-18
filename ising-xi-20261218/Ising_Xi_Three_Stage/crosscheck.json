@@ -1,0 +1,17 @@
+{
+  "spin_checks": [
+    504,
+    162
+  ],
+  "rounding": 4,
+  "triangle": [
+    10368,
+    296
+  ],
+  "local_pairs": [
+    21609,
+    99225
+  ],
+  "mixing": 192,
+  "scope": "finite diagnostics only"
+}

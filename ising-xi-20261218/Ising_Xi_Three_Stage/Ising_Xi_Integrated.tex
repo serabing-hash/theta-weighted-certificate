@@ -1,0 +1,1993 @@
+% Standalone source. Compile with pdfLaTeX twice or until references settle.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[textwidth=144mm,textheight=219mm,centering,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{booktabs,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{23,59,86}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdfauthor={Jongmin Choi},
+pdftitle={Zeros of weighted Ising chains and the Riemann xi function},
+pdfsubject={Uniform non-approximation at fixed nearest-neighbour coupling}]{hyperref}
+\usepackage{bookmark}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt}
+\setlength{\emergencystretch}{1.4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape J.\ Choi}
+\fancyhead[R]{\small\itshape Weighted Ising chains and the Riemann xi function}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{cor}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\poly}{N^{O(1)}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\erfc}{erfc}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\title{\bfseries\LARGE Zeros of weighted Ising chains and\\[2pt] the Riemann xi function}
+\author{Jongmin Choi\\[3pt]
+\small Independent Researcher, Seoul, Korea\\
+\small\href{mailto:24ping@naver.com}{\texttt{24ping@naver.com}}\\
+\small ORCID iD: \href{https://orcid.org/0009-0008-7448-514X}{0009-0008-7448-514X}}
+\date{\small 18 December 2026 \quad\textperiodcentered\quad Integrated review draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix the nearest-neighbour correlation $0<r<1$ of a stationary, symmetric
+two-state Markov chain. We study the moment generating functions of
+nonnegative weighted sums of its spins. For every nonzero square-summable
+weight sequence, we prove that the characteristic function vanishes at
+infinitely many positive real numbers $t$ for which
+$\zeta(1/2+\ii t)\ne0$. The weights may occur in any spatial order.
+Along a sequence of observation heights we obtain a positive,
+scale-dependent lower bound on the distance of a selected chain
+zero from the critical-line ordinates.
+With an upper bound on their squared norm and a positive lower bound
+on their maximum, one can choose such a zero in a common bounded interval so that
+the modulus of the normalized xi function there is uniformly bounded
+away from zero. Consequently the normalized function
+$\xi(1/2+x)/\xi(1/2)$ has positive uniform distance on $[0,1]$ from
+the generating functions of all finite chains with this fixed correlation.
+The proof combines monotonicity of spin transfer angles with estimates
+for averages of a mollified zeta function over intervals selected by the
+chain. No hypothesis on the location of zeta zeros is used.
+\end{abstract}
+
+\noindent{\small\textit{Keywords.} Ising chain, Lee--Yang zeros, Riemann xi function,
+Dirichlet polynomials, uniform approximation.}
+
+\section{Introduction}\label{sec:intro}
+A way to approach the Riemann hypothesis would be to realize the
+probability law associated with the xi function as a limit of weighted
+ferromagnetic spin sums. Newman described this question for general
+Ising models in \cite{Newman}. The motivation comes from the
+Lee--Yang theorem \cite{LY} and the stability of zero-free regions
+under locally uniform convergence. Here we address a restricted
+case in which all interactions are between consecutive sites and
+the interaction strength is fixed. Even in this case there are
+arbitrarily many free parameters in the observable.
+
+The issue is the location of the zeros \emph{along} the imaginary axis.
+The Lee--Yang property alone permits a large variety of zero sets.
+We show that the chain forces zeros at points missed by the xi function.
+This gives an obstruction even if every nontrivial zero of the zeta
+function were to lie on the critical line.
+
+\subsection{Setting and results}
+Let $(\sigma_j)_{j\in\Z}$ be the stationary Markov chain on
+$\{-1,1\}$ with uniform marginals and transition probabilities
+\begin{equation}\label{eq:transition}
+ \PP(\sigma_{j+1}=s'\mid \sigma_j=s)=\frac{1+r ss'}{2},
+ \qquad 0<r<1.
+\end{equation}
+The law on each finite interval is that of a zero-field Ising chain
+with free ends and interaction parameter $\operatorname{artanh}r$.
+The correlation at distance $d$ is $r^d$.
+We allow sites of weight zero. They retain their place in the chain.
+
+For $a\in\ell^2(\Z)$ with $a_j\ge0$, put
+\begin{equation}\label{eq:mgf}
+ X_a=\sum_{j\in\Z}a_j\sigma_j,\qquad
+ G_a(z)=\E\e^{zX_a},\qquad g_a(t)=G_a(\ii t).
+\end{equation}
+The sum is taken in $L^2$. The functions $G_a$ are entire, as shown
+in Section~\ref{sec:compact}. We write $\cG_r$ for the collection of
+$G_a$ with finite support, including the zero observable.
+Our normalization is
+\begin{equation}\label{eq:target}
+ \xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad
+ F(z)=\frac{\xi(1/2+z)}{\xi(1/2)},\qquad
+ Z(t)=\zeta(1/2+\ii t).
+\end{equation}
+Thus $Z$ denotes the complex value, with no Hardy phase attached.
+The alternating Dirichlet series gives $\zeta(1/2)<0$, so that
+$\xi(1/2)>0$. For real $t$, $F(\ii t)=0$ if and only if $Z(t)=0$.
+We use the normalization and functional equation in
+\cite[\S25.4]{DLMF}.
+
+\begin{mainthm}[Zeros missed by xi]\label{thm:A}
+For every nonzero, nonnegative $a\in\ell^2(\Z)$, there are infinitely
+many distinct $t>0$ such that
+\[
+                    g_a(t)=0,\qquad Z(t)\ne0 .
+\]
+For each such $t$, every sufficiently small open interval about $t$
+contains a zero missed by xi for every sufficiently long finite interval
+truncation of $a$ along an exhaustion of $\Z$.
+\end{mainthm}
+
+\begin{mainthm}[A common bounded interval]\label{thm:B}
+Fix $C<\infty$ and $\delta>0$. There exist $B<\infty$ and $\eta>0$,
+depending only on $r,C,\delta$, such that every nonnegative $a$ with
+$\sum_j a_j^2\le C$ and $\max_j a_j\ge\delta$ has a zero satisfying
+\begin{equation}\label{eq:uniformzero}
+            0<t\le B,\qquad g_a(t)=0,\qquad |F(\ii t)|\ge\eta .
+\end{equation}
+\end{mainthm}
+
+\begin{mainthm}[Uniform non-approximation]\label{thm:C}
+For every fixed $r\in(0,1)$,
+\begin{equation}\label{eq:nonapp}
+             \inf_{G\in\cG_r}\ \max_{0\le x\le1}|G(x)-F(x)|>0 .
+\end{equation}
+\end{mainthm}
+
+For example, fix a positive sequence $b_k\asymp k^{-1}$.
+All its placements on the integer line, with zero weights inserted
+at arbitrary sites, have the same squared norm and maximum.
+Theorem~\ref{thm:B} gives the same $B$ and $\eta$ for all these placements.
+In particular the estimate survives a placement in which the weights
+on one side decay as $O(r^{2j})$ at distance $j$.
+The lower bound on the maximum in Theorem~\ref{thm:B} is essential.
+A single spin of weight $1/n$ has first positive zero $\pi n/2$.
+
+\subsection{Background and strategy}
+The multivariate formulation of the Lee--Yang property is discussed
+by Ruelle \cite{Ruelle}. For the chain, an elementary disk recursion
+suffices. Transfer matrices also enter the study of the distribution
+of zeros for a constant field and spatially varying interactions
+\cite{DEF}. Our spatial parameters are the coefficients of a single
+linear observable. In particular, rearranging coefficients can change
+the law even if the multiset of weights is unchanged.
+
+For a single nonzero weight $a_0$, the positive zeros are
+$(k+1/2)\pi/a_0$, $k=0,1,\ldots$. In that case the nonvanishing
+result of Li and Radziwi{\l}{\l} \cite{LR} for vertical arithmetic
+progressions already gives more than the first conclusion of
+Theorem~\ref{thm:A}. A general chain supplies no such progression.
+We therefore construct a nonnegative function that selects short
+intervals near the zeros and estimate a first moment of $Z$ multiplied
+by a Dirichlet polynomial on this set.
+
+There are two obstacles. First, adding spins can rotate a boundary
+direction through a nearly singular direction of a transfer matrix.
+Second, an average over rare returns of the spins can be much smaller
+than a global mean-square bound. Our argument uses a common integer
+in two one-sided angle comparisons for the first issue. For the second,
+it retains the mass of the returns in both the first moment and the
+derivative estimate. A separate choice of observation height resolves
+near coincidences between the spin frequencies and logarithms of
+rational numbers.
+
+Section~\ref{sec:compact} first derives the compactness consequences of
+Theorem~\ref{thm:A}. The proof of its assertion about infinitely
+many zeros occupies Sections~\ref{sec:plan}--\ref{sec:end}.
+The final argument separates the part of a single positive measure
+close to a zeta zero from the part on which transfer could fail.
+The former can be controlled using only the real-axis approximate
+functional equation, independently of the derivative bound in
+Proposition~\ref{prop:second}. Appendix~\ref{app:sharp} also makes the
+real-axis route through the first moment explicit. The two routes
+share the frequency selection and the arithmetic estimates.
+The bounds are non-effective here. The argument concerns a fixed
+$r$, nonnegative weights and a path with free ends. It gives no
+decision on the Riemann hypothesis or on approximation by general
+ferromagnetic graphs.
+
+\section{Compactness and the passage to a common interval}\label{sec:compact}
+
+We begin with two estimates that keep the probabilistic limit
+separate from the arithmetic argument. Throughout, zeros of entire
+functions are counted with multiplicity when applying Rouch\'e's theorem.
+
+\begin{lemma}\label{lem:subg}
+Let $C_r=(1+r)/(1-r)$. For every nonnegative $a\in\ell^2(\Z)$,
+\begin{equation}\label{eq:subg}
+ \norm{a}_2^2\le v_a:=\E X_a^2\le C_r\norm{a}_2^2,\qquad
+ \prod_j\cosh(xa_j)\le G_a(x)\le \exp(x^2v_a/2)\quad(x\in\R).
+\end{equation}
+Finite interval truncations converge to $G_a$ locally uniformly on
+$\C$. The family with bounded $v_a$ is normal.
+\end{lemma}
+\begin{proof}
+The covariance matrix has entries $r^{|i-j|}$ and row sums $C_r$.
+Its upper quadratic form bound holds for signed coefficients as well,
+by $2|a_i a_j|\le a_i^2+a_j^2$. This proves $L^2$ convergence.
+Nonnegativity gives the lower variance bound.
+
+For ordered indices $j_1\le\cdots\le j_{2k}$, with repetitions allowed,
+\begin{equation}\label{eq:pair}
+ \E\prod_{\nu=1}^{2k}\sigma_{j_\nu}
+   =\prod_{d=1}^k r^{j_{2d}-j_{2d-1}} .
+\end{equation}
+Indeed, on a finite interval the initial sign and the successive
+edge products $\sigma_j\sigma_{j+1}$ are independent, and each edge
+product has mean $r$. All odd moments vanish by symmetry.
+For finite support, expansion of $\prod_j(\cosh(xa_j)+
+\sigma_j\sinh(xa_j))$ now gives the first transform inequality.
+In the expansion of $\E X_a^{2k}$, the pairing in \eqref{eq:pair}
+can be bounded by the sum over all pairings of the same positions.
+All products are nonnegative. Summation for each pairing gives $v_a^k$,
+so $\E X_a^{2k}\le(2k-1)!!\,v_a^k$. Summing the series proves
+the upper bound.
+
+For complex $z$, $|G_a(z)|\le G_a(\Re z)$. For the truncations, the
+real bound at $2\Re z$ gives uniform integrability of the complex
+exponentials. The pointwise limit is the expectation in \eqref{eq:mgf}.
+Local boundedness and the normal family theorem now give the asserted
+local uniform convergence. The product in \eqref{eq:subg} converges
+since $\log\cosh u\le u^2/2$.
+\end{proof}
+
+\begin{lemma}[Location of zeros]\label{lem:location}
+All zeros of $G_a$ lie on the imaginary axis.
+\end{lemma}
+\begin{proof}
+For a finite path indexed from $1$ to $n$, let $R_j$ be the ratio of
+the two partial expectations with final spin $-1$ and $+1$, in that
+order. Write $p=(1-r)/(1+r)$. Direct conditioning gives
+\[
+ R_1=\e^{-2a_1z},\qquad
+ R_{j+1}=\e^{-2a_{j+1}z}\frac{p+R_j}{1+pR_j}.
+\]
+For $\Re z>0$ the closed disk is preserved, and after the first
+positive weight the modulus is strictly less than one. Each denominator
+is nonzero because $p<1$. The partial expectation with final spin $+1$
+therefore never vanishes, and $1+R_n\ne0$. The zero observable is
+immediate. Evenness gives the other half-plane. Apply Hurwitz's theorem
+on each open half-plane to pass to the limit. The limiting entire
+function has value one at zero.
+\end{proof}
+
+Assuming the first assertion of Theorem~\ref{thm:A}, choose a zero
+$t_0>0$ given there. There is a disk centred at $\ii t_0$, of radius
+less than $t_0/2$, on whose closure $F$ is nonzero and on whose boundary
+$G_a$ is nonzero. Rouch\'e's theorem and Lemmas~\ref{lem:subg}
+and~\ref{lem:location} prove the truncation assertion, since the
+radius can be taken arbitrarily small.
+
+\subsection{Keeping a zero when weights move to infinity}
+
+A bounded sequence in $\ell^2$ may lose some of its squared norm in
+a coordinatewise limit. The following lemma gives the precise
+information about the transform that we need in that situation.
+
+\begin{lemma}\label{lem:escape}
+Suppose $\sup_n\norm{a^{(n)}}_2^2<\infty$,
+$a_j^{(n)}\to a_j$ for every $j$, and
+$G_{a^{(n)}}\to G_\infty$ locally uniformly. For every real $t$,
+\begin{equation}\label{eq:dominate}
+             |G_\infty(\ii t)|\le |G_a(\ii t)|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fatou's lemma gives $a\in\ell^2$. Fix an integer $L\ge1$. Split
+$X_{a^{(n)}}$ into $U_n,V_n,W_n$ on $|j|\le L$, $L<|j|\le2L$ and
+$|j|>2L$, respectively. Omitting $V_n$ costs at most
+$|t|(\E V_n^2)^{1/2}$ in the characteristic function.
+
+Given the spins in the central interval, the two outer rays are
+independent. By reversibility and \eqref{eq:transition}, the conditional
+law at the first site of either outer ray is at total variation
+distance $r^{L+1}/2$ from the uniform law. All further transitions on
+that ray are unchanged. Hence the conditional characteristic function
+of $W_n$ differs from the product of the two stationary ray transforms
+by at most $2r^{L+1}$. This comparison also holds after taking the
+unconditional expectation. In particular
+\[
+ \left|\E\e^{\ii t(U_n+W_n)}
+       -\E\e^{\ii tU_n}\E\e^{\ii tW_n}\right|\le 4r^{L+1}.
+\]
+For infinite rays first apply the comparison to finite ones and use
+$L^2$ convergence. Taking $n\to\infty$ for fixed $L$ gives
+\[
+ |G_\infty(\ii t)|
+ \le\left|\E\exp\left(\ii t\sum_{|j|\le L}a_j\sigma_j\right)\right|
+ +|t|\left(C_r\sum_{L<|j|\le2L}a_j^2\right)^{1/2}
+ +4r^{L+1}.
+\]
+Letting $L\to\infty$ proves \eqref{eq:dominate}.
+\end{proof}
+
+
+\begin{remark}[A direct coupling check of \eqref{eq:dominate}]
+There is a second proof that allows the size and location of the
+escaping weights to change with $n$. At every outward step copy the
+preceding sign with probability $r$, and otherwise draw a fresh fair
+sign. These choices are independent from step to step and give
+\eqref{eq:transition}. Retain the actual spins on $[-L,L]$. Start
+two auxiliary rays at sites $-L,L$ with independent fresh signs,
+independent of the whole central block. Evolve them outwards with
+the same copy decisions and fresh draws as the original rays.
+Only the auxiliary spins strictly beyond $[-L,L]$ enter their sum.
+This new outer sum is independent of the central block.
+At distance $k\ge1$ from either boundary the expected absolute
+difference of the two signs is $r^k$, since a discrepancy survives
+exactly until the first refresh. Using
+$|\e^{\ii x}-\e^{\ii y}|\le |x-y|$ gives
+\begin{align*}
+ |G_{a^{(n)}}(\ii t)|\le{}&
+ \left|\E\exp\left(\ii t\sum_{|j|\le L}a^{(n)}_j\sigma_j\right)\right|\\
+ &+ |t|\sum_{k\ge1}r^k(a^{(n)}_{L+k}+a^{(n)}_{-L-k}).
+\end{align*}
+For infinite sums take finite truncations first and use $L^2$
+convergence. The coefficient bound $\sup_n\|a^{(n)}\|_2<\infty$
+dominates the error series by a summable geometric sequence.
+Let $n$ tend to infinity at fixed $L$, then $L$ tend to infinity.
+Since $a_j\to0$ as $|j|\to\infty$, dominated convergence twice
+proves \eqref{eq:dominate}. No identification of the limiting law
+with the law of the coordinatewise limit is needed.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B} assuming Theorem~\ref{thm:A}]
+If the conclusion fails, choose $a^{(n)}$ so that every positive
+zero $t\le n$ of $g_{a^{(n)}}$ satisfies $|F(\ii t)|<1/n$.
+A nonzero square-summable sequence attains its maximum.
+Translate a maximizing site to the origin by stationarity. By diagonal
+selection and Lemma~\ref{lem:subg} we may arrange both convergences
+in Lemma~\ref{lem:escape} with $a_0\ge\delta$ and $G_\infty(0)=1$.
+Take a zero $t_0$ from Theorem~\ref{thm:A} for $a$.
+By \eqref{eq:dominate}, $G_\infty(\ii t_0)=0$.
+Take a closed disk about $\ii t_0$ disjoint from the real axis
+with $\min |F|>0$ on the disk and no zero of $G_\infty$ on the boundary.
+Rouch\'e's theorem supplies a zero of every sufficiently late transform
+in this disk. By Lemma~\ref{lem:location} it is on the imaginary axis,
+contrary to the choice of the sequence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C} assuming Theorem~\ref{thm:B}]
+Assume $G_{a^{(n)}}\to F$ uniformly on $[0,1]$.
+By symmetry, $v_{a^{(n)}}\le 2(G_{a^{(n)}}(1)-1)$ is bounded.
+The identity theorem and normality give local uniform convergence on
+$\C$. We claim that the largest weight is bounded away from zero.
+If it tends to zero along a subsequence, then for each fixed $x>0$,
+eventually $xa_j^{(n)}\le1$ for all $j$. By \eqref{eq:subg} and
+$\log\cosh u\ge u^2/4$ for $|u|\le1$,
+\[
+  \limsup_n\norm{a^{(n)}}_2^2\le 4x^{-2}\log F(x)
+\]
+along that subsequence. In particular we may use arbitrarily large
+fixed $x$. Stirling's formula and $\zeta(s)\to1$ along the positive
+real axis give
+\begin{equation}\label{eq:realgrowth}
+                 \log F(x)=\tfrac12 x\log x+O(x).
+\end{equation}
+Thus the squared norms and variances tend to zero. This would force
+$F\equiv1$, contradicting \eqref{eq:realgrowth}. Theorem~\ref{thm:B}
+now produces $0<t_n\le B$ with $G_{a^{(n)}}(\ii t_n)=0$ and
+$|F(\ii t_n)|\ge\eta$, contrary to uniform convergence on $\ii[0,B]$.
+\end{proof}
+
+\begin{cor}\label{cor:weak}
+No sequence of the finite observables in \eqref{eq:mgf} converges in
+law to a random variable with characteristic function $F(\ii t)$.
+\end{cor}
+\begin{proof}
+Weak convergence implies tightness. For $v_a>0$, Cauchy--Schwarz
+applied on $\{X_a^2>v_a/2\}$ and $\E X_a^4\le3v_a^2$ give
+$\PP(X_a^2>v_a/2)\ge 1/12$. Thus tightness bounds the variances.
+The normal family argument, now using convergence on the imaginary
+axis, would give uniform convergence on $[0,1]$.
+\end{proof}
+
+\section{Choice of scales and outline of the zero argument}\label{sec:plan}
+
+Fix a nonzero $a$ for the rest of the proof of Theorem~\ref{thm:A}.
+Translate a positive weight to site zero. On the two sides use
+$a_j^+=a_j$ and $a_j^-=a_{-j}$ for $j\ge1$. We always count distance
+in sites, including those of weight zero. Put
+$\alpha=-\log r$ and $\beta=\alpha/2$. Call a distance $j$ marked on a
+given side if its weight is at least $\exp(-\beta j)$.
+
+\begin{lemma}[Two distance scales]\label{lem:scales}
+There are arbitrarily large integers $N$ and accompanying integers
+$N\le R\le N^{300}$ such that each side can be assigned one of the
+following two types, using the same $N,R$ for both sides.
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item A marked site occurs at a distance $d$ with $N^{11/20}\le d\le N$.
+\item There are no marked sites at distances $R^{100}<j\le R^{213}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If both sets of marks are finite, take $R=N$ sufficiently large.
+Otherwise, after reflection if necessary, choose an arbitrarily
+large right mark $n$. If $(n^{100},n^{213}]$ contains no left mark,
+take $N=R=n$. Otherwise choose a left mark $l$ there. If
+$(l^{100},l^{213}]$ contains no right mark, take $N=R=l$.
+In the remaining case choose a right mark $J$ in this latter interval.
+Then
+\[
+                    n^{10000}<J\le n^{45369}.
+\]
+If a left mark $p$ lies in $[J^{0.59},J^{1.4}]$, take
+$N=R=\max(p,J)$. Both sides have type I because $0.59>11/20$
+and $1.4(11/20)<1$.
+
+If no such $p$ exists, return to the original right mark $n$.
+Take $N=n$ and $R=\lfloor J^{0.006}\rfloor$. For large $n$ we have
+$n\le R\le n^{272.214}$ and
+\[
+           J^{0.59}<R^{100}<R^{213}\le J^{1.278}<J^{1.4}.
+\]
+Indeed $R^{100}\ge 2^{-100}J^{0.60}$. Thus the right side has
+type I and the left side type II.
+\end{proof}
+
+The option of returning to the first mark is important. Marks can
+alternate between the two sides with very long gaps. The smaller
+scale controls the cost of recurrence, and a polynomially larger
+scale will suffice to control rotation across a gap.
+
+\subsection{Parameters}
+All limits below follow the pairs from Lemma~\ref{lem:scales}.
+We use the following explicit choices so that all comparisons of
+rates can be checked. We write $\poly$ for an upper bound by a
+fixed power of $N$ times a constant. Constants may depend on the
+fixed chain and on fixed auxiliary numbers. They are uniform in
+the truncation beyond the chosen sites.
+\begin{equation}\label{eq:parameters}
+\begin{aligned}
+ D&=R^2,&m&=R^{100},& b&=R^{213},\\
+ H&=\exp(R^{75}),&
+ X&=\lfloor\exp(R^{104})\rfloor,&Y&=\lfloor\exp(R^{105})\rfloor,\\
+ U&=\exp(R^{106}),&& R^{210}\le\log T\le R^{211}. &&
+\end{aligned}
+\end{equation}
+The height $T$ will be chosen in Section~\ref{sec:gap}.
+In particular $\log T=\poly$, $H,X,Y,U=T^{o(1)}$, and
+$T\exp(-\beta R^{212})=o(1)$.
+Choose constants
+\begin{equation}\label{eq:h}
+ S>4\pi/a_0+4,\quad
+ \beta<\kappa<\alpha,\quad 0<\nu<(\kappa-\beta)/4,\qquad
+ h=\exp(-\nu N^{11/20}).
+\end{equation}
+On a side of type I fix a marked distance $d$ in the indicated
+range. The two choices of $d$ may differ. The \emph{reference
+chain} ends at $d$ on a side of type I and at $b$ on a side of
+type II. An extension below always keeps the given weights.
+
+Let $\cI$ consist of the origin and the reference sites on sides
+of type I only. Define
+\begin{equation}\label{eq:W}
+ W(y)=\prod_{j\in\cI}\cos^{2N^2}(a_jy),\qquad
+ M=\frac1T\int_T^{2T}W(y)\dd y,\qquad
+ P(t)=\sum_{n\le X}\frac{\mu(n)}{n^{1/2+\ii t}} ,
+\end{equation}
+where $\mu$ is the M\"obius function. All coefficients of $W$
+in its exponential expansion are nonnegative, and they sum to one.
+Taking the constant term in each factor gives at least
+$(2N^2+1)^{-|\cI|}$, since the middle binomial coefficient is maximal.
+The mass on $[T,2T]$ requires a further argument.
+
+\subsection{How the estimates fit together}\label{sec:outline}
+For functions of $y$ write $\mathcal A_T f=T^{-1}\int_T^{2T} f(y)\dd y$.
+We will construct $V\ge0$ with
+\begin{equation}\label{eq:lengthgoal}
+        h\le\int_{-S}^S V(y+s)\dd s\le h\poly .
+\end{equation}
+Except on sets of negligible weighted measure, $V(y+s)>0$ implies
+that $g_a$ has a zero within $4h$ of $y+s$. For the selected $T$
+we will prove $M\ge\exp(-O(N\log N))$ and
+\begin{align}
+ \mathcal A_T\!\left[W(y)V(y+s)\big(Z(y+s)P(y+s)-1\big)\right]
+     &=o(hM),\quad |s|\le S,\label{eq:firstgoal}\\
+ \mathcal A_T\!\left[ W(y)\sup_{|s|\le S+1}
+ \big(|Z'(y+s)|^2+|P(y+s)|^2\big)\right]
+     &\le M\exp(O(\sqrt N\log N)).\label{eq:secondgoal}
+\end{align}
+The prime denotes differentiation in the real variable. The first
+estimate gives a main term of order at least $hM$ after integration in
+$s$. If every sufficiently high chain zero were a zeta zero, the mean
+value bound for $Z$ would supply a second factor of $h$. The gain is
+strict because $\sqrt N\log N=o(N^{11/20})$. Estimating the second
+moment without $M$ would lose this comparison.
+
+\section{Transfer of zeros across the two sides}\label{sec:transfer}
+
+\subsection{Angles and conditioning}
+Let $\phi$ be the continuous argument of $\cos x+\ii r\sin x$,
+with $\phi(0)=0$. It satisfies
+\begin{equation}\label{eq:phi}
+ \phi(x+\pi)=\phi(x)+\pi,\qquad
+    \phi'(x)=\frac{r}{\cos^2 x+r^2\sin^2 x}\in[r,r^{-1}].
+\end{equation}
+On either side suppress the sign in $a_j^\pm$ and write $w_j$
+for the weight at distance $j$. Starting from input zero just
+outside the last site, apply the maps
+\begin{equation}\label{eq:anglemap}
+                  x\longmapsto \phi(x+w_jt)
+\end{equation}
+in decreasing order of $j$, ending at $j=1$.
+Write $\delta_\pm(t)$ for the outputs on the two sides and put
+\begin{equation}\label{eq:Phi}
+                   \Phi(t)=a_0t+\delta_-(t)+\delta_+(t).
+\end{equation}
+For a finite chain its characteristic function is a strictly positive
+factor times $\cos\Phi(t)$ on the real line. Indeed, let the conditional
+characteristic function of the more distant sites given a positive
+spin be $u+\ii v$. By symmetry conditioning on a negative spin gives
+$u-\ii v$. Including the site rotates the vector $(u,v)$ by $w_jt$,
+and conditioning one step closer to the centre then applies
+$\operatorname{diag}(1,r)$. These maps are invertible. The two sides
+are conditionally independent given the central spin, which proves
+the assertion. The angles are always real lifts. Each side is
+nondecreasing in $t$, and $\Phi'(t)\ge a_0$.
+
+\subsection{Type I. Comparison at a marked site}
+
+Fix a small $\epsilon>0$ as below. A real number $y$ is good if
+$\dist(a_jy,\pi\Z)\le\epsilon$ for all $j\in\cI$.
+For every other $y$, $W(y)\le\exp(-c_1N^2)$ with $c_1>0$ fixed.
+For a particular side let $\delta$ be the reference output and
+$\widetilde\delta$ that of a finite extension.
+
+\begin{lemma}\label{lem:marked}
+For a good $y$, $|t-y|\le S+1$ and a side of type I, there is an
+integer $k$, possibly depending on $t$ and the extension, such that
+\begin{align}
+ \widetilde\delta(t-h)&\le \delta(t)+k\pi+o(h),\nonumber\\
+ \widetilde\delta(t+h)&\ge \delta(t)+k\pi-o(h).\label{eq:marked}
+\end{align}
+The errors are uniform and the same integer occurs in both comparisons.
+\end{lemma}
+\begin{proof}
+Take $0<d_0<\pi/4$ and $r<q_0<1$ such that
+$\phi'\le q_0$ on $[-d_0,d_0]$ and $r/\cos^2 d_0\le\e^{-\kappa}$.
+These choices are possible since $\kappa<-\log r$.
+Take $3\epsilon<(1-q_0)d_0$.
+As $a_j\to0$ at either end, $w_j(S+2)\le\epsilon$ past a fixed
+distance. On that part of the reference chain each rotation is at
+most $2\epsilon$ modulo $\pi$. The reference angles immediately
+after rotation stay within $d_0$ of $\pi\Z$, by induction from
+$q_0d_0+2\epsilon<d_0$.
+
+At time $t$ let $B$ transport the unit vector just after rotation
+at distance $d$ to the centre, before the central rotation.
+For $v_0=(\cos(w_dt),\sin(w_dt))$ we have
+\begin{equation}\label{eq:matrix}
+ \det B=r^d,\qquad \norm{Bv_0}\ge c_2(\cos d_0)^d,\qquad
+ \frac{\det B}{\norm{Bv_0}^2}\ll \e^{-\kappa d}.
+\end{equation}
+The length ratio in a diagonal step is at least $\cos d_0$ in
+the tail and at least $r$ in the fixed central part.
+
+Use the direction of $Bv_0$ as the first output axis. For the input
+$v(x)=(\cos x,\sin x)$, the first coordinate of $Bv(x)$ is a sinusoid
+of amplitude at least $\norm{Bv_0}$. Its zeros split the line into
+intervals of length $\pi$. The second coordinate has modulus at most
+$\det B/\norm{Bv_0}$ by the determinant identity. Let $L_t(x)$ be
+the output lift with the inner rotations fixed at time $t$.
+It is increasing and commutes with addition of $\pi$. On each open
+interval between two first-coordinate zeros its image belongs to
+one open semicircle centred at $\delta(t)+k\pi$ for a single integer $k$.
+
+For an explicit check put $x_0=w_dt$ and write
+$v_0^\perp=(-\sin x_0,\cos x_0)$. In the chosen axes, dividing by
+$\|Bv_0\|$, the coordinates of $Bv(x_0+u)$ are exactly
+\[
+  \left(\cos u+c\sin u,\ j\sin u\right),\qquad
+  c=\frac{Bv_0\cdot Bv_0^\perp}{\|Bv_0\|^2},\qquad
+  j=\frac{\det B}{\|Bv_0\|^2}.
+\]
+In particular the first amplitude is $\sqrt{1+c^2}\ge1$.
+On a connected interval avoiding its zeros the continuous lift
+cannot change its semicircle index, even for very large $|c|$.
+
+Let the actual extended input at time $t$ lie in $[l,l+\pi]$ between
+two of these zeros. Either adjacent interval works at an endpoint.
+Set $\rho=w_dh\in(0,1)$ for large $N$. The input at $t-h$ is at most
+$l+\pi-\rho$, and that at $t+h$ is at least $l+\rho$. Monotonicity
+of every inner rotation therefore gives
+\[
+ \widetilde\delta(t-h)\le L_t(l+\pi-\rho),\qquad
+ \widetilde\delta(t+h)\ge L_t(l+\rho).
+\]
+At both comparison points the absolute first coordinate is at least
+$\norm{Bv_0}\sin\rho$. The angular error in that same semicircle is
+$O(\e^{-\kappa d}/\rho)$. Dividing by $h$ bounds the error ratio by
+\[
+   O\left(\exp\big(-(\kappa-\beta-2\nu)N^{11/20}\big)\right)=o(1).
+\]
+This proves \eqref{eq:marked}, including inputs arbitrarily close to
+the exceptional direction.
+\end{proof}
+
+\subsection{A disk estimate independent of the length}\label{sec:disk}
+
+In the coordinate $w=\e^{2\ii x}$, the action in \eqref{eq:anglemap}
+takes the form
+\begin{equation}\label{eq:disk}
+      w\longmapsto\frac{p+\e^{2\ii w_j t}w}
+                            {1+p\e^{2\ii w_j t}w},
+        \qquad p=\frac{1-r}{1+r}.
+\end{equation}
+For $\Im t\ge0$ it preserves the closed disk since $w_j\ge0$.
+An input from a finite exterior is obtained by starting with $1$
+and applying finitely many such maps. Denote it by $f(t)$, with
+$f=1$ for an empty exterior. It is analytic and bounded by one in
+the upper half-plane, is unimodular on the real axis and satisfies
+$f(\ii T)\ge0$.
+
+Normalize the denominator of any finite inner composition to
+$1+q(t)w$. Starting at $q=0$, the denominator row is updated from
+the inner end outwards by
+\[
+           q\longmapsto \e^{2\ii w_j t}\frac{q+p}{1+pq}.
+\]
+Thus $q$ is also analytic, $q(\ii T)\ge0$, and $|q|<1$. For each
+finite composition the last inequality is uniform on the closed
+upper half-plane, with a bound that may depend on its length.
+For real $t$ the action is a disk automorphism. Its derivative
+with respect to the \emph{input angle}, evaluated at $f(t)$, is
+\begin{equation}\label{eq:jac}
+                  J(t)=\frac{1-|q(t)|^2}{|1+q(t)f(t)|^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:poisson}
+For $0<u<1/2$,
+\begin{equation}\label{eq:poisson}
+ \frac1T\left|\{t\in[-3T,3T]:|1+q(t)f(t)|<u\}\right|\le40\pi u.
+\end{equation}
+Here $|\cdot|$ on sets denotes Lebesgue measure. Estimate
+\eqref{eq:poisson} also holds for $q=1$. For finite inner compositions,
+\begin{equation}\label{eq:jmean}
+                  \frac{1}{T}\int_{-3T}^{3T}J(t)\dd t\le10\pi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $A=qf$. The bounded positive harmonic function
+$\Re(1+(1-u)A)^{-1}$ is at most one at $\ii T$.
+On the exceptional set the real part of the denominator is at least
+$u$ and its modulus at most $2u$. The Poisson kernel at $\ii T$
+is $T/(\pi(T^2+t^2))$, at least $1/(10\pi T)$ on the indicated
+interval. The Poisson integral gives \eqref{eq:poisson}.
+For \eqref{eq:jmean}, use instead $\Re((1-A)/(1+A))$.
+It is bounded for each finite composition, its boundary value is
+\eqref{eq:jac}, and its value at $\ii T$ is at most one.
+\end{proof}
+The condition on the exterior input matters in this lemma. An
+arbitrary constant input $-1$ would invalidate \eqref{eq:poisson}
+for $q=1$.
+
+\subsection{Type II. Comparison across an interval without marks}
+Write $\theta(t)$ for the angle supplied just outside site $m$ by
+the reference sites $m+1,\ldots,b$, and $\widetilde\theta(t)$
+for the corresponding input after extension. The reference angle
+is nondecreasing. Since $\phi(x)-x$ is bounded and periodic,
+\begin{equation}\label{eq:var}
+ \TV_{[0,3T]}\theta
+     \ll b+T\sum_{m<j\le b}w_j
+     \ll b+T\e^{-\beta m}.
+\end{equation}
+For a nondecreasing function, the integral of
+$\theta(t+v)-\theta(t-v)$ on an interval is at most $2v$ times
+the variation on its enlargement by $v$ at both ends.
+This follows by integrating its positive Stieltjes measure.
+
+\begin{lemma}\label{lem:gaparm}
+On a side of type II, let $f$ be the input from beyond site $b$.
+For $|t|\le3T$ and $|1+f(t)|\ge\e^{-D}$,
+\[
+        \dist(\widetilde\theta(t)-\theta(t),\pi\Z)
+                         \ll\e^{-c_3 b}
+\]
+for some $c_3>0$ independent of the extension.
+\end{lemma}
+\begin{proof}
+With all rotations suppressed, one step multiplies the tangent
+by $r$. At the outside of $b$ its absolute value is at most $2\e^D$,
+since $|1+\e^{2\ii x}|=2|\cos x|$.
+After $k_0=\lceil(2D+10)/\alpha\rceil$ unrotated steps the angle is
+within $O(\e^{-D})$ of $\pi\Z$. The actual rotations perturb these
+steps by at most
+\[
+        O\big(r^{-k_0}T\e^{-\beta b/2}\big),
+\]
+using the sum of the weights beyond $b/2$ up to $b$. This bound
+applies to the reference input as well.
+Up to the point where distance $\lfloor R^{212}\rfloor$ is reached,
+each remaining rotation is $O(T\e^{-\beta R^{212}})=o(1)$.
+Both angles stay in the contracting neighbourhood from the proof
+of Lemma~\ref{lem:marked}, after choosing representatives near zero.
+Each step reduces the difference to at most $q_0$ times its
+previous value.
+There are $b-o(b)$ such steps, so the difference is $O(\e^{-c_4 b})$.
+The remaining amplification is at most $r^{-R^{212}}=\e^{o(b)}$.
+All steps commute with adding $\pi$, proving the claim.
+\end{proof}
+
+
+\begin{remark}[A second gap comparison]\label{rem:gap2}
+One can bypass the initial tangent comparison in Lemma~\ref{lem:gaparm}
+for the application in Proposition~\ref{prop:transfer}, with a
+different exceptional set of the same size. Put $J_0=R^{212}$ and
+use the block $J_0<j\le b$. At each real time $|t|\le3T$, its disk
+map has the form
+\[
+    D_t(z)=\eta_t\frac{z+\overline{q(t)}}{1+q(t)z},
+       \qquad |\eta_t|=1.
+\]
+The input 1 follows the reference trajectory on the block.
+Its rotations are uniformly $o(1)$, so the invariant interval used in
+Lemma~\ref{lem:marked} gives
+$J(1)=(1-|q|^2)/|1+q|^2\le q_0^{b-J_0}$ by the chain rule.
+For the actual exterior input $f$ the exact difference is
+\[
+ |D_t(f)-D_t(1)|
+ =\frac{(1-|q|^2)|f-1|}{|1+qf||1+q|}
+ \le\frac{4 q_0^{b-J_0}}{|1+qf|}.
+\]
+Apply \eqref{eq:poisson} with this block and its exterior.
+Outside relative measure $O(\e^{-D})$, the chord is
+$O(\e^D q_0^{b-J_0})$. Since
+$2|\sin x|\ge(4/\pi)\dist(x,\pi\Z)$, the angle error modulo $\pi$
+has the same bound up to a constant. Propagating to the input of
+site $m$ costs at most $r^{-J_0}$. The resulting exponent is
+$D+(b-J_0)\log q_0+\alpha J_0\le-cb$ for large $R$.
+For the two endpoints in Proposition~\ref{prop:transfer}, impose
+this block condition at both endpoints instead of its condition
+on $1+f$. The argument with the ordered integers is still needed.
+\end{remark}
+
+\section{A weight supported near actual zeros}\label{sec:selector}
+
+Use $\Phi$ for the reference chain. Let $B_h$ be continuous and
+nondecreasing, with $B_h(0)=0$. It increases linearly by one across
+each interval of half-width $a_0h/4$ centred at a point of
+$\pi/2+\pi\Z$, and is constant elsewhere. For large $N$ these
+intervals are disjoint. We have
+$B_h(x+\pi)=B_h(x)+1$ and $B_h(x)-x/\pi=O(1)$ uniformly. Put
+\begin{equation}\label{eq:V}
+             V(t)=B_h(\Phi(t+h))-B_h(\Phi(t-h)).
+\end{equation}
+The horizontal increment in this definition avoids any need for an
+upper bound on the derivative of the full angle.
+
+\begin{lemma}\label{lem:length}
+We have $0\le V\le\poly$ on the whole line, and
+\eqref{eq:lengthgoal} holds for every $y$. If $V(t)>0$, there is a
+reference zero $t_0$ with $|t_0-t|\le2h$.
+\end{lemma}
+\begin{proof}
+By $\Phi'\ge a_0$, a passage through any part of a sloping segment of
+$B_h$ is within $h/4$ in time of the corresponding centre. The same
+derivative bound supplies a reference zero in $[y-S+1,y+S-1]$.
+Within $h/2$ of this zero we have $V\ge1$.
+For the upper bounds, the boundedness of $\phi(x)-x$ gives, on
+any interval of fixed length, an increase of $\Phi$ bounded by a
+constant times $1+b+\sum_{|j|\le b}a_j=\poly$.
+Apply the same bound to $B_h\circ\Phi$. Integrating the difference
+in \eqref{eq:V} leaves only two intervals of length $2h$ at the
+endpoints, and their difference is bounded by $2h$ times the
+increase on the enlarged interval.
+\end{proof}
+
+\begin{prop}[Transfer to the infinite chain]\label{prop:transfer}
+Fix $|s|\le S$. Apart from a set of $y\in[T,2T]$ of measure
+$O(T\e^{-D})$, the following implication holds, uniformly in $s$.
+If $y$ is good and $V(t)>0$ for $t=y+s$, then
+$g_a$ has a zero in $[t-4h,t+4h]$.
+\end{prop}
+\begin{proof}
+First take a finite extension and a reference zero $t_0$ given by
+Lemma~\ref{lem:length}. On each side of type I, apply
+Lemma~\ref{lem:marked} at $t_0$. Here $|t_0-y|\le S+2h<S+1$.
+Since $t-4h\le t_0-h$ and
+$t+4h\ge t_0+h$, monotonicity preserves the two bounds.
+
+On a side of type II put $t_\pm=t\pm4h$. By
+Lemma~\ref{lem:poisson} with $q=1$ we may impose
+$|1+f(t_\pm)|\ge\e^{-D}$ outside sets of the stated size.
+We may also impose $\theta(t_+)-\theta(t_-)<\pi/2$.
+By \eqref{eq:var} the relative measure lost in the last restriction
+is $O(h(b/T+\e^{-\beta m}))=o(\e^{-D})$.
+Lemma~\ref{lem:gaparm} gives integers $k_\pm$ with
+\[
+ \widetilde\theta(t_\pm)=\theta(t_\pm)+k_\pm\pi+O(\e^{-c_3 b}).
+\]
+If $k_+<k_-$, the increase of the extended input would be at most
+$-\pi/2+o(1)$, contradicting monotonicity. Hence $k_+\ge k_-$.
+Use $k_-$ in the upper comparison at $t_-$ and also in the lower
+comparison at $t_+$. Monotonicity of $\theta$ and of the remaining
+rotations, together with $r^{-m}\e^{-c_3 b}=o(h)$, gives
+\[
+ \widetilde\delta(t_-)\le\delta(t_0)+k_-\pi+o(h),\qquad
+ \widetilde\delta(t_+)\ge\delta(t_0)+k_-\pi-o(h).
+\]
+After addition of the two sides, the central term contributes at
+least $2a_0h$ of separation on each side of $a_0t_0$.
+The extended angle therefore crosses $\Phi(t_0)$ plus an integer
+multiple of $\pi$. This gives a zero.
+
+The exceptional sets may depend on the extension. For a fixed
+$y$ whose closed interval contains no infinite-chain zero, the
+minimum modulus on the interval is positive. By Lemma~\ref{lem:subg}
+every sufficiently long truncation then has no zero there either.
+The failure indicator for the limiting implication is bounded by
+the lower limit of the finite failure indicators. Fatou's lemma
+proves the measure bound without taking a union over the extensions.
+\end{proof}
+
+
+\section{Fourier approximation with boundary angles}\label{sec:fourier}
+
+We now separate the variables that have very small average drift from
+those whose arithmetic relations must be taken into account. Let
+$\cD$ consist of $\cI$ and the first $m$ sites of each side of type II.
+Use $\theta(t)$ also for the vector of the type II boundary angles,
+of dimension $q\le2$. If $q=0$, a sum over boundary frequencies
+has just its constant term. The distinction between $\cI$ and
+$\cD$ will be important. Only $|\cI|\le 2N+1$ enters the lower
+bound for the recurrence mass.
+
+\begin{prop}\label{prop:fourier}
+There is a trigonometric polynomial $V_*$ in the variables
+$(x_j)_{j\in\cD}$ and $q$ boundary angles, of period $\pi$ in each,
+with $\norm{V_*}_\infty\le\poly$. Except on a subset of $[T-S,2T+S]$
+of measure at most $T\poly\e^{-D}$, we have
+\begin{equation}\label{eq:fejer}
+       |V(t)-V_*((a_jt)_{j\in\cD},\theta(t))|\le\e^{-5D}.
+\end{equation}
+For every $|s|\le S$ write
+\begin{equation}\label{eq:expansion}
+ W(t-s)V_*((a_jt)_{j\in\cD},\theta(t))
+  =\sum_{\ell}\e^{2\ii\ell\cdot\theta(t)} A_{\ell,s}(t).
+\end{equation}
+There are $\exp(O(D))$ indices $\ell\in\Z^q$ with
+$\norm{\ell}_\infty\le \lceil\e^{24D}\rceil$.
+Each $A=A_{\ell,s}$ satisfies $\sup_{\R}|A|\le\poly$.
+Its frequencies in the convention $\e^{\ii\lambda t}$ have the form
+$2\sum_{j\in\cD}k_j a_j$ with integers $|k_j|\le\e^{26D}$.
+Both the number of terms and the sum of the absolute values of
+the coefficients are at most $\exp(O(R^{102}))$.
+\end{prop}
+
+\begin{proof}
+Make two copies of the angle computation, replacing each $a_j(t\pm h)$
+at a site in $\cD$ by $x_j\pm a_jh$. Supply both copies with the
+same vector of independent boundary angles. Apply $B_h$ to the
+two outputs and take their difference in the order in \eqref{eq:V}.
+Call the resulting function $V_0$. Adding $\pi$ in any coordinate
+adds $\pi$ to both final angles. Thus $V_0$ is periodic. Its absolute
+value is $\poly$ everywhere, since the output difference is at most
+$2h\sum_{\cD}a_j+O(1+|\cD|)$ by boundedness of $\phi(x)-x$.
+Here and below $\sum_{\cD}$ denotes a sum over $j\in\cD$.
+
+The Lipschitz bound obtained by multiplying $m$ worst-case derivatives
+would be too large. Instead, at each of the two actual times $t\pm h$,
+consider every consecutive segment among the inner $m$ sites on a
+side of type II. The derivative through that segment at the actual
+input is precisely \eqref{eq:jac}, with the exterior taken from
+the reference chain. There are $O(m^2)$ segments. By
+\eqref{eq:jmean} and Markov's inequality all the products of
+derivatives are at most $\e^{2D}$ outside a set of relative measure
+$O(m^2\e^{-2D})$, where measure is divided by $T$. The estimate on
+a side of type I follows from $r^{-N}\le\e^{2D}$.
+By \eqref{eq:var}, the relative measure where some boundary angle has
+$|\theta_i(t\pm h)-\theta_i(t)|>\e^{-20D}$ is
+\[
+       O\big(\e^{20D}h(b/T+\e^{-\beta m})\big)=o(\e^{-2D}).
+\]
+
+We give the perturbation argument at a point outside these sets.
+Allow each coordinate of $V_0$ to vary by at most $\e^{-16D}$ around
+the indicated value at $t$. At the input to a side the discrepancy
+from the actual angle is at most $\e^{-16D}+\e^{-20D}$.
+Index the steps in their order of application and let $z_j$ be the
+change after step $j$, $u_j$ the change of its rotation, and $p_j$
+the original slope. The second derivative in \eqref{eq:phi} is bounded,
+so
+\[
+ z_j=p_j z_{j-1}+p_j u_j+O_r((z_{j-1}+u_j)^2).
+\]
+If all preceding discrepancies are at most $\e^{-10D}$, iteration
+of the linear terms bounds the next one by
+$O_r((m+N+1)\e^{2D}(\e^{-16D}+\e^{-20D}))<\e^{-10D}$.
+This induction includes every intermediate angle. The slope of $B_h$
+is at most $2/(a_0h)$ wherever it exists. Thus throughout this box
+the change from $V(t)$ is $O(h^{-1}\e^{-10D})$.
+
+There is also a differential check on this induction.
+Scale every input perturbation from zero to its final value
+along a straight segment. Up to the first time that a discrepancy
+reaches $\e^{-10D}$, every product of consecutive slopes changes
+by a factor at most
+$\exp(O_r((m+N+1)\e^{-10D}))\le2$ since $(\log\phi')'$ is bounded.
+The derivative of any intermediate angle with respect to the segment
+parameter is a sum of the input changes times these consecutive
+products. Integrating gives
+$O_r((m+N+1)\e^{2D}\e^{-16D})<\e^{-10D}$.
+By continuity such a first time cannot occur.
+
+Convolve $V_0$ in all coordinates with the product of normalized
+Fej\'er kernels of order $L=\lceil\e^{24D}\rceil$.
+For the measure $\dd x/\pi$ on one period a factor is
+$L^{-1}(\sin(Lx)/\sin x)^2$. Its mass at distance greater than
+$\e^{-16D}$ from $\pi\Z$ is $O(\e^{16D}/L)$ by integration.
+Summing over the coordinates and using the global bound for $V_0$
+proves \eqref{eq:fejer}. Positivity preserves the global bound.
+The coefficients in the boundary variables are normalized integrals
+of $V_*$, so their suprema cost no factor for the number of frequencies.
+Multiplication by $W(t-s)$ adds at most $N^2$ to each coordinate degree.
+There are $O(m+N+1)$ spatial variables, and
+$D(m+N+1)=O(R^{102})$. Counting the spatial coefficients, each bounded
+by the supremum before restriction to the line, proves the assertion.
+\end{proof}
+
+\section{A simultaneous choice of height}\label{sec:gap}
+
+Let $k\cdot a=\sum_{j\in\cD}k_j a_j$. The entries of $a$ are arbitrary
+real weights subject to our hypotheses. In particular, no lower
+bound for a nonzero integer linear combination of them is available.
+
+\begin{lemma}\label{lem:gap}
+We can choose $T$ as in \eqref{eq:parameters} so that every
+\begin{equation}\label{eq:family}
+  \lambda=2k\cdot a+\log(u/v),\qquad
+  k\in\Z^{\cD},\quad |k_j|\le\e^{27D},\quad 1\le u,v\le Y^3
+\end{equation}
+with integer $u,v$ satisfies
+\begin{equation}\label{eq:gap}
+           |\lambda|<1/(TU)\quad\text{or}\quad|\lambda|>U/T .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $R^{103}$ candidate values of $\log T$ starting at $R^{210}$
+with increments $4R^{106}$. The last value is below $R^{211}$
+for large $R$. If all candidates fail, choose a positive number
+from \eqref{eq:family} in each closed forbidden band, using symmetry.
+Successive numbers decrease by a factor at most $U^{-2}$.
+Each exceeds the sum of all later numbers, so their subset sums
+are distinct.
+
+The corresponding subset sums of the integer vectors have at most
+$(1+2R^{103}\e^{27D})^{|\cD|}=\exp(O(R^{102}))$ possibilities,
+fewer than $2^{R^{103}}$. Subtract two different sums with the same
+vector. The result is a nonzero $\log(u_*/v_*)$ for integers at most
+$Y^{3R^{103}}$ each, by cancelling common indices. Since
+$|\log(A/B)|\ge |A-B|/\max(A,B)$ for positive $A,B$, its magnitude
+is at least $\exp(-O(R^{208}))$. Yet even the sum of all chosen
+numbers is at most $\exp(-R^{210}/2)$. This is impossible.
+\end{proof}
+
+Fix a height satisfying \eqref{eq:gap} once for the whole argument.
+The index sets and site weights in \eqref{eq:family} are determined
+before the height is chosen. A shift $s$ changes only the phases
+of coefficients of $W(t-s)$, never their candidate frequencies.
+The two families $A$ and $AP$ therefore use the same height for
+all shifts. All later occurrences of $M$ refer to \eqref{eq:W}
+at this height. For $L>0$ set
+\begin{equation}\label{eq:triangle}
+ \av{f}_L=\frac1L\int_{-L}^L(1-|t|/L)f(t)\dd t,\qquad
+ \av{\e^{\ii\lambda t}}_L=
+       \left(\frac{\sin(L\lambda/2)}{L\lambda/2}\right)^2 ,
+\end{equation}
+with the continuous value at zero.
+
+\begin{lemma}\label{lem:cluster}
+We have
+\begin{equation}\label{eq:mass}
+ M\ge\exp(-O(N\log N)),\qquad \av W_{4T}=M+O(U^{-1}).
+\end{equation}
+For $B=A$ or $B=AP$, with $A$ from \eqref{eq:expansion}, there
+is a subset $\cF$ of its frequencies, mutually separated by more
+than $U/T$, such that on $|t|\le4T$
+\begin{equation}\label{eq:group}
+ B(t)=\sum_{\lambda\in\cF}v_\lambda\e^{\ii\lambda t}
+               +O(\exp(O(R^{104}))/U),\qquad
+           \sum_{\lambda\in\cF}|v_\lambda|^2\le\poly .
+\end{equation}
+The quantity $|\cF|+\sum|v_\lambda|$ is at most $\exp(O(R^{102}))$
+for $A$ and $\exp(O(R^{104}))$ for $AP$. For any two representatives
+in one expansion, \eqref{eq:gap} applies to
+$\lambda-\lambda'+\tau\log(u/v)$ for $1\le u,v\le Y$ and $\tau=\pm1$.
+\end{lemma}
+\begin{proof}
+Both averages of $W$ equal the sum of its coefficients with
+$|\lambda|<1/(TU)$ up to $O(1/U)$. This follows by integration
+on the other frequencies and $|\e^{\ii x}-1|\le |x|$ on the small
+ones. The coefficients are nonnegative and have sum one.
+The lower bound after \eqref{eq:W} proves \eqref{eq:mass}.
+
+The frequencies of $AP$ are of the form $2k\cdot a-\log d$ with
+$d\le X$. The difference of two frequencies, even with the extra
+logarithm indicated in the statement, fits \eqref{eq:family} since
+$2\e^{26D}\le\e^{27D}$ and $XY\le Y^3$. By \eqref{eq:gap},
+distance less than $1/(TU)$ is an equivalence relation on these
+frequencies. Indeed two such successive distances give distance
+less than $2/(TU)<U/T$. Use one original frequency from each class
+and add its coefficients. The bounds for the number and absolute
+sum follow from Proposition~\ref{prop:fourier} and
+$\sum_{d\le X}d^{-1/2}\le2\sqrt X$. Each exponential changes by
+at most $4/U$ on the stated range.
+
+Over $[T,2T]$ the mean square of the representative sum is
+$\sum|v_\lambda|^2+O((\sum|v_\lambda|)^2/U)$ by separation.
+The error is $o(1)$. The original mean square is $\poly$ since
+$|A|\le\poly$ and the mean square of $P$ is $O(1+\log X)$.
+For the latter statement the diagonal is harmonic and the
+off-diagonal integral is bounded by $2X/(T|d-d'|)$ before
+multiplication by the coefficients. Summing a row and using
+$2|xy|\le |x|^2+|y|^2$ suffices.
+\end{proof}
+
+\section{Arithmetic estimates for the separated frequencies}\label{sec:arith}
+
+We collect the estimates used to handle the two parts of the zeta
+function. Write $d_l(n)$ for the number of ordered factorizations
+of $n$ into $l$ positive integers, including factors equal to one,
+and $d=d_2$. We shall use
+\begin{equation}\label{eq:divisor}
+ d_l(n)^2\le d_{l^2}(n),\qquad
+ \sum_{n\le L}\frac{d_l(n)^2}{n}\le(1+\log L)^{l^2}\quad(L\ge1).
+\end{equation}
+For a prime power, two distributions of the exponent into $l$ parts
+are the row sums and column sums of some nonnegative integral
+$l$ by $l$ matrix. Fill the rows successively from the remaining
+column totals. Since the matrix determines both margins, counting
+all matrices gives the inequality. Use multiplicativity and sum
+the reciprocal products of $l^2$ factors separately.
+We also use $d(ab)\le d(a)d(b)$ and $d(n)\ll n^{1/20}$.
+For the latter bound, $j+1\le2^j\le p^{j/20}$ for $p\ge2^{20}$,
+and each smaller prime costs at most a fixed constant.
+
+\begin{lemma}[A mean square with moving coefficients]\label{lem:bv}
+Let $I$ have length at most $5T$, and let the $J$ distinct real
+numbers $\lambda_j$ be separated by at least $\delta_0>0$.
+If $\sup_I |b_j|+\TV_I b_j\le B_j$, then
+\begin{equation}\label{eq:bv}
+ \frac1T\int_I\left|\sum_{j=1}^J b_j(t)\e^{\ii\lambda_j t}\right|^2\dd t
+ \ll\left(1+\frac{\log(2J)}{T\delta_0}\right)\sum_j B_j^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The diagonal costs at most $5\sum B_j^2$. For $j\ne k$ the product
+$b_j\overline b_k$ has variation $O(B_jB_k)$. Integration by parts
+in the sense of Stieltjes gives $O(B_jB_k/(T|\lambda_j-\lambda_k|))$.
+Order the frequencies, use $|\lambda_j-\lambda_k|\ge\delta_0|j-k|$
+and sum after bounding $2B_jB_k$ by $B_j^2+B_k^2$.
+\end{proof}
+
+\subsection{A matrix of near coincidences}
+A count using only the number of frequencies would lose more than
+the averaging over an interval of length $H$ can save. The next
+estimate uses exact equality of two products of integers after
+a sequence of approximate relations closes up.
+
+\begin{lemma}\label{lem:trace}
+Let $\cF$ have separation greater than $U/T$, let $\tau=\pm1$,
+and define the symmetric matrix
+\begin{equation}\label{eq:matrixsum}
+ \mathsf S_{\lambda\lambda'}=
+ \sum_{\substack{u,v\le Y\\
+ |\lambda-\lambda'+\tau\log(u/v)|<1/(TU)}}
+                   \frac{d(u)d(v)}{\sqrt{uv}}\qquad(\lambda,\lambda'\in\cF),
+\end{equation}
+where $u,v$ are positive integers. For a positive integer $p$ with
+$2pY^{2p}<TU$,
+\begin{equation}\label{eq:trace}
+ \norm{\mathsf S}_{2\to2}\le |\cF|^{1/(2p)}(1+2p\log Y)^{8p}.
+\end{equation}
+For the sets in Lemma~\ref{lem:cluster}, the right side with
+$p=R^{53}$ is at most $\exp(O(R^{53}\log N))=H^{o(1)}$.
+\end{lemma}
+\begin{proof}
+For a fixed starting vertex and ordered pair $(u,v)$, the possible
+next vertices lie in an interval of length $2/(TU)<U/T$. There
+is at most one. Expand $\tr(\mathsf S^{2p})$ over closed walks of length
+$2p$, each edge carrying one pair. With $A_1=\prod u_i$ and
+$A_2=\prod v_i$, the vertex differences telescope, giving
+\[
+     |\log(A_1/A_2)|<2p/(TU),\qquad A_i\le Y^{2p}.
+\]
+Distinct products would give a lower bound $Y^{-2p}$, so $A_1=A_2$.
+For a fixed product $n$ the unrestricted sum over numerators of
+$\prod_i d(u_i)$ is $d_{4p}(n)$, by splitting each $u_i$ into
+two factors. The same applies to the denominators. Counting the
+initial vertex and dropping other restrictions gives
+\[
+ \norm{\mathsf S}_{2\to2}^{2p}\le\tr(\mathsf S^{2p})
+       \le |\cF|\sum_{n\le Y^{2p}}d_{4p}(n)^2/n .
+\]
+Use \eqref{eq:divisor}. For the given $p$, $2p\log Y\le2R^{158}$,
+and $\log|\cF|/(2p)=O(R^{51})$. This proves both assertions.
+\end{proof}
+
+\subsection{Spacing after reducing a fraction}
+For $A_1,A_2\ge1$ restrict to $A_1\le u<2A_1$,
+$A_2\le v<2A_2$, $(u,v)=1$. Write $Q=A_1A_2$.
+The numbers $\log(u/v)$ have separation at least $1/(4Q)$
+by comparing the distinct integer cross products. Consequently
+for any real $\gamma$, either sign $\tau$, and $A_i\le T$,
+\begin{align}
+ \sum_{u,v}\min\left(1,\frac{H}{T|\gamma+\tau\log(u/v)|}\right)
+       &\ll 1+HQ\log(2T)/T,\label{eq:spacing1}\\
+ \sum_{u,v}\min\left(1,\frac{1}{T^2|\gamma+\tau\log(u/v)|^2}\right)
+       &\ll 1+Q/T.\label{eq:spacing2}
+\end{align}
+Zero arguments contribute one. In order of increasing distance from
+zero the $j$th argument for $j\ge2$ has absolute value at least
+$(j-1)/(8Q)$. Sum the harmonic bound for the first estimate.
+For the second, sum the bound one up to $1+8Q/T$ and use the
+inverse square beyond it.
+
+\section{Two sums for zeta}\label{sec:zeta}
+We give a smooth expansion here so that the same coefficients can
+also be used for derivatives. Appendix~\ref{app:sharp} checks the
+short average by using a moving sharp cutoff.
+
+Set
+\begin{equation}\label{eq:chi}
+ \chi(z)=2(2\pi)^{z-1}\sin(\pi z/2)\Gamma(1-z),\qquad
+             \zeta(z)=\chi(z)\zeta(1-z).
+\end{equation}
+We use \cite[Eqs.~25.4.2 and 25.2.10]{DLMF}. The latter gives
+polynomial growth for $\zeta$ on any fixed vertical strip away from
+its pole. Indeed, take enough Euler--Maclaurin terms for the integral
+of the bounded periodic Bernoulli function against the indicated
+power to converge absolutely throughout the strip. Its coefficient
+is a polynomial in $z$. By the gamma reflection
+formula, $|\chi(1/2+\ii t)|=1$. Logarithmic differentiation and
+Stirling's formula \cite[Section 5.11]{DLMF} give, for bounded
+$\sigma$ and $t\asymp T>0$,
+\begin{equation}\label{eq:logderiv}
+ \frac{\chi'}{\chi}(\sigma+\ii t)
+ =\log(2\pi)+\frac\pi2\cot\frac{\pi(\sigma+\ii t)}2
+     -\frac{\Gamma'}{\Gamma}(1-\sigma-\ii t)
+ =-\log(t/(2\pi))+O(T^{-1}).
+\end{equation}
+In particular the imaginary constants from the cotangent and the
+logarithm of $1-\sigma-\ii t$ cancel.
+
+Put $L_0=\sqrt T$, $K_0=\lfloor T^{11/20}\rfloor$ and
+\begin{equation}\label{eq:B}
+ B(x)=\frac1{2\pi\ii}\int_{(1)}\e^{w^2}x^{-w}\frac{\dd w}{w}
+     =\tfrac12\erfc\big(\tfrac12\log x\big),\qquad x>0 .
+\end{equation}
+Here $(c)$ is the upward line $\Re w=c$. To obtain the last
+identity differentiate with respect to $\log x$ and evaluate
+the Gaussian integral. The derivative is
+$-\exp(-(\log x)^2/4)/(2\sqrt\pi)$ and $B(+\infty)=0$.
+Thus $B(x)+B(1/x)=1$ and $B(x)\ll_A x^{-A}$ for every fixed $A>0$.
+
+\begin{lemma}\label{lem:smooth}
+For $z=\sigma+\ii t$, $|\sigma-1/2|\le2/\log T$, $T/3\le t\le4T$,
+\begin{align}
+ \zeta(z)&=\sum_{n\le K_0} n^{-z}B(n/L_0)
+      +\chi(z)\sum_{n\le K_0}n^{z-1}b_n(t)+O(T^{-1/2}),\label{eq:afe}\\
+ b_n(t)&=B(2\pi L_0 n/t),\qquad 0\le b_n(t)\le1,\quad
+                          |b_n'(t)|\ll1/T .\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+Extend the first sum to infinity and use \eqref{eq:B}. The integrand
+is $\e^{w^2}L_0^w\zeta(z+w)/w$. Move the line to $-1$.
+The horizontal contributions tend to zero by the Gaussian decay
+and polynomial growth on fixed strips. The residues are $\zeta(z)$
+at zero and $\e^{(1-z)^2}L_0^{1-z}/(1-z)$ at $1-z$. The latter
+is exponentially small. Apply \eqref{eq:chi} on the new line,
+where $\Re(1-z-w)=2-\sigma$ exceeds one by a fixed amount.
+For $|\Im w|\le\log T$, integrate \eqref{eq:logderiv} along the
+segment from $z$ to $z+w$ to get
+\[
+ \chi(z+w)=\chi(z)(t/(2\pi))^{-w}
+                 \left(1+O((1+|w|)^2/T)\right).
+\]
+Since $|\chi(z)|\ll1$ by the same estimate, absolute convergence
+bounds the integrated error by $O(L_0^{-1}T/T)=O(T^{-1/2})$.
+Outside this range the Gaussian absorbs every fixed power of
+$T+|\Im w|$. On the line $\Re(z+w)=\sigma-1$ there is no pole of
+$\chi$ even at small imaginary part.
+
+Solving for $\zeta(z)$ introduces a minus sign, cancelled on changing
+$w$ to $-w$ in the remaining integral with factor $1/w$.
+The new power is $(t/(2\pi L_0))^w$, giving exactly the second
+weight. In both sums $n>K_0$ has total contribution $O_A(T^{-A})$
+for each fixed $A$, by taking a sufficiently high power in the
+bound for $B$ and using $K_0/L_0\asymp T^{1/20}$.
+The derivative estimate follows from \eqref{eq:B}.
+\end{proof}
+
+\subsection{An unweighted estimate and exact cancellation}
+In the first sum of \eqref{eq:afe} on the critical line, replace
+$B(n/L_0)$ by 1 for $n\le X$, calling the new weight $\rho_n$.
+The error, even after multiplication by $P$, is smaller than every
+fixed negative power of $T$ since $X=T^{o(1)}$.
+Define
+\begin{equation}\label{eq:coeff}
+ c_j=\sum_{\substack{d\mid j,\ d\le X\\ j/d\le K_0}}\mu(d)\rho_{j/d}.
+\end{equation}
+For $j\le X$ this is $\ind_{\{j=1\}}$ by M\"obius inversion.
+For all $j$ its modulus is at most $d(j)$. Hence
+\begin{align}
+ Z(t)P(t)-1={}&D_1(t)+\chi(1/2+\ii t)P(t)D_2(t)+O(T^{-2/5}),
+                         \label{eq:split}\\
+ D_1(t)={}&\sum_{X<j\le K_0 X} c_j j^{-1/2-\ii t},\qquad
+ D_2(t)=\sum_{n\le K_0} b_n(t)n^{-1/2+\ii t} .\nonumber
+\end{align}
+The error uses $|P|\le2\sqrt X$. Both lengths are at most $T^{3/5}$.
+
+\begin{lemma}\label{lem:global}
+On $I_0=[T/3,4T]$ we have
+\begin{equation}\label{eq:global}
+ \frac1T\int_{I_0}\big(|D_1|^2+|D_2|^2+|ZP|^2\big)\dd t\le\poly .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $D_1,D_2$ use \eqref{eq:bv} with separation at least $T^{-3/5}$
+and \eqref{eq:divisor}. For $PD_2$ write $n=ku,d=kv$ with $(u,v)=1$
+in the product. The coefficient at frequency $\log(u/v)$ is
+\[
+       \frac1{\sqrt{uv}}
+       \sum_{\substack{ku\le K_0\\ kv\le X}}\frac{\mu(kv)b_{ku}(t)}{k}.
+\]
+Its supremum and variation are $O((1+\log X)/\sqrt{uv})$.
+Different frequencies have separation at least $1/(K_0X)$ by
+integer cross products. Applying \eqref{eq:bv} again gives a bound
+polynomial in $1+\log T$, hence $\poly$. Now use \eqref{eq:split}.
+\end{proof}
+
+\section{A short average of the mollified function}\label{sec:short}
+
+Write $I=[T/2,3T]$ and use
+\[
+ \cL f(t)=\frac1H\int_0^H f(t+v)\dd v,\qquad
+ \cK(x)=\frac1H\int_0^H\e^{\ii vx}\dd v .
+\]
+We have $|\cK(x)|\le\min(1,2/(H|x|))$ and $|\cK'(x)|\le H$.
+
+\begin{prop}\label{prop:short}
+Uniformly for the functions $A$ occurring in \eqref{eq:expansion},
+\begin{equation}\label{eq:short}
+     \frac1T\int_I |\cL[A(ZP-1)](t)|^2\dd t\ll H^{-1/2}.
+\end{equation}
+\end{prop}
+
+\subsection{The order of the replacements}
+Start with \eqref{eq:split} at $t+v$. Replace $A$ in the first term
+and $AP$ in the second by their respective sums in \eqref{eq:group}.
+By Jensen's inequality and \eqref{eq:global} the cost in the norm
+$L^2(I,\dd t/T)$ after averaging is at most
+$\poly\exp(O(R^{104}))/U=o(H^{-1})$. Indeed $I+[0,H]\subset I_0$,
+and the quantities multiplying the two replacement errors are
+$D_1$ and $\chi D_2$. Using the pointwise absolute sum for $D_1$
+here could cost a positive power of $T$.
+
+Next, replace $b_n(t+v)$ by $b_n(t)$ and use \eqref{eq:logderiv} to write
+\begin{equation}\label{eq:phase}
+ \chi(1/2+\ii(t+v))=
+ \chi(1/2+\ii t)\e^{-\ii v\log(t/(2\pi))}
+                  +O((H+H^2)/T).
+\end{equation}
+The weight replacement costs $O(H/T)$ per weight before the factor
+$n^{-1/2}$. The representative sum for $AP$ is bounded pointwise by
+$O(\sqrt X\,\poly)$ by \eqref{eq:group}. The combined error is
+$O(\poly\sqrt{XK_0}(H+H^2)/T)=O(T^{-1/2})$.
+We have kept all the phases of $A$ and $P$ in the average.
+
+After removing the common factor of modulus one in the second sum,
+each term to be estimated has the form
+\begin{equation}\label{eq:form}
+ \sum_{\lambda\in\cF}\sum_n
+  v_\lambda\frac{c_n(t)}{\sqrt n}\e^{\ii t(\lambda+\tau\log n)}
+      \cK(\lambda+\tau\log n-\omega(t)).
+\end{equation}
+The data for the two instances are
+\[
+\begin{array}{c|cccc}
+ &\text{representatives of}&\tau&\omega(t)&c_n(t)\\ \hline
+ 1 & A & -1 & 0 & c_n\ \text{from \eqref{eq:coeff} for }n>X\\
+ 2 & AP& +1 & \log(t/(2\pi)) & b_n(t).
+\end{array}
+\]
+The ranges end at $K_0X$ and $K_0$ respectively. It suffices to
+estimate their mean squares separately. The only coefficient
+bounds needed below are
+$\sup |c_n(t)|+\TV_I c_n(t)\ll d(n)$.
+
+\subsection{The cost for a fixed reduced fraction}
+On squaring \eqref{eq:form} put $n=ku$, $n'=kv$, $(u,v)=1$,
+and set $\Delta=\lambda-\lambda'+\tau\log(u/v)$.
+The two kernels have product of modulus at most one and total
+variation $O(H)$ because $\TV_I\omega\le\log6$.
+By the trivial integral bound and integration by parts, the normalized
+integral for this pair, omitting $v_\lambda\overline v_{\lambda'}$,
+has modulus at most a constant times
+\begin{equation}\label{eq:paircost}
+ \frac{d(u)d(v)d(k)^2}{k\sqrt{uv}}
+                 \min\left(1,\frac H{T|\Delta|}\right).
+\end{equation}
+As before the second factor is one if $\Delta=0$.
+
+For the first sum let $Y_1=\lfloor\exp(R^{103})\rfloor$, and for
+the second let $Y_1=Y$. Consider first $\max(u,v)>Y_1$.
+In a dyadic rectangle as in \eqref{eq:spacing1}, summation over $k$
+by \eqref{eq:divisor}, the bound $d(u)d(v)\ll Q^{1/20}$, and
+\eqref{eq:spacing1} give for fixed $\lambda,\lambda'$ the bound
+\[
+      O\big((1+\log T)^5 Q^{-9/20}(1+HQ/T)\big).
+\]
+The spacing estimate is applied to the coprime pairs only.
+All $k$-sums are truncated by $ku,kv\le T^{3/5}$. In particular
+the dyadic blocks used below never require estimates for arbitrarily
+large $K$ at a fixed $T$. Here $Y_1/2\le Q\le T^{6/5}$. The first power is at most
+$(Y_1/2)^{-9/20}$, and the second term costs
+$HT^{-1+(6/5)(11/20)}=HT^{-17/50}$.
+The number of rectangles is $O((1+\log T)^2)$.
+After multiplication by $(\sum |v_\lambda|)^2$, the result is
+$o(H^{-1})$ in both cases. This uses $102<103$ for the first
+sum and $104<105$ for the second.
+
+In the remaining range $u,v\le Y_1$, the terms with $|\Delta|>U/T$
+cost in total $O(\exp(O(R^{105}))H/U)=o(H^{-1})$ by
+\eqref{eq:paircost}. In fact the sum of the two divisor factors
+over this range grows at most as a fixed power of $Y$.
+By Lemma~\ref{lem:cluster} all pairs left satisfy
+$|\Delta|<1/(TU)$.
+
+\subsection{Gaining a factor from the average}
+In the second sum, for any real $\gamma$,
+\[
+ \frac1T\int_I|\cK(\gamma-\log(t/(2\pi)))|^2\dd t
+     \le 3\int_{\R}|\cK(x)|^2\dd x\ll H^{-1}.
+\]
+The first inequality uses $\dd t/T\le 3\dd\omega(t)$.
+Cauchy--Schwarz for the two kernels and the harmonic divisor bound
+for $k$ give a total cost at fixed $\lambda,\lambda',u,v$ of
+\begin{equation}\label{eq:goodcost}
+                 \ll \frac{\poly}{H}\frac{d(u)d(v)}{\sqrt{uv}} .
+\end{equation}
+
+For the first sum the kernel arguments are constant in $t$.
+Here exact cancellation in \eqref{eq:coeff} is decisive.
+Since $ku,kv>X$ and $u,v\le Y_1$, necessarily
+$k>\exp(R^{104}/2)$ for large $R$.
+We prove that, uniformly in real $\gamma$, for a dyadic block
+$K\le k<2K$ meeting this range with $K\le T^{3/5}$,
+\begin{equation}\label{eq:kblock}
+ \sum_{K\le k<2K}\frac{d(k)^2}{k}|\cK(\gamma-\log k)|^2
+   \ll \frac{(1+\log T)^3}{H}+K^{-1/4}(1+\log T)^2 .
+\end{equation}
+A bin of width $1/H$ in $\log k$ cuts out an interval of length
+$O(K/H)$. Bound $d(k)^2$ by $d_4(k)$ and designate a largest
+factor in a quadruple. The other three have product $j\le(2K)^{3/4}$.
+For each such triple the designated factor has $O(1+K/(Hj))$
+choices. Thus the count per bin is at most
+\[
+ \ll \sum_{j\le(2K)^{3/4}} d_3(j)(1+K/(Hj))
+ \ll K^{3/4}(1+\log T)^2+K(1+\log T)^3/H .
+\]
+The last bound follows by summing the third factor first in the
+unweighted count and using three harmonic sums in the other count.
+Divide by $K$ and sum over bins starting at $\gamma$ in both
+directions. Squared kernel decay gives a convergent sum, proving
+\eqref{eq:kblock}. In this range $K^{-1/4}=o(H^{-1})$.
+Apply Cauchy--Schwarz to the two kernels with
+$\gamma=\lambda-\log u$ and $\lambda'-\log v$, then sum over
+$O(1+\log T)$ blocks. This proves \eqref{eq:goodcost} for the
+first sum too.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:short}]
+Enlarging the summation in \eqref{eq:goodcost} to $u,v\le Y$
+and dropping coprimality gives a quadratic form in
+$(|v_\lambda|)_{\lambda\in\cF}$ with matrix \eqref{eq:matrixsum},
+times $\poly/H$. By \eqref{eq:group} and Lemma~\ref{lem:trace}
+the result is at most $H^{-1+o(1)}$.
+The discarded pairs and the two replacement errors are smaller
+than needed for \eqref{eq:short}. This proves the proposition.
+\end{proof}
+
+\section{Restoring the boundary angles}\label{sec:restore}
+
+\begin{prop}\label{prop:first}
+The first moment estimate \eqref{eq:firstgoal} holds uniformly
+for $|s|\le S$.
+\end{prop}
+\begin{proof}
+In \eqref{eq:expansion} fix an index $\ell$ and a shift $s$, and put
+\[
+ E(t)=\e^{2\ii\ell\cdot\theta(t)},\qquad
+ f(t)=A_{\ell,s}(t)(Z(t)P(t)-1),\qquad J=[T+s,2T+s].
+\]
+For $0\le v\le H$, monotonicity and \eqref{eq:var} give
+\begin{equation}\label{eq:drift}
+ \frac1T\int_J |E(t-v)-E(t)|^2\dd t
+   \ll \exp(O(D))H(b/T+\e^{-\beta m}).
+\end{equation}
+Indeed $|\e^{\ii x}-\e^{\ii y}|^2\le 2|x-y|$, and integration of
+each angular increment costs at most $v$ times its total variation
+on $[0,3T]$. No estimate for the pointwise speed of $V$ is used.
+
+In $\int_J E(t)\cL f(t)\dd t$ change variables by $t\mapsto t+v$
+inside each integral. Compared with $\int_J E(t) f(t)\dd t$ this
+changes the endpoints by at most $H$ and replaces $E(t)$ by $E(t-v)$
+on the overlap. By Cauchy--Schwarz the difference divided by $T$
+is bounded by a constant times
+\[
+ \left(\sqrt{H/T}+\exp(O(D))\sqrt{H(b/T+\e^{-\beta m})}\right)
+        \left(\frac1T\int_I |f|^2\dd t\right)^{1/2}.
+\]
+The last factor is $\poly$ by \eqref{eq:global}. Thus this error
+is $O(\e^{-c_5 m})$ for some $c_5>0$. The averaged integral divided
+by $T$ is $O(H^{-1/4})$ by Proposition~\ref{prop:short}.
+Summing over $\exp(O(D))$ indices still gives $o(hM)$ since
+$\log(1/(hM))=O(N\log N)$.
+
+Finally, in the integral with $W(t-s)$, replacing $V_*$ by $V$
+costs at most $\poly\e^{-D/2}$ after normalization. This follows
+from \eqref{eq:fejer}, the global bounds for the two functions,
+Cauchy--Schwarz on the exceptional set and \eqref{eq:global}.
+As $D\ge N^2$, this is $o(hM)$. Return to $y=t-s$.
+\end{proof}
+
+
+\begin{remark}[Accounting for the relative scale]\label{rem:budget}
+A useful explicit form of the preceding estimate, uniform in $s$,
+is the following bound for the absolute left side in
+\eqref{eq:firstgoal}.
+\begin{align*}
+ &\ll \poly\e^{-D/2}\\
+ &\quad+\poly\exp(O(D))\left(
+ H^{-1/4}+\sqrt{H/T}+\sqrt{H(b/T+\e^{-\beta m})}\right).
+\end{align*}
+The exceptional set for the approximation of $V$ is charged only
+once, outside the sum over boundary modes. The large coefficient
+sums for the spatial variables have already been paid in
+Section~\ref{sec:short}. They do not multiply the last display.
+Division by $hM$ costs at most $\exp(O(N\log N))$.
+The first term after division is $\ll\exp(-R^2/2+O(N\log N))$.
+The bracket is $\ll\exp(-R^{75}/4)$ because $m=R^{100}$
+and $\log T\ge R^{210}$. Thus the absolute left side is
+$\le hM\exp(-cN^2)$ for some $c>0$ and all large selected scales.
+\end{remark}
+
+\section{A derivative bound retaining the recurrence mass}\label{sec:weighted}
+
+We next prove \eqref{eq:secondgoal}. A loss of the full reciprocal
+of $M$ here would exceed the saving from proximity to a zero.
+We first work with fixed coefficients, using positivity in
+\eqref{eq:triangle}.
+
+\begin{lemma}\label{lem:weighted}
+Let $L\le T^{9/10}$ and
+$R_0(t)=\sum_{n\le L}a_n^* n^{\ii\tau t}$, with $\tau=\pm1$
+and $|a_n^*|\le C_0/\sqrt n$. Then
+\begin{equation}\label{eq:polynomial}
+     \av{W|R_0|^2}_{4T}\le C_0^2 M \exp(O(\sqrt N\log N)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By scaling take $C_0=1$. First let $L\le Y$ and $l=\lfloor\sqrt N\rfloor$.
+The coefficients of $R_0^l$ have modulus at most $d_l(n)/\sqrt n$,
+and its length is at most $Y^l=T^{o(1)}$.
+By \eqref{eq:bv} on the two halves of $[-4T,4T]$ and
+\eqref{eq:divisor},
+\[
+             \av{|R_0|^{2l}}_{4T}\ll(1+l\log Y)^{l^2}.
+\]
+H\"older's inequality on the probability measure in
+\eqref{eq:triangle} and $0\le W\le1$ give
+\[
+ \av{W|R_0|^2}_{4T}
+   \le \av W_{4T}^{1-1/l}\av{|R_0|^{2l}}_{4T}^{1/l}.
+\]
+By \eqref{eq:mass}, $M^{-1/l}\le\exp(O(\sqrt N\log N))$.
+Also $l\log(1+l\log Y)=O(\sqrt N\log N)$ because $R\le N^{300}$.
+This proves \eqref{eq:polynomial} for these lengths.
+
+Now expand the square for general $L$. Write
+$W(t)=\sum_\gamma w_\gamma\e^{\ii\gamma t}$, where
+$w_\gamma\ge0$ and $\sum w_\gamma=1$. The Fourier transform
+$K_{4T}$ of the triangular measure in \eqref{eq:triangle}
+is nonnegative. We can bound every coefficient by its modulus.
+Reducing $n/n'=u/v$ as before and summing over the common factor
+at cost $1+\log T$ bounds the desired mean by
+\begin{equation}\label{eq:reducetri}
+ (1+\log T)\sum_\gamma w_\gamma
+  \sum_{\substack{u,v\le L\\(u,v)=1}}
+   \frac{K_{4T}(\gamma+\tau\log(u/v))}{\sqrt{uv}} .
+\end{equation}
+For $u,v\le Y$, drop coprimality and enlarge to the whole square
+of side $Y$. The resulting double sum averaged over $\gamma$ is
+precisely the short mean already bounded, with coefficients $1/\sqrt n$.
+The logarithmic factor is absorbed in the exponential in
+\eqref{eq:polynomial}.
+
+On the remaining rectangles, \eqref{eq:spacing2} bounds the sum
+for each $\gamma$ by $O(Q^{-1/2}+Q^{1/2}/T)$, with
+$Y/2\le Q\le T^{9/5}$. Their contribution to \eqref{eq:reducetri}
+is $O((1+\log T)^3(Y^{-1/2}+T^{-1/10}))=o(M)$ by
+\eqref{eq:mass}. This completes the proof.
+\end{proof}
+
+\begin{prop}\label{prop:second}
+The estimate \eqref{eq:secondgoal} holds.
+\end{prop}
+\begin{proof}
+The normalized integral on $[T,2T]$ of any nonnegative function
+is at most eight times its triangular mean at $4T$. Thus
+Lemma~\ref{lem:weighted} gives the required weighted estimate
+at each fixed real shift for $P$ and its derivative, at a further
+cost at most $(1+\log X)^2$.
+
+For $|s|\le S+3$ and $|u|\le1/\log T$ put
+$z=1/2+\ii(y+s)+u$ and $t=\Im z$. We claim uniformly that
+\begin{equation}\label{eq:strip}
+ \frac1T\int_T^{2T} W(y)|\zeta(z)|^2\dd y
+                    \le M\exp(O(\sqrt N\log N)).
+\end{equation}
+Apply \eqref{eq:afe}. For the first sum,
+$n^{-\Re z}\ll n^{-1/2}$ throughout the range, and the constant
+phase shift goes into the coefficients. For the second sum
+$|\chi(z)|\ll1$ and $n^{\Re z-1}\ll n^{-1/2}$.
+To deal with the varying weights, set $t_*=T/3$ and write
+\[
+  b_n(t)=b_n(t_*)+\int_{t_*}^{4T}\ind_{\{v\le t\}}b'_n(v)\dd v .
+\]
+The indicator is common to every summand at fixed $v$. After
+factoring it out, it can only decrease the weighted $L^2$ norm.
+Minkowski's integral inequality therefore reduces the claim to
+Lemma~\ref{lem:weighted} for fixed coefficients, since
+$\int_{t_*}^{4T}\sup_n|b'_n(v)|\dd v\ll1$.
+The squared remainder costs $O(M/T)$.
+
+Apply Cauchy's formula on $|u|=1/\log T$ and Cauchy--Schwarz in
+the angular integral. For derivatives of orders one and two with
+respect to $y$, the cost in \eqref{eq:strip} is at most
+$O((\log T)^4)$, which is absorbed in the exponential.
+Finally, on the fixed interval $[-S-1,S+1]$ use
+\[
+ \sup |f|^2\ll_S\int_{-S-1}^{S+1} (|f(v)|^2+|f'(v)|^2)\dd v .
+\]
+This follows by starting at a point of at most the mean square
+and integrating the derivative. Apply the inequality with
+$f(v)=Z'(y+v)$ and $f(v)=P(y+v)$ and interchange the integrals.
+\end{proof}
+
+
+\section{Real-axis comparison and separated zeros}\label{sec:end}
+Let $\mathcal Z=\{x\in\R:Z(x)=0\}$ and
+$\mathcal C=\{x\in\R:g_a(x)=0\}$. Distance to the empty set is
+taken as $+\infty$. Write $t=y+s$ and introduce the positive measure
+\begin{equation}\label{eq:measure}
+ \dd\mu_T(y,s)=T^{-1}W(y)V(y+s)\dd y\dd s,\qquad
+ (y,s)\in\Omega=[T,2T]\times[-S,S].
+\end{equation}
+Here $\mu_T$ is a measure, distinct from the arithmetic function
+$\mu$ used in $P$. Define
+\[
+ \mathcal J=\int_\Omega Z(t)P(t)\dd\mu_T,\quad
+ E_Z=\{\dist(t,\mathcal Z)\le5h\},\quad
+ E_C=\{\dist(t,\mathcal C)>4h\}.
+\]
+The sets are subsets of $\Omega$. They are measurable by closedness
+of the two zero sets.
+
+\begin{prop}[A restricted upper bound]\label{prop:near}
+At the same height as in Proposition~\ref{prop:first},
+\begin{equation}\label{eq:upper}
+ \int_{E_Z}|Z(t)P(t)|\dd\mu_T
+ \le hM\exp\{-\nu N^{11/20}+O(\sqrt N\log N)\}.
+\end{equation}
+\end{prop}
+\begin{proof}[First proof]
+For $5h<1$, on $E_Z$ there is a zero within $5h$ of $t$, so
+$|Z(t)|\le5h\sup_{|u|\le S+1}|Z'(y+u)|$.
+The integral of $V$ over the shift variable costs at most
+$h\poly$ by Lemma~\ref{lem:length}. Apply $2|xy|\le|x|^2+|y|^2$
+to the suprema of $Z'$ and $P$ and use Proposition~\ref{prop:second}.
+This gives \eqref{eq:upper}, since $h=\e^{-\nu N^{11/20}}$.
+\end{proof}
+
+\subsection{A proof on the real axis without differentiating zeta}
+We give another proof of Proposition~\ref{prop:near}. It uses
+Lemma~\ref{lem:weighted} but does not require \eqref{eq:strip},
+Proposition~\ref{prop:second} or any derivative estimate on the
+error in \eqref{eq:sharp}. In particular, combining this proof
+with Appendix~\ref{app:sharp} also permits a proof of the main result
+without the smooth contour shift of Lemma~\ref{lem:smooth}.
+
+\begin{lemma}[Weighted maximal bound]\label{lem:max}
+For integers $1\le L\le T^{3/5}$, $\tau=\pm1$ and fixed complex
+coefficients $|c_n|\le B/\sqrt n$, put
+$Q_L(y)=\sum_{n\le L}n^{-1/2+\ii\tau y}$. Then
+\begin{align}
+ &\mathcal A_T\left[W(y)\max_{1\le k\le L}
+       \left|\sum_{n\le k}c_n n^{\ii\tau y}\right|^2\right]\nonumber\\
+ &\hspace{9mm}\le 8 B^2(1+\lceil\log_2 L\rceil)^2
+          \av{W|Q_L|^2}_{4T}
+ \le B^2 M\exp(O(\sqrt N\log N)).\label{eq:max}
+\end{align}
+\end{lemma}
+\begin{proof}
+Pad with zeros to length $2^d$ where $d=\lceil\log_2 L\rceil$.
+Every prefix is a disjoint union of at most one dyadic block at
+each of the $d+1$ levels, including the full interval.
+At each $y$ the squared modulus of any prefix is bounded by $d+1$
+times the sum of squared block moduli over \emph{all} levels and
+blocks, by Cauchy--Schwarz. This deterministic bound also dominates
+the maximum even when the maximizing index depends on $y$.
+
+For nonnegative $f$, $\mathcal A_T f\le8\av f_{4T}$ by
+\eqref{eq:triangle}. At a fixed level, after summing the triangular
+means of the weighted squares, every ordered pair $(n,n')$ occurs
+at most once. Its kernel, before multiplying by $c_n\overline{c_{n'}}$,
+is
+\[
+ \sum_\gamma w_\gamma
+     K_{4T}(\gamma+\tau\log(n/n'))\ge0
+\]
+in the notation of \eqref{eq:reducetri}. Take absolute values and
+restore the omitted pairs within $[1,L]^2$. The cost of that level
+is bounded by $B^2\av{W|Q_L|^2}_{4T}$.
+Summing gives the first inequality. Apply Lemma~\ref{lem:weighted}
+and absorb $(1+d)^2$ using $\log T\le N^{63300}$.
+\end{proof}
+
+\begin{proof}[Real-axis proof of Proposition~\ref{prop:near}]
+Set $L(y)=\lfloor\sqrt{y/(2\pi)}\rfloor$ and, for $|u|\le S+1$, put
+\begin{align*}
+ Q_y^\pm(u)&=\sum_{n\le L(y)}n^{-1/2\pm\ii(y+u)},\\
+ F_y(u)&=Q_y^-(u)+\chi(1/2+\ii(y+u))Q_y^+(u).
+\end{align*}
+For $y\in[T,2T]$ we have $|L(y+u)-L(y)|\le1$ for large $T$.
+If a term changes, its index is comparable to $\sqrt T$.
+By the sharp approximate functional equation \eqref{eq:sharp},
+\begin{equation}\label{eq:freeze}
+ \sup_{|u|\le S+1}|Z(y+u)-F_y(u)|\ll T^{-1/4}.
+\end{equation}
+Throughout differentiation in $u$, $y$ is fixed. In particular
+$L(y)$ is unchanged. Put
+$D_y=\sup_{|u|\le S+1}|F_y'(u)|$ and
+$B_y=\sup_{|u|\le S+1}|P(y+u)|$. We claim
+\begin{equation}\label{eq:realmax}
+ \mathcal A_T[W(y)(D_y^2+B_y^2)]\le M\exp(O(\sqrt N\log N)).
+\end{equation}
+Indeed, $|\chi|=1$ on the critical line and
+$|\chi'|\ll1+\log T$ by \eqref{eq:logderiv}.
+Hence $D_y$ is bounded by $O(1+\log T)$ times the sum of the
+suprema of $Q_y^\pm$ and their first $u$ derivatives.
+Apply $\sup |f|^2\ll_S\int_{-S-1}^{S+1}(|f|^2+|f'|^2)\dd u$
+to each of these four polynomials and to $P(y+u)$.
+For each fixed $u$, the factors $n^{\pm\ii u}$ go into the fixed
+coefficients. Derivatives through order two contribute at most
+$(1+\log T)^2$ to $B$ in \eqref{eq:max}.
+Use \eqref{eq:max} with $L=\lceil\sqrt{2T}\rceil$ for $Q_y^\pm$
+and with $L=X$ for $P$. Integrating the uniform bounds in $u$
+proves \eqref{eq:realmax}.
+
+On $E_Z$ choose any $s'$ with $Z(y+s')=0$ and $|s'-s|\le5h$.
+Then $|s'|\le S+1$. Apply \eqref{eq:freeze} at both points to obtain
+\[
+ |Z(y+s)|\le 5hD_y+O(T^{-1/4}).
+\]
+Only $F_y$ was differentiated. No measurable choice of $s'$ is
+required because this pointwise bound is independent of that choice.
+Integrating in $s$ by Lemma~\ref{lem:length} and then in $y$ gives
+\begin{align*}
+ \int_{E_Z}|Z(t)P(t)|\dd\mu_T
+ &\ll h\poly\left(h\mathcal A_T[WD_yB_y]
+             +T^{-1/4}\mathcal A_T[WB_y]\right)\\
+ &\le hM(h+T^{-1/4})\exp(O(\sqrt N\log N)).
+\end{align*}
+For the last term use $\mathcal A_T[WB_y]\le
+M^{1/2}(\mathcal A_T[WB_y^2])^{1/2}$.
+Since $T^{-1/4}=o(h)$, the result follows.
+\end{proof}
+
+\subsection{Two checks at the junction of the estimates}
+There is a separate verification of \eqref{eq:realmax} that avoids
+a maximal inequality. It applies to the particular moving cutoff.
+Let $L\le T^{3/5}$, $J(y)\le L$ be a nondecreasing nonnegative
+integer, and $|c_n|\le1/\sqrt n$. Expand the weighted rectangular
+mean square of $\sum_{n\le J(y)}c_n n^{\ii\tau y}$.
+For each pair, $\{y\in[T,2T]:J(y)\ge\max(n,n')\}$ is an interval
+up to endpoints. For each frequency $\gamma$ of $W$ the normalized
+oscillatory integral has modulus bounded by
+\[
+       \min(1,2/(T|\Delta|)),\qquad
+       \Delta=\gamma+\tau\log(u/v),\qquad n=ku,\quad n'=kv,\quad (u,v)=1 .
+\]
+At zero the bound is one. Sum the common factor harmonically.
+For $\max(u,v)>Y$, the proof of \eqref{eq:spacing1} with $H=1$
+gives $O(Q^{-1/2}+Q^{1/2}\log(2T)/T)$ per rectangle, where
+$Y/2\le Q\le T^{6/5}$. After summing the rectangles and the
+coefficients of $W$, this part is
+$O(\poly(Y^{-1/2}+T^{-2/5}))=o(M)$.
+For $u,v\le Y$ condition \eqref{eq:gap} applies to $\Delta$.
+The far class costs $O((1+\log T)Y/U)=o(M)$.
+On the near class $K_{4T}(\Delta)\ge1/2$, so restoring all pairs
+bounds that part by $2(1+\log T)\av{W|Q_Y|^2}_{4T}$.
+This proves the required estimate for $J(y)=L(y)$ and for the
+constant cutoff $X$, after scaling the coefficients. It would not
+justify \eqref{eq:max} for a general maximizing index, because such
+an index need not be monotone.
+
+The second check concerns the domain of the upper bound.
+Without any assumption on coincidence of zero sets, \eqref{eq:upper}
+controls only $E_Z$. In particular, no upper bound $o(hM)$ for
+$|\mathcal J|$ on all of $\Omega$ is used.
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+By Lemma~\ref{lem:length}, $hM\le\mu_T(\Omega)\le hM\poly$.
+Using Proposition~\ref{prop:first} in the quantitative form of
+Remark~\ref{rem:budget}, integrated over $[-S,S]$, gives
+\begin{equation}\label{eq:lower}
+  \Re\mathcal J\ge\mu_T(\Omega)-O(hM\e^{-cN^2}).
+\end{equation}
+To bound $E_C$, fix $s$. Where $y$ is not good we have
+$W(y)\le\e^{-c_1N^2}$. For good $y$ and $V(t)>0$, failure to find
+a chain zero within $4h$ has relative measure $O(\e^{-D})$ by
+Proposition~\ref{prop:transfer}. By \eqref{eq:global},
+Cauchy--Schwarz and $V\le\poly$, uniformly in $s$ and then after
+integration in $s$,
+\[
+ \int_{E_C}|Z(t)P(t)|\dd\mu_T
+ \ll\poly(\e^{-c_1N^2}+\e^{-D/2})\le hM\e^{-c'N^2}.
+\]
+The last step uses \eqref{eq:mass}. Apply the triangle inequality
+on the union, so no disjointness or independence of the exceptional
+events is required. Equations \eqref{eq:lower} and \eqref{eq:upper}
+imply
+\begin{align*}
+ \frac{\Re\int_{\Omega\setminus(E_Z\cup E_C)}
+                        Z(t)P(t)\dd\mu_T}{hM}
+ &\ge 1-O(\e^{-cN^2})-\e^{-c'N^2}\\
+ &\quad-\exp\{-\nu N^{11/20}+O(\sqrt N\log N)\}>\tfrac12
+\end{align*}
+for all sufficiently large selected pairs. Here
+$\sqrt N\log N=o(N^{11/20})$ and $r$, the weights and $\nu>0$
+are fixed. This is the only comparison of the two main estimates.
+
+The remaining domain is nonempty. At some $t=y+s$ there is a
+$\tau\in\mathcal C$ with $|\tau-t|\le4h$ and
+$\dist(t,\mathcal Z)>5h$. The triangle inequality gives
+\begin{equation}\label{eq:separated}
+  T-S-4h\le\tau\le2T+S+4h,\qquad \dist(\tau,\mathcal Z)>h .
+\end{equation}
+As $T\to\infty$ this provides unbounded positive chain zeros missed
+by xi. The margin $h$ may tend to zero. The assertion about
+truncations follows from Section~\ref{sec:compact}.
+\end{proof}
+
+\subsection{Scope of the obstruction}
+The argument uses fixed $r$ both in the decay of the conditional
+dependence across an empty buffer and in the strict contraction of
+angles near $\pi\Z$. In particular no lower bound independent of
+$r$ as $r$ tends to one has been obtained. The proof also does
+not yield a numerical value for the distance in
+\eqref{eq:nonapp}. Its uniformity concerns arbitrary chain lengths
+and weights for a given $r$. The conclusion extends to all the
+square-summable observables in \eqref{eq:mgf}, with the same infimum,
+by the truncation convergence in Lemma~\ref{lem:subg}.
+
+For comparison with interpolation, two spins a distance $d$ apart
+with weights $u,v$ have transform
+\[
+         \cosh(uz)\cosh(vz)+r^d\sinh(uz)\sinh(vz).
+\]
+The variance $u^2+v^2+2r^d uv$ can be prescribed at any positive
+value by rescaling. For $u=v>0$ the imaginary-axis zeros satisfy
+$\tan^2(ut)=r^{-d}$. This simple case illustrates how fixing a
+moment leaves room to move the zeros. Theorems~\ref{thm:B} and
+\ref{thm:C} concern a constraint that persists when the number
+of such parameters is unbounded.
+
+\appendix
+\section{A sharp cutoff check of the short average}\label{app:sharp}
+
+For clarity we give a second derivation of the inputs to
+Proposition~\ref{prop:short}. It avoids contour shifting but requires
+tracking the jumps of the cutoff. Use the critical-line approximate
+functional equation \cite[Eq.~25.9.3]{DLMF}. For
+$L(t)=\lfloor\sqrt{t/(2\pi)}\rfloor$ it reads
+\begin{equation}\label{eq:sharp}
+ Z(t)=\sum_{n\le L(t)}n^{-1/2-\ii t}
+     +\chi(1/2+\ii t)\sum_{n\le L(t)}n^{-1/2+\ii t}+O(T^{-1/4})
+\end{equation}
+on $I_0$. In particular the sign in the second power of $n$ is
+positive. Multiply by $P$ and subtract one. Replace the coefficient
+in \eqref{eq:coeff} and the second weight by
+\[
+ c_j(t)=\sum_{\substack{d\mid j,\ d\le X\\ j/d\le L(t)}}\mu(d),
+       \qquad b_n(t)=\ind_{\{n\le L(t)\}}.
+\]
+Here $L(t)>X$, so the terms through $X$ again disappear.
+On $I_0$ the absolute value and total variation of the first
+coefficient are each at most $d(j)$, since every divisor gives
+a single monotone step. The second has supremum and variation at
+most one. Thus the proof of Lemma~\ref{lem:global} applies, including
+the bound on the grouped coefficients of $PD_2$. The error from
+\eqref{eq:sharp} after multiplication is $O(T^{-1/4}\sqrt X)$.
+
+Group the frequencies at the actual time $t+v$ by the argument
+of Section~\ref{sec:short}. Since $H=o(\sqrt T)$, the difference
+$L(t+v)-L(t)$ is zero or one. Freezing the cutoff in the original
+first sum changes it by $O(T^{-1/4})$ before multiplication by $P$.
+The same holds in the second sum before multiplication by the
+representative of $AP$. In the first sum one may undo the finite
+convolution to see this pointwise bound directly.
+The additional cost of \eqref{eq:phase} is
+$O(\poly\sqrt X\,T^{1/4}(H+H^2)/T)$.
+Thus all cutoff and phase errors together with the remainder in
+\eqref{eq:sharp} are $O(T^{-1/5})$ after multiplication.
+The grouped-frequency error is controlled separately in mean square.
+
+The two principal expressions are now \eqref{eq:form} with the step
+coefficients above and lengths at most $T^{3/5}$. Their total
+variation bounds are exactly what \eqref{eq:paircost} requires.
+No derivative of a step function is used. The remaining estimates
+of Section~\ref{sec:short} prove \eqref{eq:short}. This check shares
+the arithmetic estimates of the main proof.
+
+\section{Alternative estimates for the two summations}\label{app:checks}
+
+\subsection{Small fractions by a positive kernel}
+There is a direct way to estimate the quadratic form in the proof
+of Proposition~\ref{prop:short} without bounding a matrix norm.
+Put $p=R^{53}$ and
+\[
+ C(t)=\sum_{\lambda\in\cF}|v_\lambda|\e^{\ii\lambda t},\qquad
+ Q_0(t)=\sum_{u\le Y}d(u)u^{-1/2+\ii\tau t}.
+\]
+By \eqref{eq:triangle} the kernel of $\av{\cdot}_T$ is at least
+$1/2$ on $|x|<1/(TU)$ and nonnegative elsewhere. All the coefficients
+in the expansion of $|CQ_0|^2$ are nonnegative. Thus
+\[
+ \sum_{\lambda,\lambda'} |v_\lambda v_{\lambda'}| \mathsf S_{\lambda\lambda'}
+        \le 2\av{|CQ_0|^2}_T .
+\]
+By \eqref{eq:bv} and \eqref{eq:group},
+$\av{|C|^2}_T\ll\poly$ since $\log(2|\cF|)/U=o(1)$.
+The polynomial $Q_0^p$ has length at most $Y^p$ with coefficients
+bounded by $d_{2p}(n)/\sqrt n$. Consequently
+$\av{|Q_0|^{2p}}_T\ll(1+p\log Y)^{4p^2}$. H\"older gives
+\[
+ \av{|CQ_0|^2}_T
+ \le \norm C_\infty^{2/p}\av{|C|^2}_T^{1-1/p}
+                             \av{|Q_0|^{2p}}_T^{1/p}.
+\]
+The logarithm of the first factor is bounded above by $O(R^{51})$.
+The resulting upper bound is $\exp(O(R^{53}\log N))$, which
+recovers the required estimate.
+
+\subsection{Common divisors by a higher moment}
+For the same blocks as in \eqref{eq:kblock} let
+$x_k=\gamma-\log k$. Apply H\"older with exponents $4$ and $4/3$
+and mass $1/k$ at each $k$ to get
+\begin{align*}
+ \sum_k d(k)^2|\cK(x_k)|^2/k
+ &\le\left(\sum_k d(k)^8/k\right)^{1/4}
+      \left(\sum_k|\cK(x_k)|^{8/3}/k\right)^{3/4}\\
+ &\ll (1+\log(2T))^{64}(K^{-1}+H^{-1})^{3/4}.
+\end{align*}
+Indeed \eqref{eq:divisor} iterated gives $d(k)^8\le d_{256}(k)$.
+The spacing of $\log k$ is at least $1/(2K)$, so at most
+$1+2K/H$ arguments occur in each bin of width $1/H$. Summing the
+kernel decay proves the displayed bound. As $K\gg\exp(R^{104}/2)$,
+this gives $H^{-3/4+o(1)}$ after summing the blocks.
+Even with the small-fraction cost this suffices for \eqref{eq:short}.
+
+\subsection{Recovering the mass by the trace estimate}
+For another check on \eqref{eq:polynomial}, set
+\[
+ B_1(t)=\exp\Big(\ii N^2t\sum_{j\in\cI}a_j\Big)
+                  \prod_{j\in\cI}\cos^{N^2}(a_jt).
+\]
+Then $|B_1|^2=W$, its frequencies have the form $2k\cdot a$, and
+its coefficient sum is one with nonnegative entries. There are at
+most $(N^2+1)^{|\cI|}$ terms. Use the grouping in
+Lemma~\ref{lem:cluster} to obtain a sum $B_2$ with coefficients
+$v_\lambda$, with $\sup_{[-4T,4T]}|B_1-B_2|=O(1/U)$.
+Separation and integration on $[T,2T]$ give
+$\sum |v_\lambda|^2=M+O(1/U)$.
+
+Take $C_0=1$ in Lemma~\ref{lem:weighted}. The cost of replacing
+$B_1R_0$ by $B_2R_0$ in the triangular $L^2$ norm is
+$O(\sqrt{1+\log T}/U)$ by \eqref{eq:bv}. Expand
+$\av{|B_2R_0|^2}_{4T}$ and reduce fractions. For $\max(u,v)>Y$
+use the same rectangle estimate as in \eqref{eq:reducetri} with
+$\gamma=\lambda-\lambda'$ and $\sum |v_\lambda|=1$.
+For smaller fractions with $|\Delta|>U/T$ use $K_{4T}(\Delta)\ll U^{-2}$.
+The cost is $O((1+\log T)Y/U^2)=o(M)$. The rest are covered by
+\eqref{eq:matrixsum}, because $d(u)d(v)\ge1$ and the dichotomy
+\eqref{eq:gap} applies. Choose $p=\lfloor\sqrt N\rfloor$ in
+\eqref{eq:trace}. The logarithm of the number of representatives
+is $O(N\log N)$, so the norm bound is $\exp(O(\sqrt N\log N))$.
+Multiplying by $\sum|v_\lambda|^2$ and absorbing the harmonic
+cost from the common factor recovers \eqref{eq:polynomial}.
+
+\section*{Verification status}
+This integrated draft combines the geometric, analytic and compactness
+arguments. The alternate calculations share the stated inputs.
+Finite diagnostics, symbolic identities and internal proof review
+do not establish external acceptance or a full formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{DEF}
+D.~Damanik, M.~Embree, and J.~Fillman,
+Gap labels for zeros of the partition function of the 1D Ising model
+via the Schwartzman homomorphism, preprint (2022).
+\href{https://arxiv.org/abs/2211.01558}{arXiv:2211.01558}.
+
+\bibitem{LY}
+T.~D.~Lee and C.~N.~Yang,
+Statistical theory of equations of state and phase transitions.
+II. Lattice gas and Ising model,
+\emph{Phys. Rev.} \textbf{87} (1952), 410--419.
+\doi{10.1103/PhysRev.87.410}.
+
+\bibitem{LR}
+X.~Li and M.~Radziwi{\l}{\l},
+The Riemann zeta function on vertical arithmetic progressions,
+\emph{Int. Math. Res. Not. IMRN} \textbf{2015} (2015), no.~2,
+325--354. \doi{10.1093/imrn/rnt197}.
+
+\bibitem{Newman}
+C.~M.~Newman,
+\emph{Riemann Hypothesis and Statistical Mechanics},
+Institut Henri Poincar\'e, minicourse, video archived by
+Carmin.tv (2015).
+\url{https://www.carmin.tv/en/video/riemann-hypothesis-and-statistical-mechanics}.
+
+\bibitem{DLMF}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions}.
+\href{https://dlmf.nist.gov/5.11}{\S5.11} (gamma asymptotics),
+\href{https://dlmf.nist.gov/25.2}{\S25.2} (continuation),
+\href{https://dlmf.nist.gov/25.4}{\S25.4} (functional equations),
+and \href{https://dlmf.nist.gov/25.9.E3}{Eq.~25.9.3}
+(approximate functional equation).
+
+\bibitem{Ruelle}
+D.~Ruelle, Characterization of Lee--Yang polynomials,
+\emph{Ann. of Math.} (2) \textbf{171} (2010), 589--603.
+\doi{10.4007/annals.2010.171.589}.
+\end{thebibliography}
+\end{document}
+

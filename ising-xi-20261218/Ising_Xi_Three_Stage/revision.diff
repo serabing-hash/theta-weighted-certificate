@@ -1,0 +1,484 @@
+--- v1/Ising_Xi.tex
++++ review/Ising_Xi_Integrated.tex
+@@ -63,7 +63,7 @@
+ \small Independent Researcher, Seoul, Korea\\
+ \small\href{mailto:24ping@naver.com}{\texttt{24ping@naver.com}}\\
+ \small ORCID iD: \href{https://orcid.org/0009-0008-7448-514X}{0009-0008-7448-514X}}
+-\date{\small 18 December 2026 \quad\textperiodcentered\quad Preprint for review}
++\date{\small 18 December 2026 \quad\textperiodcentered\quad Integrated review draft}
+ \begin{document}
+ \maketitle
+ \begin{abstract}
+@@ -73,6 +73,9 @@
+ weight sequence, we prove that the characteristic function vanishes at
+ infinitely many positive real numbers $t$ for which
+ $\zeta(1/2+\ii t)\ne0$. The weights may occur in any spatial order.
++Along a sequence of observation heights we obtain a positive,
++scale-dependent lower bound on the distance of a selected chain
++zero from the critical-line ordinates.
+ With an upper bound on their squared norm and a positive lower bound
+ on their maximum, one can choose such a zero in a common bounded interval so that
+ the modulus of the normalized xi function there is uniformly bounded
+@@ -203,7 +206,13 @@
+ Section~\ref{sec:compact} first derives the compactness consequences of
+ Theorem~\ref{thm:A}. The proof of its assertion about infinitely
+ many zeros occupies Sections~\ref{sec:plan}--\ref{sec:end}.
+-The appendices give additional checks on the mean estimates.
++The final argument separates the part of a single positive measure
++close to a zeta zero from the part on which transfer could fail.
++The former can be controlled using only the real-axis approximate
++functional equation, independently of the derivative bound in
++Proposition~\ref{prop:second}. Appendix~\ref{app:sharp} also makes the
++real-axis route through the first moment explicit. The two routes
++share the frequency selection and the arithmetic estimates.
+ The bounds are non-effective here. The argument concerns a fixed
+ $r$, nonnegative weights and a path with free ends. It gives no
+ decision on the Riemann hypothesis or on approximation by general
+@@ -324,6 +333,36 @@
+ Letting $L\to\infty$ proves \eqref{eq:dominate}.
+ \end{proof}
+ 
++
++\begin{remark}[A direct coupling check of \eqref{eq:dominate}]
++There is a second proof that allows the size and location of the
++escaping weights to change with $n$. At every outward step copy the
++preceding sign with probability $r$, and otherwise draw a fresh fair
++sign. These choices are independent from step to step and give
++\eqref{eq:transition}. Retain the actual spins on $[-L,L]$. Start
++two auxiliary rays at sites $-L,L$ with independent fresh signs,
++independent of the whole central block. Evolve them outwards with
++the same copy decisions and fresh draws as the original rays.
++Only the auxiliary spins strictly beyond $[-L,L]$ enter their sum.
++This new outer sum is independent of the central block.
++At distance $k\ge1$ from either boundary the expected absolute
++difference of the two signs is $r^k$, since a discrepancy survives
++exactly until the first refresh. Using
++$|\e^{\ii x}-\e^{\ii y}|\le |x-y|$ gives
++\begin{align*}
++ |G_{a^{(n)}}(\ii t)|\le{}&
++ \left|\E\exp\left(\ii t\sum_{|j|\le L}a^{(n)}_j\sigma_j\right)\right|\\
++ &+ |t|\sum_{k\ge1}r^k(a^{(n)}_{L+k}+a^{(n)}_{-L-k}).
++\end{align*}
++For infinite sums take finite truncations first and use $L^2$
++convergence. The coefficient bound $\sup_n\|a^{(n)}\|_2<\infty$
++dominates the error series by a summable geometric sequence.
++Let $n$ tend to infinity at fixed $L$, then $L$ tend to infinity.
++Since $a_j\to0$ as $|j|\to\infty$, dominated convergence twice
++proves \eqref{eq:dominate}. No identification of the limiting law
++with the law of the coordinatewise limit is needed.
++\end{remark}
++
+ \begin{proof}[Proof of Theorem~\ref{thm:B} assuming Theorem~\ref{thm:A}]
+ If the conclusion fails, choose $a^{(n)}$ so that every positive
+ zero $t\le n$ of $g_{a^{(n)}}$ satisfies $|F(\ii t)|<1/n$.
+@@ -567,6 +606,18 @@
+ interval between two first-coordinate zeros its image belongs to
+ one open semicircle centred at $\delta(t)+k\pi$ for a single integer $k$.
+ 
++For an explicit check put $x_0=w_dt$ and write
++$v_0^\perp=(-\sin x_0,\cos x_0)$. In the chosen axes, dividing by
++$\|Bv_0\|$, the coordinates of $Bv(x_0+u)$ are exactly
++\[
++  \left(\cos u+c\sin u,\ j\sin u\right),\qquad
++  c=\frac{Bv_0\cdot Bv_0^\perp}{\|Bv_0\|^2},\qquad
++  j=\frac{\det B}{\|Bv_0\|^2}.
++\]
++In particular the first amplitude is $\sqrt{1+c^2}\ge1$.
++On a connected interval avoiding its zeros the continuous lift
++cannot change its semicircle index, even for very large $|c|$.
++
+ Let the actual extended input at time $t$ lie in $[l,l+\pi]$ between
+ two of these zeros. Either adjacent interval works at an endpoint.
+ Set $\rho=w_dh\in(0,1)$ for large $N$. The input at $t-h$ is at most
+@@ -690,6 +741,39 @@
+ All steps commute with adding $\pi$, proving the claim.
+ \end{proof}
+ 
++
++\begin{remark}[A second gap comparison]\label{rem:gap2}
++One can bypass the initial tangent comparison in Lemma~\ref{lem:gaparm}
++for the application in Proposition~\ref{prop:transfer}, with a
++different exceptional set of the same size. Put $J_0=R^{212}$ and
++use the block $J_0<j\le b$. At each real time $|t|\le3T$, its disk
++map has the form
++\[
++    D_t(z)=\eta_t\frac{z+\overline{q(t)}}{1+q(t)z},
++       \qquad |\eta_t|=1.
++\]
++The input 1 follows the reference trajectory on the block.
++Its rotations are uniformly $o(1)$, so the invariant interval used in
++Lemma~\ref{lem:marked} gives
++$J(1)=(1-|q|^2)/|1+q|^2\le q_0^{b-J_0}$ by the chain rule.
++For the actual exterior input $f$ the exact difference is
++\[
++ |D_t(f)-D_t(1)|
++ =\frac{(1-|q|^2)|f-1|}{|1+qf||1+q|}
++ \le\frac{4 q_0^{b-J_0}}{|1+qf|}.
++\]
++Apply \eqref{eq:poisson} with this block and its exterior.
++Outside relative measure $O(\e^{-D})$, the chord is
++$O(\e^D q_0^{b-J_0})$. Since
++$2|\sin x|\ge(4/\pi)\dist(x,\pi\Z)$, the angle error modulo $\pi$
++has the same bound up to a constant. Propagating to the input of
++site $m$ costs at most $r^{-J_0}$. The resulting exponent is
++$D+(b-J_0)\log q_0+\alpha J_0\le-cb$ for large $R$.
++For the two endpoints in Proposition~\ref{prop:transfer}, impose
++this block condition at both endpoints instead of its condition
++on $1+f$. The argument with the ordered integers is still needed.
++\end{remark}
++
+ \section{A weight supported near actual zeros}\label{sec:selector}
+ 
+ Use $\Phi$ for the reference chain. Let $B_h$ be continuous and
+@@ -732,7 +816,8 @@
+ \begin{proof}
+ First take a finite extension and a reference zero $t_0$ given by
+ Lemma~\ref{lem:length}. On each side of type I, apply
+-Lemma~\ref{lem:marked} at $t_0$. Since $t-4h\le t_0-h$ and
++Lemma~\ref{lem:marked} at $t_0$. Here $|t_0-y|\le S+2h<S+1$.
++Since $t-4h\le t_0-h$ and
+ $t+4h\ge t_0+h$, monotonicity preserves the two bounds.
+ 
+ On a side of type II put $t_\pm=t\pm4h$. By
+@@ -847,6 +932,18 @@
+ is at most $2/(a_0h)$ wherever it exists. Thus throughout this box
+ the change from $V(t)$ is $O(h^{-1}\e^{-10D})$.
+ 
++There is also a differential check on this induction.
++Scale every input perturbation from zero to its final value
++along a straight segment. Up to the first time that a discrepancy
++reaches $\e^{-10D}$, every product of consecutive slopes changes
++by a factor at most
++$\exp(O_r((m+N+1)\e^{-10D}))\le2$ since $(\log\phi')'$ is bounded.
++The derivative of any intermediate angle with respect to the segment
++parameter is a sum of the input changes times these consecutive
++products. Integrating gives
++$O_r((m+N+1)\e^{2D}\e^{-16D})<\e^{-10D}$.
++By continuity such a first time cannot occur.
++
+ Convolve $V_0$ in all coordinates with the product of normalized
+ Fej\'er kernels of order $L=\lceil\e^{24D}\rceil$.
+ For the measure $\dd x/\pi$ on one period a factor is
+@@ -898,7 +995,13 @@
+ numbers is at most $\exp(-R^{210}/2)$. This is impossible.
+ \end{proof}
+ 
+-From here on we use this height. For $L>0$ set
++Fix a height satisfying \eqref{eq:gap} once for the whole argument.
++The index sets and site weights in \eqref{eq:family} are determined
++before the height is chosen. A shift $s$ changes only the phases
++of coefficients of $W(t-s)$, never their candidate frequencies.
++The two families $A$ and $AP$ therefore use the same height for
++all shifts. All later occurrences of $M$ refer to \eqref{eq:W}
++at this height. For $L>0$ set
+ \begin{equation}\label{eq:triangle}
+  \av{f}_L=\frac1L\int_{-L}^L(1-|t|/L)f(t)\dd t,\qquad
+  \av{\e^{\ii\lambda t}}_L=
+@@ -1249,7 +1352,10 @@
+ \[
+       O\big((1+\log T)^5 Q^{-9/20}(1+HQ/T)\big).
+ \]
+-Here $Y_1/2\le Q\le T^{6/5}$. The first power is at most
++The spacing estimate is applied to the coprime pairs only.
++All $k$-sums are truncated by $ku,kv\le T^{3/5}$. In particular
++the dyadic blocks used below never require estimates for arbitrarily
++large $K$ at a fixed $T$. Here $Y_1/2\le Q\le T^{6/5}$. The first power is at most
+ $(Y_1/2)^{-9/20}$, and the second term costs
+ $HT^{-1+(6/5)(11/20)}=HT^{-17/50}$.
+ The number of rectangles is $O((1+\log T)^2)$.
+@@ -1359,6 +1465,27 @@
+ As $D\ge N^2$, this is $o(hM)$. Return to $y=t-s$.
+ \end{proof}
+ 
++
++\begin{remark}[Accounting for the relative scale]\label{rem:budget}
++A useful explicit form of the preceding estimate, uniform in $s$,
++is the following bound for the absolute left side in
++\eqref{eq:firstgoal}.
++\begin{align*}
++ &\ll \poly\e^{-D/2}\\
++ &\quad+\poly\exp(O(D))\left(
++ H^{-1/4}+\sqrt{H/T}+\sqrt{H(b/T+\e^{-\beta m})}\right).
++\end{align*}
++The exceptional set for the approximation of $V$ is charged only
++once, outside the sum over boundary modes. The large coefficient
++sums for the spatial variables have already been paid in
++Section~\ref{sec:short}. They do not multiply the last display.
++Division by $hM$ costs at most $\exp(O(N\log N))$.
++The first term after division is $\ll\exp(-R^2/2+O(N\log N))$.
++The bracket is $\ll\exp(-R^{75}/4)$ because $m=R^{100}$
++and $\log T\ge R^{210}$. Thus the absolute left side is
++$\le hM\exp(-cN^2)$ for some $c>0$ and all large selected scales.
++\end{remark}
++
+ \section{A derivative bound retaining the recurrence mass}\label{sec:weighted}
+ 
+ We next prove \eqref{eq:secondgoal}. A loss of the full reciprocal
+@@ -1462,48 +1589,210 @@
+ $f(v)=Z'(y+v)$ and $f(v)=P(y+v)$ and interchange the integrals.
+ \end{proof}
+ 
+-\section{Zeros missed by xi}\label{sec:end}
+ 
+-\begin{proof}[Proof of Theorem~\ref{thm:A}]
+-Define the complex mean
+-\[
+- \mathcal J=\frac1T\int_T^{2T}W(y)
+-            \int_{-S}^S V(y+s)Z(y+s)P(y+s)\dd s\dd y .
++\section{Real-axis comparison and separated zeros}\label{sec:end}
++Let $\mathcal Z=\{x\in\R:Z(x)=0\}$ and
++$\mathcal C=\{x\in\R:g_a(x)=0\}$. Distance to the empty set is
++taken as $+\infty$. Write $t=y+s$ and introduce the positive measure
++\begin{equation}\label{eq:measure}
++ \dd\mu_T(y,s)=T^{-1}W(y)V(y+s)\dd y\dd s,\qquad
++ (y,s)\in\Omega=[T,2T]\times[-S,S].
++\end{equation}
++Here $\mu_T$ is a measure, distinct from the arithmetic function
++$\mu$ used in $P$. Define
++\[
++ \mathcal J=\int_\Omega Z(t)P(t)\dd\mu_T,\quad
++ E_Z=\{\dist(t,\mathcal Z)\le5h\},\quad
++ E_C=\{\dist(t,\mathcal C)>4h\}.
+ \]
+-By Proposition~\ref{prop:first}, integrated in $s$ over this fixed
+-interval, and the lower bound in Lemma~\ref{lem:length},
+-\begin{equation}\label{eq:lower}
+-  \Re\mathcal J
+-  =\frac1T\int_T^{2T}W(y)\int_{-S}^S V(y+s)\dd s\dd y+o(hM)
+-  \ge hM/2
+-\end{equation}
+-for all sufficiently large selected scales.
+-
+-Suppose there are only finitely many $t>0$ with $g_a(t)=0$
+-and $Z(t)\ne0$. Take $T-S-2$ larger than all such $t$.
+-For fixed $s$ the bad $y$ from the type I comparison contribute
+-$O(\poly\e^{-c_1N^2})$ to the normalized integral, using the
+-bound on $W$, Lemma~\ref{lem:length} and \eqref{eq:global}.
+-The exceptional set of Proposition~\ref{prop:transfer} contributes
+-$O(\poly\e^{-D/2})$ by Cauchy--Schwarz. Both estimates are uniform
+-in $s$ and are $o(hM)$ by \eqref{eq:mass}. The actual failure event
+-is measurable in $(y,s)$, since the minimum of $|g_a|$ on a
+-translated closed interval varies continuously with its centre.
+-
+-On the remaining set with $V(y+s)>0$, a zero of $g_a$ lies within
+-$4h$ of $y+s$, and by assumption it is a zero of $Z$. Hence
+-\[
+-     |Z(y+s)|\le 4h\sup_{|v|\le S+1}|Z'(y+v)|.
+-\]
+-Use the upper bound of Lemma~\ref{lem:length} for the integral
+-of $V$ in $s$ and $2|xy|\le|x|^2+|y|^2$ for the two suprema.
+-Proposition~\ref{prop:second} now gives
++The sets are subsets of $\Omega$. They are measurable by closedness
++of the two zero sets.
++
++\begin{prop}[A restricted upper bound]\label{prop:near}
++At the same height as in Proposition~\ref{prop:first},
+ \begin{equation}\label{eq:upper}
+- |\mathcal J|\le o(hM)+\poly\,h^2 M\exp(O(\sqrt N\log N))=o(hM).
++ \int_{E_Z}|Z(t)P(t)|\dd\mu_T
++ \le hM\exp\{-\nu N^{11/20}+O(\sqrt N\log N)\}.
+ \end{equation}
+-Indeed $\nu>0$ is fixed and $\sqrt N\log N=o(N^{11/20})$.
+-This contradicts \eqref{eq:lower}. The assertion about truncation
+-was proved in Section~\ref{sec:compact}.
++\end{prop}
++\begin{proof}[First proof]
++For $5h<1$, on $E_Z$ there is a zero within $5h$ of $t$, so
++$|Z(t)|\le5h\sup_{|u|\le S+1}|Z'(y+u)|$.
++The integral of $V$ over the shift variable costs at most
++$h\poly$ by Lemma~\ref{lem:length}. Apply $2|xy|\le|x|^2+|y|^2$
++to the suprema of $Z'$ and $P$ and use Proposition~\ref{prop:second}.
++This gives \eqref{eq:upper}, since $h=\e^{-\nu N^{11/20}}$.
++\end{proof}
++
++\subsection{A proof on the real axis without differentiating zeta}
++We give another proof of Proposition~\ref{prop:near}. It uses
++Lemma~\ref{lem:weighted} but does not require \eqref{eq:strip},
++Proposition~\ref{prop:second} or any derivative estimate on the
++error in \eqref{eq:sharp}. In particular, combining this proof
++with Appendix~\ref{app:sharp} also permits a proof of the main result
++without the smooth contour shift of Lemma~\ref{lem:smooth}.
++
++\begin{lemma}[Weighted maximal bound]\label{lem:max}
++For integers $1\le L\le T^{3/5}$, $\tau=\pm1$ and fixed complex
++coefficients $|c_n|\le B/\sqrt n$, put
++$Q_L(y)=\sum_{n\le L}n^{-1/2+\ii\tau y}$. Then
++\begin{align}
++ &\mathcal A_T\left[W(y)\max_{1\le k\le L}
++       \left|\sum_{n\le k}c_n n^{\ii\tau y}\right|^2\right]\nonumber\\
++ &\hspace{9mm}\le 8 B^2(1+\lceil\log_2 L\rceil)^2
++          \av{W|Q_L|^2}_{4T}
++ \le B^2 M\exp(O(\sqrt N\log N)).\label{eq:max}
++\end{align}
++\end{lemma}
++\begin{proof}
++Pad with zeros to length $2^d$ where $d=\lceil\log_2 L\rceil$.
++Every prefix is a disjoint union of at most one dyadic block at
++each of the $d+1$ levels, including the full interval.
++At each $y$ the squared modulus of any prefix is bounded by $d+1$
++times the sum of squared block moduli over \emph{all} levels and
++blocks, by Cauchy--Schwarz. This deterministic bound also dominates
++the maximum even when the maximizing index depends on $y$.
++
++For nonnegative $f$, $\mathcal A_T f\le8\av f_{4T}$ by
++\eqref{eq:triangle}. At a fixed level, after summing the triangular
++means of the weighted squares, every ordered pair $(n,n')$ occurs
++at most once. Its kernel, before multiplying by $c_n\overline{c_{n'}}$,
++is
++\[
++ \sum_\gamma w_\gamma
++     K_{4T}(\gamma+\tau\log(n/n'))\ge0
++\]
++in the notation of \eqref{eq:reducetri}. Take absolute values and
++restore the omitted pairs within $[1,L]^2$. The cost of that level
++is bounded by $B^2\av{W|Q_L|^2}_{4T}$.
++Summing gives the first inequality. Apply Lemma~\ref{lem:weighted}
++and absorb $(1+d)^2$ using $\log T\le N^{63300}$.
++\end{proof}
++
++\begin{proof}[Real-axis proof of Proposition~\ref{prop:near}]
++Set $L(y)=\lfloor\sqrt{y/(2\pi)}\rfloor$ and, for $|u|\le S+1$, put
++\begin{align*}
++ Q_y^\pm(u)&=\sum_{n\le L(y)}n^{-1/2\pm\ii(y+u)},\\
++ F_y(u)&=Q_y^-(u)+\chi(1/2+\ii(y+u))Q_y^+(u).
++\end{align*}
++For $y\in[T,2T]$ we have $|L(y+u)-L(y)|\le1$ for large $T$.
++If a term changes, its index is comparable to $\sqrt T$.
++By the sharp approximate functional equation \eqref{eq:sharp},
++\begin{equation}\label{eq:freeze}
++ \sup_{|u|\le S+1}|Z(y+u)-F_y(u)|\ll T^{-1/4}.
++\end{equation}
++Throughout differentiation in $u$, $y$ is fixed. In particular
++$L(y)$ is unchanged. Put
++$D_y=\sup_{|u|\le S+1}|F_y'(u)|$ and
++$B_y=\sup_{|u|\le S+1}|P(y+u)|$. We claim
++\begin{equation}\label{eq:realmax}
++ \mathcal A_T[W(y)(D_y^2+B_y^2)]\le M\exp(O(\sqrt N\log N)).
++\end{equation}
++Indeed, $|\chi|=1$ on the critical line and
++$|\chi'|\ll1+\log T$ by \eqref{eq:logderiv}.
++Hence $D_y$ is bounded by $O(1+\log T)$ times the sum of the
++suprema of $Q_y^\pm$ and their first $u$ derivatives.
++Apply $\sup |f|^2\ll_S\int_{-S-1}^{S+1}(|f|^2+|f'|^2)\dd u$
++to each of these four polynomials and to $P(y+u)$.
++For each fixed $u$, the factors $n^{\pm\ii u}$ go into the fixed
++coefficients. Derivatives through order two contribute at most
++$(1+\log T)^2$ to $B$ in \eqref{eq:max}.
++Use \eqref{eq:max} with $L=\lceil\sqrt{2T}\rceil$ for $Q_y^\pm$
++and with $L=X$ for $P$. Integrating the uniform bounds in $u$
++proves \eqref{eq:realmax}.
++
++On $E_Z$ choose any $s'$ with $Z(y+s')=0$ and $|s'-s|\le5h$.
++Then $|s'|\le S+1$. Apply \eqref{eq:freeze} at both points to obtain
++\[
++ |Z(y+s)|\le 5hD_y+O(T^{-1/4}).
++\]
++Only $F_y$ was differentiated. No measurable choice of $s'$ is
++required because this pointwise bound is independent of that choice.
++Integrating in $s$ by Lemma~\ref{lem:length} and then in $y$ gives
++\begin{align*}
++ \int_{E_Z}|Z(t)P(t)|\dd\mu_T
++ &\ll h\poly\left(h\mathcal A_T[WD_yB_y]
++             +T^{-1/4}\mathcal A_T[WB_y]\right)\\
++ &\le hM(h+T^{-1/4})\exp(O(\sqrt N\log N)).
++\end{align*}
++For the last term use $\mathcal A_T[WB_y]\le
++M^{1/2}(\mathcal A_T[WB_y^2])^{1/2}$.
++Since $T^{-1/4}=o(h)$, the result follows.
++\end{proof}
++
++\subsection{Two checks at the junction of the estimates}
++There is a separate verification of \eqref{eq:realmax} that avoids
++a maximal inequality. It applies to the particular moving cutoff.
++Let $L\le T^{3/5}$, $J(y)\le L$ be a nondecreasing nonnegative
++integer, and $|c_n|\le1/\sqrt n$. Expand the weighted rectangular
++mean square of $\sum_{n\le J(y)}c_n n^{\ii\tau y}$.
++For each pair, $\{y\in[T,2T]:J(y)\ge\max(n,n')\}$ is an interval
++up to endpoints. For each frequency $\gamma$ of $W$ the normalized
++oscillatory integral has modulus bounded by
++\[
++       \min(1,2/(T|\Delta|)),\qquad
++       \Delta=\gamma+\tau\log(u/v),\qquad n=ku,\quad n'=kv,\quad (u,v)=1 .
++\]
++At zero the bound is one. Sum the common factor harmonically.
++For $\max(u,v)>Y$, the proof of \eqref{eq:spacing1} with $H=1$
++gives $O(Q^{-1/2}+Q^{1/2}\log(2T)/T)$ per rectangle, where
++$Y/2\le Q\le T^{6/5}$. After summing the rectangles and the
++coefficients of $W$, this part is
++$O(\poly(Y^{-1/2}+T^{-2/5}))=o(M)$.
++For $u,v\le Y$ condition \eqref{eq:gap} applies to $\Delta$.
++The far class costs $O((1+\log T)Y/U)=o(M)$.
++On the near class $K_{4T}(\Delta)\ge1/2$, so restoring all pairs
++bounds that part by $2(1+\log T)\av{W|Q_Y|^2}_{4T}$.
++This proves the required estimate for $J(y)=L(y)$ and for the
++constant cutoff $X$, after scaling the coefficients. It would not
++justify \eqref{eq:max} for a general maximizing index, because such
++an index need not be monotone.
++
++The second check concerns the domain of the upper bound.
++Without any assumption on coincidence of zero sets, \eqref{eq:upper}
++controls only $E_Z$. In particular, no upper bound $o(hM)$ for
++$|\mathcal J|$ on all of $\Omega$ is used.
++
++\begin{proof}[Proof of Theorem~\ref{thm:A}]
++By Lemma~\ref{lem:length}, $hM\le\mu_T(\Omega)\le hM\poly$.
++Using Proposition~\ref{prop:first} in the quantitative form of
++Remark~\ref{rem:budget}, integrated over $[-S,S]$, gives
++\begin{equation}\label{eq:lower}
++  \Re\mathcal J\ge\mu_T(\Omega)-O(hM\e^{-cN^2}).
++\end{equation}
++To bound $E_C$, fix $s$. Where $y$ is not good we have
++$W(y)\le\e^{-c_1N^2}$. For good $y$ and $V(t)>0$, failure to find
++a chain zero within $4h$ has relative measure $O(\e^{-D})$ by
++Proposition~\ref{prop:transfer}. By \eqref{eq:global},
++Cauchy--Schwarz and $V\le\poly$, uniformly in $s$ and then after
++integration in $s$,
++\[
++ \int_{E_C}|Z(t)P(t)|\dd\mu_T
++ \ll\poly(\e^{-c_1N^2}+\e^{-D/2})\le hM\e^{-c'N^2}.
++\]
++The last step uses \eqref{eq:mass}. Apply the triangle inequality
++on the union, so no disjointness or independence of the exceptional
++events is required. Equations \eqref{eq:lower} and \eqref{eq:upper}
++imply
++\begin{align*}
++ \frac{\Re\int_{\Omega\setminus(E_Z\cup E_C)}
++                        Z(t)P(t)\dd\mu_T}{hM}
++ &\ge 1-O(\e^{-cN^2})-\e^{-c'N^2}\\
++ &\quad-\exp\{-\nu N^{11/20}+O(\sqrt N\log N)\}>\tfrac12
++\end{align*}
++for all sufficiently large selected pairs. Here
++$\sqrt N\log N=o(N^{11/20})$ and $r$, the weights and $\nu>0$
++are fixed. This is the only comparison of the two main estimates.
++
++The remaining domain is nonempty. At some $t=y+s$ there is a
++$\tau\in\mathcal C$ with $|\tau-t|\le4h$ and
++$\dist(t,\mathcal Z)>5h$. The triangle inequality gives
++\begin{equation}\label{eq:separated}
++  T-S-4h\le\tau\le2T+S+4h,\qquad \dist(\tau,\mathcal Z)>h .
++\end{equation}
++As $T\to\infty$ this provides unbounded positive chain zeros missed
++by xi. The margin $h$ may tend to zero. The assertion about
++truncations follows from Section~\ref{sec:compact}.
+ \end{proof}
+ 
+ \subsection{Scope of the obstruction}
+@@ -1653,13 +1942,11 @@
+ Multiplying by $\sum|v_\lambda|^2$ and absorbing the harmonic
+ cost from the common factor recovers \eqref{eq:polynomial}.
+ 
+-\section*{Reproducibility}
+-The accompanying archive contains the source, the compiled manuscript,
+-a guide to the estimates, and Python scripts with expected outputs.
+-The scripts compare finite spin sums with angle recursions, evaluate
+-small instances of the rational sums and test the scale inequalities.
+-The proofs above do not rely on numerical evidence. These calculations
+-do not establish any assertion quantified over all weights or heights.
++\section*{Verification status}
++This integrated draft combines the geometric, analytic and compactness
++arguments. The alternate calculations share the stated inputs.
++Finite diagnostics, symbolic identities and internal proof review
++do not establish external acceptance or a full formal verification.
+ 
+ \begin{thebibliography}{9}
+ \bibitem{DEF}
