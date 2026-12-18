@@ -1,0 +1,1441 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[a4paper,textwidth=147mm,textheight=224mm,centering,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{deepblue}{RGB}{22,65,102}
+\usepackage[colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+pdfauthor={Jongmin Choi},unicode=true,pdftitle={Sharp decay criteria for periodic logarithmic divisor sums and truncated M\"obius convolutions}]{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{leftmargin=*,itemsep=3pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\res}{\operatorname*{Res}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bfn}{\boldsymbol n}
+\newcommand{\bfr}{\boldsymbol r}
+\newcommand{\bfe}{\boldsymbol\eps}
+\newcommand{\mellin}[1]{\frac{1}{2\pi i}\int_{(#1)}}
+\newcommand{\prodv}{\Pi}
+\allowdisplaybreaks[2]
+\emergencystretch=1.3em
+\title[Decay of periodic logarithmic divisor sums]{Sharp decay criteria for periodic\\ logarithmic divisor sums\\
+and truncated M\"obius convolutions}
+\makeatletter
+\renewcommand{\@setauthors}{\par\medskip\begin{center}\small\authors\end{center}}
+\makeatother
+\author[Jongmin Choi]{Jongmin Choi\\
+Independent Researcher, Seoul, Korea\\
+\texttt{24ping@naver.com}\\
+ORCID iD: \href{https://orcid.org/0009-0008-7448-514X}{0009-0008-7448-514X}}
+\date{18 December 2026}
+\subjclass[2020]{Primary 11N37; Secondary 11M35, 26E10, 42A38}
+\keywords{Divisor sums, Hurwitz zeta function, Denjoy--Carleman classes, Mellin transform, truncated M\"obius inversion}
+\begin{document}
+\begin{abstract}
+We characterize the decay of smooth logarithmic divisor sums whose ordered
+factorizations carry an arbitrary periodic array of coefficients. For a
+regular sequence of derivative quotients \(a_n\), let \(\nu\) count its
+terms up to a given argument. After subtraction of the polar term,
+decay of order \(\exp(-c\nu(V^{1/j}))\) in degree \(j\) is equivalent
+to bounds of order \(C^{r+1}\prod_{n\le r}a_n\) for the derivatives
+of the weight in logarithmic coordinates. The reverse implication holds
+for each fixed array with a nonzero Dirichlet series. Its proof isolates
+both extreme terms of a product of Hurwitz reflection formulas and
+establishes their nonvanishing by a Gaussian contour argument.
+Consequently a nonzero compactly supported weight with this decay exists
+precisely when \(\sum 1/a_n\) converges. We construct weights with
+prescribed vanishing moments and prove the same threshold for an inverse-power error in a
+truncated M\"obius identity with independently varying sharp cutoffs.
+A scale-dependent family attains the logarithmic cutoff.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let \(d_j(n)\) count ordered factorizations of \(n\) into \(j\)
+positive integers. A useful model for the problem is
+\begin{equation}\label{eq:model}
+ \frac{1}{j}\sum_{n\ge1}d_j(n)(\log n)\,\phi(n/V),
+ \qquad \phi\in C_c^\infty(0,\infty).
+\end{equation}
+Its Mellin multiplier is \(-\zeta(s)^{j-1}\zeta'(s)\). Once the
+pole at \(1\) has been cancelled, shifting a contour through any
+\emph{fixed} distance gives decay faster than every inverse power
+of \(V\). This observation leaves two issues open. The first is
+how far one can shift when the weight is fixed and the derivative
+order grows. The second is whether a particular arithmetic multiplier
+can produce substantially better decay than the smoothness of the
+weight would suggest.
+
+Both issues arise if a short Dirichlet polynomial approximating a
+M\"obius series is inserted several times in an identity for the von
+Mangoldt function. The smallest remaining argument \(V\) can then be
+only a power of \(\log X\). A bound with an unspecified constant for each
+inverse power of \(V\) gives little information on the scale \(X\).
+For example, if \(j=2\) and the logarithmic weight has Gevrey order
+two, the rate obtained below is \(\exp(-cV^{1/4})\).
+This is sufficient when \(V\) is a large constant times \((\log X)^4\).
+The question of replacing the fourth power by the second leads to a
+distinction between fixed and varying weights.
+
+\subsection{Sums and polar terms}
+Throughout, \(\N=\{1,2,\ldots\}\), \(j,Q\in\N\), and
+\(B:\Z^j\to\C\) is periodic of period \(Q\) in each coordinate.
+We write \(\prodv(\bfn)=n_1\cdots n_j\) and put
+\begin{align}
+ b_B(n)&=\sum_{\substack{\bfn\in\N^j\\\prodv(\bfn)=n}}B(\bfn),
+ & A_B(s)&=\sum_{n\ge1}b_B(n)n^{-s}\quad(\Re s>1),\label{eq:ab}\\
+ \calD_B(s)&=-\frac1j A'_B(s),
+ & \widehat\phi(s)&=\int_0^\infty\phi(u)u^{s-1}\dd u .\label{eq:db}
+\end{align}
+The logarithm in this paper is natural. Our sum and its remainder are
+\begin{align}
+ \calT_B(V;\phi)&=\frac1j\sum_{n\ge1}b_B(n)(\log n)\phi(n/V),\label{eq:T}\\
+ P_B(V;\phi)&=\res_{s=1}\big(\calD_B(s)\widehat\phi(s)V^s\big),
+ \qquad E_B(V;\phi)=\calT_B(V;\phi)-P_B(V;\phi).\label{eq:polar}
+\end{align}
+The continuation used here follows from a finite sum of products
+of Hurwitz zeta functions. In particular \(P_B\) is \(V\) times a
+polynomial in \(\log V\) of degree at most \(j\). An array is called
+\emph{nondegenerate} if some \(b_B(n)\ne0\). Nonzero arrays may fail
+this condition. For example, antisymmetry in two coordinates forces
+every coefficient to vanish.
+
+\subsection{The derivative scale}
+We assume
+\begin{equation}\label{eq:reg}
+ a_1\ge1,\qquad a_n/n\ \text{is nondecreasing},\qquad
+ a_{2n}\le D a_n\quad(n\ge1)
+\end{equation}
+with a fixed constant \(D\). Write
+\[
+ M_0=1,\quad M_r=\prod_{n=1}^r a_n,\qquad
+ \nu(v)=\#\{n\in\N:a_n\le v\}\quad(v\ge0).
+\]
+For \(f(x)=\phi(\e^x)\) we say that \(f\) belongs to \(\mathcal C_M\)
+if some \(C\ge1\) satisfies
+\begin{equation}\label{eq:class}
+ \norm{f^{(r)}}_\infty\le C^{r+1}M_r\qquad(r\ge0).
+\end{equation}
+All functions in this definition will have compact support.
+The quotient convention matters. For \(a_n=n^\alpha\), the right
+side in \eqref{eq:class} contains \((r!)^\alpha\), with no additional
+factorial.
+
+\begin{theorem}[Decay and regularity]\label{thm:main}
+Suppose \eqref{eq:reg} holds and \(\phi\in C_c^\infty(0,\infty)\).
+For each fixed nondegenerate \(B\) the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \(x\mapsto\phi(\e^x)\) belongs to \(\mathcal C_M\).
+ \item There are positive \(c,C\) such that for all \(V\ge1\),
+ \begin{equation}\label{eq:decay}
+ |E_B(V;\phi)|\le C\exp\{-c\nu(V^{1/j})\}.
+ \end{equation}
+\end{enumerate}
+In the forward direction, for all arrays with \(\norm B_\infty\le1\),
+including degenerate ones, we have the uniform estimate
+\begin{equation}\label{eq:uniform}
+ |E_B(V;\phi)|\le C Q^j(1+\log Q)
+ \exp\{-c\nu(V^{1/j}/Q)\},\qquad V\ge Q^j .
+\end{equation}
+Here \(c,C\) may depend on \(j\), the sequence, a compact interval
+containing \(\supp f\), and the constant in \eqref{eq:class}.
+No uniformity in the array is asserted in the converse.
+\end{theorem}
+
+The factor \(Q\) in the argument of \(\nu\) is the spacing of a
+coordinate lattice. It comes from a factor \(Q^{-js}\) in the Dirichlet
+series. For a fixed \(Q\) it can be absorbed into \(c\) using
+Lemma~\ref{lem:seq} below. The upper bound is useful even for an
+array depending on \(V\). The necessity statement concerns one and
+the same array for the entire range of \(V\).
+
+\begin{corollary}[Existence with prescribed moments]\label{cor:exist}
+Fix a nondegenerate array \(B\), an integer \(h\ge j+1\) and
+\(\delta>0\). A nonzero smooth \(\phi\) supported in
+\([\e^{-\delta},\e^\delta]\) for which \eqref{eq:decay} holds
+exists if and only if
+\begin{equation}\label{eq:sum}
+ \sum_{n\ge1}\frac{1}{a_n}<\infty.
+\end{equation}
+When this holds, \(\phi\) may be chosen real with a Mellin transform
+whose only zero in \(\Re s>0\) is a zero of order \(h\) at \(1\),
+and with \(\widehat\phi(s)>0\) on \(0<s<1\). This same choice
+makes \(P_B=0\) for all arrays of degrees at most \(h-1\).
+\end{corollary}
+
+\subsection{Background and scope}
+The summability condition in \eqref{eq:sum} is classical. Ingham's
+compact-support theorem \cite{Ingham} relates decay of an ordinary
+Fourier transform to a logarithmic integral. The derivative version
+we use is the Denjoy--Carleman theorem in the quotient convention of
+Rainer \cite[Theorem 3.6]{Rainer}. The infinite convolution construction
+in Section~\ref{sec:weights} is a direct way to implement that
+condition while keeping track of the complex zeros of the transform.
+
+Functional equations as a source of summation formulas are discussed
+by Miller and Schmid \cite{MS}. Here the reflection formula gives
+\(j\) gamma factors. To prove the converse we need lower bounds as
+both the vertical frequency and the distance to the original line of
+convergence increase. In a product of Hurwitz expansions the leading
+Fourier coefficients can cancel after grouping ordered factorizations.
+Section~\ref{sec:extreme} treats this issue before any division by
+the multiplier. The argument works for complex arrays with no
+multiplicativity assumption.
+
+Section~\ref{sec:necessary} proves a converse for the arithmetic
+application by taking mixed differences at the two sides of a squarefree
+cutoff. This recovers the single divisor sum at a freely prescribed
+argument. Section~\ref{sec:moving} gives a family of weights with
+a fixed support interval and a nonzero limit. The last two arithmetic
+sections treat the effect of removing close pairs and large common
+divisors and quantify cancellation at repeated crossings of
+M\"obius partial sums.
+
+Our application uses the binomial convolution behind Heath-Brown's
+generalized Vaughan identity \cite{HB}. We keep its last convolution
+and estimate the other terms by the preceding decay theorem. In
+particular, all estimates of those terms are valid with absolute
+values on the outer M\"obius coefficients. This also limits the conclusion. An obstruction for one fixed divisor sum cannot exclude additional
+cancellation between different divisors. The paper makes no assertion
+about a zero-free region obtained from the remaining convolution.
+
+\section{Elementary estimates for the derivative scale}\label{sec:seq}
+
+We record estimates with constants independent of the order. The
+inverse counting function can have jumps, so it is useful to perform
+the optimization at integer indices.
+
+\begin{lemma}\label{lem:seq}
+There exist \(C_0,p\ge1\), depending only on the data in
+\eqref{eq:reg}, such that
+\begin{align}
+ a_r&\le D(r/n)^p a_n &&(r\ge n\ge1),\label{eq:growth}\\
+ C_0^{-r}a_r^r&\le M_r\le a_r^r &&(r\ge1).\label{eq:prod}
+\end{align}
+For any fixed \(b>0\), \(1+\nu(bv)\asymp_b 1+\nu(v)\).
+For any fixed nonnegative integer \(l\), one has
+\(M_{r+l}\le C_l^{r+1}M_r\).
+\end{lemma}
+\begin{proof}
+Take \(p=\log_2 D\). Repeated doubling from \(n\) up to the first
+dyadic multiple at least \(r\) proves \eqref{eq:growth}. Apply it
+to each \(1\le n\le r\), multiply, and use \(r!\ge(r/\e)^r\).
+This proves \eqref{eq:prod}. For \(0<b\le1\), set \(N=\nu(v)\).
+If \(m=\lfloor bN\rfloor\ge1\), then \(a_m\le(m/N)a_N\le bv\).
+Thus \(\nu(bv)\ge\lfloor b\nu(v)\rfloor\). For \(b>1\) apply
+this argument with \(1/b\). Finally \(a_n\ll n^p\), so a product
+of any fixed number of subsequent quotients grows at most polynomially
+in \(r+1\).
+\end{proof}
+
+\begin{lemma}[Moments of the decay bound]\label{lem:mom}
+For \(c>0\) there is \(C_c\ge1\) such that
+\begin{equation}\label{eq:moment}
+ \int_1^\infty v^{N-1}\exp\{-c\nu(v)\}\dd v
+ \le (C_c a_N)^N\qquad(N\in\N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The part up to \(a_N\) is at most \(a_N^N/N\). On
+\([a_{2^\ell N},a_{2^{\ell+1}N})\) the contribution is at most
+\[
+ \frac{a_N^N}{N}
+ \left(D^{\ell+1}\exp(-c2^\ell)\right)^N .
+\]
+Sum over \(\ell\ge0\) and use that the sum of the \(N\)-th powers
+of nonnegative numbers is at most the \(N\)-th power of their sum.
+\end{proof}
+
+For later use, \eqref{eq:growth} also implies
+\(\nu(v)\gg v^{1/p}\) for all sufficiently large \(v\).
+In particular every bound of the form \eqref{eq:decay} implies
+absolute convergence of every positive moment on \([1,\infty)\).
+The dependence on the moment order in \eqref{eq:moment} is the
+essential point in the reverse direction.
+
+\section{The periodic Dirichlet series}\label{sec:dirichlet}
+\subsection{Continuation and Mellin inversion}
+For \(\Re s>1\), absolute convergence gives
+\begin{equation}\label{eq:hurwitz}
+ A_B(s)=Q^{-js}
+ \sum_{1\le r_1,\ldots,r_j\le Q}
+ B(\bfr)\prod_{\ell=1}^j\zeta(s,r_\ell/Q).
+\end{equation}
+Residue zero is represented by \(Q\), so the parameters of all
+Hurwitz functions lie in \((0,1]\). Their only pole is simple at
+\(1\) with residue \(1\). In particular \(A_B\) has pole order at most
+\(j\), and \(\calD_B\) has pole order at most \(j+1\). For fixed
+\(Q\), both have at most polynomial growth on each bounded vertical
+strip away from that pole. One way to see the last assertion is to
+use the Euler--Maclaurin formula \cite[Eq.~25.11.7]{DLMF} with enough
+terms for absolute convergence of the remainder throughout a slightly
+wider strip. The periodic Bernoulli function is bounded for fixed
+order. Cauchy's estimate on small circles gives the assertion for
+the derivative as well.
+
+Put \(F(s)=\widehat\phi(s)=\int_{\R} f(x)\e^{sx}\dd x\).
+The inversion formula and the Dirichlet series give
+\begin{equation}\label{eq:inversion}
+ \calT_B(V;\phi)=\mellin{2} \calD_B(s)F(s)V^s\dd s.
+\end{equation}
+The notation \((\sigma)\) denotes the upward vertical line of real
+part \(\sigma\). For each fixed \(m>0\), shifting \eqref{eq:inversion}
+gives the exact identity
+\begin{equation}\label{eq:shift}
+ E_B(V;\phi)=\mellin{-m}\calD_B(s)F(s)V^s\dd s .
+\end{equation}
+Indeed integration by parts in \(x\) gives rapid decay of \(F\)
+uniformly on every fixed strip. At this stage no uniform estimate
+on a growing strip is required. The estimates that follow are taken
+only on the new line.
+
+\subsection{The reflected series}
+For \(u\in\R\) put \(e(u)=\exp(2\pi i u)\). For each sign vector
+\(\bfe\in\{-1,1\}^j\) set \(\sigma(\bfe)=\sum_\ell\eps_\ell\)
+and define the unnormalized finite Fourier coefficients
+\[
+ C_{\bfe}(\bfn)=
+ \sum_{1\le r_1,\ldots,r_j\le Q}B(\bfr)
+ e\left(\frac{\sum_\ell\eps_\ell n_\ell r_\ell}{Q}\right),
+ \qquad
+ c_{\bfe}(n)=\sum_{\prodv(\bfn)=n}C_{\bfe}(\bfn).
+\]
+Define \(H_{\bfe}(w)=\sum_{n\ge1}c_{\bfe}(n)n^{-w}\) for
+\(\Re w>1\). For \(\norm B_\infty\le1\) one has
+\begin{equation}\label{eq:Hbound}
+ |c_{\bfe}(n)|\le Q^j d_j(n),\qquad
+ |H_{\bfe}(w)|+|H'_{\bfe}(w)|\ll_j Q^j\quad(\Re w\ge2).
+\end{equation}
+By the Hurwitz Fourier expansion \cite[Eq.~25.11.9]{DLMF}, for
+\(0<a\le1\) and \(\Re w>1\),
+\[
+ \zeta(1-w,a)=\frac{\Gamma(w)}{(2\pi)^w}
+ \sum_{\eps=\pm1}\exp(-\eps i\pi w/2)
+ \sum_{n\ge1}e(\eps n a)n^{-w}.
+\]
+Consequently, writing \(w=1-s\), we have on \(\Re s<0\)
+\begin{align}
+ A_B(s)&=Q^{-js}\left(\frac{\Gamma(w)}{(2\pi)^w}\right)^j
+ H(w),\label{eq:reflection}\\
+ H(w)&=\sum_{\bfe}\exp\left(-\frac{i\pi w}{2}\sigma(\bfe)\right)
+ H_{\bfe}(w).\label{eq:refsum}
+\end{align}
+All series used to derive this formula converge absolutely. The
+factor \(Q^j\) in \eqref{eq:Hbound} is the cost of summing over
+residues once, independently of the order of the contour shift.
+
+\begin{lemma}[Uniform upper estimate]\label{lem:upper}
+For \(s=-m+it\), \(m\ge1\), put \(U=m+|t|\). If
+\(\norm B_\infty\le1\), then
+\begin{equation}\label{eq:multupper}
+ |\calD_B(s)|\le C_j^{m+1}Q^{j(m+1)}(1+\log Q)
+ U^{jm+j/2+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(u=1+m\). The sectorial Stirling formulas
+\cite[Eqs.~5.11.1--5.11.2]{DLMF}, applied in the closed right
+half-plane for \(|w|\ge2\), give
+\begin{equation}\label{eq:stirling}
+ |\Gamma(u-it)|\asymp
+ |u-it|^{u-1/2}\exp\{-u-|t|\arctan(|t|/u)\},
+ \quad \frac{\Gamma'}{\Gamma}(w)=\log w+O(1/|w|).
+\end{equation}
+Here and below \(\log w\) has its principal value. Since
+\(0\le |t|(\pi/2-\arctan(|t|/u))\le u\), it follows that
+\begin{equation}\label{eq:two}
+ C^{-m-1}U^{m+1/2}\le
+ |\Gamma(w)|\exp(\pi|t|/2)\le C^{m+1}U^{m+1/2}.
+\end{equation}
+Every exponential in \eqref{eq:refsum} has modulus at most
+\(\exp(j\pi|t|/2)\). Differentiate \eqref{eq:reflection}
+by the product rule. The new factors, apart from \(H'_{\bfe}\)
+already covered by \eqref{eq:Hbound}, cost
+\(O_j(1+\log Q+\log(2U))\). Now use \eqref{eq:two} and
+\(1+\log Q+\log(2U)\ll (1+\log Q)U\).
+\end{proof}
+
+\section{The forward estimate}\label{sec:forward}
+
+We keep the derivative order explicit. This also allows us to
+treat a family of weights for which the derivative estimates are
+available only up to a prescribed order.
+
+\begin{proposition}[A finite-order estimate]\label{prop:finite}
+Suppose that \(\supp f\subset[-\delta,\delta]\) and
+\(\norm B_\infty\le1\). For any positive integer \(m\), set
+\[
+ r=jm+j+4,\qquad R=V^{1/j}/Q.
+\]
+Then
+\begin{equation}\label{eq:finite}
+ |E_B(V;\phi)|\le C_{j,\delta}^{m+1}Q^j(1+\log Q)
+ R^{-jm}\norm{f^{(r)}}_\infty .
+\end{equation}
+\end{proposition}
+\begin{proof}
+On \(\Re s=-m\), integration by parts \(r\) times gives
+\[
+ |F(s)|\le 2\delta\,\e^{m\delta}|s|^{-r}
+ \norm{f^{(r)}}_\infty .
+\]
+Since \(|s|\ge U/\sqrt{2}\), the loss \(2^{r/2}\) is at most
+a constant to the power \(m+1\). In \eqref{eq:shift} combine
+this estimate with Lemma~\ref{lem:upper}. The remaining integral
+is bounded by a constant times
+\(\int_{\R}(m+|t|)^{-j/2-3}\dd t\ll_j1\).
+The arithmetic factors simplify to \(Q^{j(m+1)}V^{-m}=Q^jR^{-jm}\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, forward implication]
+Take \(\delta\) as in Proposition~\ref{prop:finite}. By
+Lemma~\ref{lem:seq}, \(M_{jm+j+4}\le C^{m+1}M_{jm}\).
+For every \(m\ge1\), \eqref{eq:finite} now yields
+\begin{equation}\label{eq:opt}
+ |E_B(V;\phi)|\le C Q^j(1+\log Q)
+ \left(\frac{C_1a_{jm}}{R}\right)^{jm}.
+\end{equation}
+For \(N=\nu(R/(2C_1))\ge2j\) choose \(m=\lfloor N/j\rfloor\).
+Then \(jm\ge N/2\) and the parenthesis is at most \(1/2\).
+Lemma~\ref{lem:seq} gives \eqref{eq:uniform}. When \(R\ge1\)
+but \(N<2j\), \(R\) is bounded in terms of the fixed data, and
+\eqref{eq:opt} with \(m=1\) suffices. For fixed \(Q\) the remaining
+range \(1\le V<Q^j\) is compact. Scaling \(B\) by its sup norm
+proves \eqref{eq:decay} for every fixed array.
+\end{proof}
+
+\begin{example}[A polynomial main term]\label{ex:polar}
+For \(j=2\) and \(B=1\), write \(z=s-1\) and let
+\(\gamma\) denote Euler's constant. Since
+\(-\zeta(s)\zeta'(s)=z^{-3}+\gamma z^{-2}+O(1)\),
+\[
+ \frac{P_B(V;\phi)}{V}=
+ \frac{F''(1)}2+F'(1)\log V+\frac{F(1)}2(\log V)^2
+ +\gamma\big(F'(1)+F(1)\log V\big).
+\]
+There is no \(z^{-1}\) term in the multiplier, which is the
+derivative of a meromorphic function times a constant. The factor
+\(V^s\) nevertheless makes all three moments relevant.
+In general the leading Laurent coefficient of \(\calD_B\) at
+order \(j+1\) is the mean \(Q^{-j}\sum_{\bfr}B(\bfr)\).
+Thus if the mean is nonzero, \(P_B(V;\phi)=0\) identically in \(V\)
+requires a zero of order at least \(j+1\) of \(F\) at \(1\).
+Indeed the residue polynomial determines the whole principal part
+of \(\calD_B F\).
+\end{example}
+
+\section{The two extreme signs in the reflection formula}\label{sec:extreme}
+
+The converse requires a lower estimate for \(\calD_B\). A single
+finite Fourier coefficient is inadequate for this purpose. First
+one must group tuples of the same product, and even then the first
+few coefficients of a sign vector can vanish. We begin with an
+elementary uniqueness argument which does not require a classification
+of the periodic arrays.
+
+\begin{lemma}[A vertical line cannot have one-sided decay]\label{lem:vertical}
+Suppose \(A_B\not\equiv0\). On any fixed line \(\Re s=-m\),
+\(m\ge1\), the function \(A_B(-m+it)\) cannot tend to zero as
+\(t\to+\infty\), nor as \(t\to-\infty\).
+\end{lemma}
+\begin{proof}
+Fix \(T\in\R\) and consider
+\[
+ I_\sigma(T)=\mellin{\sigma} A_B(s)\exp((s-iT)^2)\dd s .
+\]
+Shifting from \(2\) to \(-m\) crosses at most the pole at \(1\).
+For fixed \(m\), the integrals over the horizontal segments tend to
+zero by Gaussian decay and polynomial growth. The residue is
+\(O_B((1+|T|)^j\e^{1-T^2})\).
+If \(A_B(-m+it)\to0\) as \(t\to+\infty\), then
+\(I_{-m}(T)\to0\) as \(T\to+\infty\). To verify this, on \(t\ge T/2\)
+bound \(A_B\) by the supremum over that half-line and integrate
+\(\e^{m^2-(t-T)^2}\). On \(t<T/2\) a polynomial in \(1+|t|\)
+is absorbed by the Gaussian tail. It follows that \(I_2(T)\to0\).
+
+On the other hand, termwise integration on \(\Re s=2\) gives
+\begin{equation}\label{eq:gauss}
+ I_2(T)=\frac{1}{2\sqrt{\pi}}\sum_{n\ge1}b_B(n)
+ \exp\big(-(\log n)^2/4\big)n^{-iT}.
+\end{equation}
+In fact the Fourier integral of \(\e^{-v^2}\) at \(\log n-4\),
+multiplied by \(\e^4 n^{-2}\), gives precisely the displayed
+Gaussian weight. This series converges absolutely and uniformly
+in \(T\). Multiply it by \(n_0^{iT}\) and average over
+\(0\le T\le H\). Letting \(H\to\infty\) isolates the coefficient
+of \(n_0\). The limit would be zero for every \(n_0\), a contradiction.
+Averages over \([-H,0]\) give the other assertion.
+\end{proof}
+
+Write \(H_-\) and \(H_+\) for \(H_{\bfe}\) at the all-negative
+and all-positive vectors, respectively.
+\begin{lemma}\label{lem:ext}
+For every nondegenerate \(B\), both \(H_-\) and \(H_+\) are
+nonzero Dirichlet series.
+\end{lemma}
+\begin{proof}
+If \(H_-\) vanished identically, then for \(s=-1+it\), \(t>0\),
+each remaining sign vector in \eqref{eq:refsum} would have exponential
+factor of modulus at most \(\exp((j-2)\pi t/2)\).
+By \eqref{eq:two} and \eqref{eq:Hbound}, \(A_B(-1+it)\) would
+decay as a polynomial times \(\e^{-\pi t}\).
+This contradicts Lemma~\ref{lem:vertical}. Negative \(t\) treats
+\(H_+\). The two arguments are separate, so no reality condition
+on \(B\) is needed.
+\end{proof}
+
+\begin{example}\label{ex:parity}
+If \(j=2\), \(Q=2\) and \(B(r_1,r_2)=\one_{2\mid r_1}\), then
+\[
+ A_B(s)=2^{-s}\zeta(s)^2,\qquad
+ C_{(-1,-1)}(n_1,n_2)=2\one_{2\mid n_2}.
+\]
+Thus \(c_{(-1,-1)}(1)=0\) and \(c_{(-1,-1)}(2)=2\).
+The asymmetry between coordinates is immaterial after grouping.
+By contrast \(B(r_1,r_2)=\one_{2\mid r_1}-\one_{2\mid r_2}\)
+has nonzero finite Fourier coefficients but \(A_B=0\). No conclusion
+about the weight can be drawn from its sum.
+\end{example}
+
+\begin{proposition}[A lower bound away from the real axis]\label{prop:lower}
+For fixed nondegenerate \(B\) there are constants \(m_0,K,C\ge1\), with \(m_0\) integral,
+such that for all integers \(m\ge m_0\) and \(|t|\ge K(m+1)\),
+\begin{equation}\label{eq:lower}
+ |\calD_B(-m+it)|\ge C^{-m-1}(m+|t|)^{jm}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take \(t>0\), and write \(w=1+m-it\). Let \(n_0\) be the least
+index with \(c_{(-1,\ldots,-1)}(n_0)=b_0\ne0\), which exists
+by Lemma~\ref{lem:ext}. There is \(0<\theta<1\) such that
+\[
+ H_-(w)=b_0 n_0^{-w}(1+O_B(\theta^m)),\qquad
+ H_-'(w)=b_0 n_0^{-w}(-\log n_0+O_B(\theta^m)).
+\]
+For the tail divided by \(n_0^{-w}\) one can extract
+\((n_0/(n_0+1))^{m-1}\) and sum absolutely with exponent \(2\).
+This also works with the logarithm in the derivative.
+After factoring out \(\exp(i\pi jw/2)\) in \eqref{eq:refsum},
+the remaining sign vectors and their derivatives are
+\(O_B(\e^{-\pi t})\). Relative to \(|b_0 n_0^{-w}|\) the bound
+is \(O_B(n_0^{m+1}\e^{-\pi t})\). Choose \(\pi K>\log n_0+1\).
+Increasing \(\theta\) if necessary, this gives
+\begin{align*}
+ H(w)&=\exp(i\pi jw/2)b_0n_0^{-w}(1+O_B(\theta^m)),\\
+ \frac{H'(w)}{H(w)}&=i\pi j/2-\log n_0+O_B(\theta^m).
+\end{align*}
+These are uniform statements for \(t\ge K(m+1)\) and large \(m\).
+In particular \(H\ne0\) there. By \eqref{eq:reflection} and
+\eqref{eq:two},
+\[
+ |A_B(s)|\ge C_B^{-m-1}U^{jm+j/2},\qquad U=m+|t|.
+\]
+To pass to the logarithmic weight use
+\begin{equation}\label{eq:logdiff}
+ \frac{A_B'(s)}{A_B(s)}
+ =-j\log Q+j\log(2\pi)-j\frac{\Gamma'}{\Gamma}(w)
+ -\frac{H'(w)}{H(w)} .
+\end{equation}
+The real part is \(-j\log|w|+O_B(1)\). Its absolute value
+is at least \(1\) after raising \(m_0\). The proof for \(t<0\)
+uses the least nonzero coefficient of \(H_+\) and reverses the
+sign of the imaginary constant in the logarithmic derivative.
+Taking common constants proves \eqref{eq:lower}.
+\end{proof}
+
+The restriction \(|t|\ge K(m+1)\) allows the exponential gap between
+sign vectors to dominate the loss from an arbitrarily late first
+coefficient. In particular the proof need not estimate \(1/A_B'\)
+near the real axis. This point is useful even in degree one, since
+the choice of line could otherwise be affected by real zeros.
+
+\section{Recovering the derivatives from the remainder}\label{sec:reverse}
+
+The residue subtraction in \eqref{eq:polar} has a subtle consequence
+for the reverse direction. The remainder can grow like a power of
+\(\log V\) times \(V\) at the origin, even though the original sum
+vanishes there. We verify the Mellin identity on the side of the pole
+where it will be used.
+
+\begin{lemma}\label{lem:reverse}
+Assume \eqref{eq:decay}. On \(\Re s<1\) one has
+\begin{equation}\label{eq:reverse}
+ \calD_B(s)F(s)=\int_0^\infty E_B(V;\phi)V^{-s-1}\dd V .
+\end{equation}
+For every positive integer \(m\), uniformly for real \(t\),
+\begin{equation}\label{eq:momentbound}
+ |\calD_B(-m+it)F(-m+it)|\le(C a_{jm})^{jm}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(\Re s>1\), the Mellin integral with \(\calT_B\) in place
+of \(E_B\) equals \(\calD_B(s)F(s)\) by the substitution \(u=n/V\).
+Write \(P_B(V;\phi)=V\sum_{r=0}^j p_r(\log V)^r\).
+Splitting at \(1\) and subtracting the polynomial only above \(1\)
+gives
+\begin{equation}\label{eq:split}
+ \int_0^1\calT_B(V;\phi)V^{-s-1}\dd V+
+ \int_1^\infty E_B(V;\phi)V^{-s-1}\dd V+
+ \sum_{r=0}^j\frac{p_r r!}{(s-1)^{r+1}}.
+\end{equation}
+The first integral is entire because \(\calT_B=0\) for small \(V\).
+The second is entire by the assumed decay and polynomial lower growth
+of \(\nu\). For \(\Re s<1\) the last sum equals
+\(-\int_0^1 P_B(V;\phi)V^{-s-1}\dd V\), which proves
+\eqref{eq:reverse} by continuation. For \(s=-m+it\) the integral on
+\((0,1)\) is \(O_{B,\phi}(1)\). In the other integral set
+\(v=V^{1/j}\), obtaining a bound by
+\(Cj\int_1^\infty v^{jm-1}\exp(-c\nu(v))\dd v\).
+Lemma~\ref{lem:mom} proves \eqref{eq:momentbound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, reverse implication]
+Choose \(m_0,K\) as in Proposition~\ref{prop:lower}. Given a
+derivative order \(r\ge1\), take
+\[
+ m=\max\{m_0,\lceil (r+2)/j\rceil\},\qquad N=jm.
+\]
+For all sufficiently large \(r\) we have
+\(r+2\le N\le r+j+1\). The finitely many other orders may
+be absorbed in the final constant. Inverting \(F\) on the line
+\(\Re s=-m\) gives, for \(|x|\le\delta\),
+\begin{equation}\label{eq:invertder}
+ |f^{(r)}(x)|\le\frac{\e^{m\delta}}{2\pi}
+ \int_{\R}|-m+it|^r|F(-m+it)|\dd t .
+\end{equation}
+Here \(\supp f\subset[-\delta,\delta]\) as before. We may differentiate
+under this integral for each fixed \(r,m\), since \(f\) is smooth
+and compactly supported.
+
+On \(|t|<K(m+1)\) use the direct estimate
+\(|F(-m+it)|\le\e^{m\delta}\norm f_1\).
+This part of \eqref{eq:invertder} is
+\(O(C^{r+1}(r+1)^{r+1})\), bounded by \(C_1^{r+1}M_r\)
+since \(M_r\ge r!\). On the complementary set,
+\eqref{eq:lower} and \eqref{eq:momentbound} give
+\[
+ |F(-m+it)|\le(C_2 a_N)^N (m+|t|)^{-N}.
+\]
+The integral of \((m+|t|)^{r-N}\) is bounded uniformly because
+\(N-r\ge2\). With the factor \(\e^{m\delta}\) this costs at most
+\(C_3^{N+1}M_N\) by \eqref{eq:prod}. Finally \(N-r\) is bounded,
+so Lemma~\ref{lem:seq} yields \eqref{eq:class}. The derivative
+vanishes outside the support interval, completing the proof.
+\end{proof}
+
+\begin{remark}
+The high-frequency estimate and the elementary low-frequency
+estimate have different functions in this argument. On the latter
+range the loss is at most analytic growth, which is allowed by
+\(a_n\ge n\). No maximum-modulus continuation of a quotient through
+a zero of \(\calD_B\) has been used.
+\end{remark}
+
+\section{Weights with controlled Mellin zeros}\label{sec:weights}
+
+\subsection{An infinite convolution}
+We give a construction that prescribes the support size and the
+order of moment cancellation independently. For \(b>0\) let
+\(U_b(x)=(2b)^{-1}\one_{[-b,b]}(x)\).
+In this section convolutions of functions of \(x\) are ordinary
+additive convolutions.
+
+\begin{proposition}\label{prop:weight}
+Under \eqref{eq:reg} and \eqref{eq:sum}, for each \(\delta>0\)
+there is a nonnegative even \(C^\infty\) probability density
+\(W\in\mathcal C_M\), supported in \([-\delta,\delta]\), such that
+\[
+ \int_{\R}W(x)\e^{sx}\dd x
+ =\prod_{n\ge1}\frac{\sinh(b_ns)}{b_ns},
+ \qquad b_n=\lambda/a_n,\quad
+ \lambda=\delta\bigg/\sum_{n\ge1}a_n^{-1}.
+\]
+The product is entire and has no zero off the imaginary axis.
+For every integer \(h\ge1\), the function
+\begin{equation}\label{eq:kernel}
+ f_h=(1+\partial_x)^hW,\qquad \phi_h(u)=f_h(\log u)
+\end{equation}
+satisfies \eqref{eq:class} in logarithmic coordinates and
+\begin{equation}\label{eq:nonzero}
+ \widehat{\phi_h}(s)=(1-s)^h
+ \prod_{n\ge1}\frac{\sinh(b_ns)}{b_ns}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The sum of independent uniform variables of half-widths \(b_n\)
+converges absolutely because \(\sum b_n=\delta\). Its distribution
+is a convolution of any finite initial segment with a probability
+measure supported on the corresponding tail interval.
+The distributional derivative of \(U_b\) is
+\((\delta_{-b}-\delta_b)/(2b)\), of total variation \(1/b\).
+For order \(r\) differentiate each of the first \(r\) factors once,
+use the next factor in \(L^\infty\), and convolve with one more
+uniform density to obtain continuity. The remaining probability
+measure does not increase the norm. This proves simultaneously that
+the density \(W\) is smooth and that
+\[
+ \norm{W^{(r)}}_\infty
+ \le\frac{1}{2b_{r+1}}\prod_{n=1}^r b_n^{-1}
+ =\frac{M_{r+1}}{2\lambda^{r+1}} .
+\]
+Lemma~\ref{lem:seq} absorbs the shift by one, and also the finitely
+many shifts introduced by \((1+\partial_x)^h\).
+
+Independence and dominated convergence give the product formula.
+On compact sets the factors are \(1+O(b_n^2)\) uniformly for
+large \(n\). Since \(\sum b_n^2<\infty\), the tail product is
+nonzero there once its factors are sufficiently close to one.
+The only individual zeros are at nonzero imaginary multiples of
+\(\pi/b_n\). Integration by parts gives the factor \((1-s)^h\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:exist}]
+The quotients \(M_n/M_{n-1}=a_n\) are increasing to infinity.
+Thus \(M\) is logarithmically convex and \(M_n^{1/n}\to\infty\).
+The Denjoy--Carleman theorem \cite[Theorem 3.6]{Rainer} says that
+when \(\sum 1/a_n\) diverges, a function satisfying
+\eqref{eq:class} on a connected interval is determined by its
+derivatives at one point. A compactly supported member on \(\R\)
+must then be zero, since all its derivatives vanish outside the
+support. Apply the reverse implication of Theorem~\ref{thm:main}.
+
+Conversely, Proposition~\ref{prop:weight} gives a weight with
+\(\widehat{\phi_h}(0)=1\). Its transform is positive for \(0<s<1\)
+and has exactly the stated zero in the open right half-plane.
+For \(0\le r<h\) we have
+\[
+ \int_0^\infty\phi_h(u)(\log u)^r\dd u
+ =\widehat{\phi_h}^{(r)}(1)=0.
+\]
+All poles of order at most \(h\) at \(1\) are cancelled.
+Theorem~\ref{thm:main} completes the argument.
+\end{proof}
+
+\subsection{The threshold at a single logarithm}
+A simple family makes the effect of the quotient sequence explicit.
+For \(p\ge0\) let
+\[
+ a_n=n(\log(\e n))^p.
+\]
+This satisfies \eqref{eq:reg}. As \(v\to\infty\),
+\(\nu(v)\asymp v/(\log(\e v))^p\). Indeed substituting
+\(v/(\log(\e v))^p\) for the index gives a logarithm asymptotic
+to \(\log v\), and multiplication of the index by fixed constants
+brackets the inverse. By the integral test, \eqref{eq:sum} holds
+precisely for \(p>1\).
+
+\begin{corollary}\label{cor:threshold}
+For each fixed nondegenerate \(B\), the bound
+\begin{equation}\label{eq:critical}
+ E_B(V;\phi)\ll
+ \exp\left(-c\frac{V^{1/j}}{(\log(\e V))^p}\right)
+ \qquad(V\ge1)
+\end{equation}
+with some \(c>0\) can hold for a nonzero compactly supported
+smooth weight if and only if \(p>1\).
+For \(p>1\) the weight can be chosen with any of the orders of
+cancellation in Corollary~\ref{cor:exist}.
+\end{corollary}
+\begin{proof}
+Use \(\log(\e V^{1/j})\asymp_j\log(\e V)\) and the previous
+computation in Corollary~\ref{cor:exist}.
+\end{proof}
+
+For \(p=1\), even subtraction of the complete main term does not
+permit \eqref{eq:critical}. More explicitly, for every \(c>0\)
+and every nonzero weight the quantity
+\[
+ \exp\left(c V^{1/j}/\log(\e V)\right)|E_B(V;\phi)|
+\]
+has infinite limit superior. Otherwise a finite upper bound on a
+tail, together with compactness on bounded \(V\)-intervals, would
+contradict Corollary~\ref{cor:threshold}. This does not give a
+lower bound at each large \(V\), or specify a sign.
+
+Another example is \(a_n=n^\alpha\) for \(\alpha\ge1\), where
+the scale is \(V^{1/(j\alpha)}\) in the exponential. In particular
+one obtains a fixed degree-two weight of order \(h=3\) by taking
+\(b_n=1/(8n^2)\). The logarithmic support radius is
+\(\pi^2/48<1/4\). In this case \(W=4\) for
+\(|x|<1/4-\pi^2/48\) because the tail after the first box is supported
+in an interval of radius \(\pi^2/48-1/8\). Hence \(f_3=4\)
+on the same interval. This supplies a normalization check independent
+of Mellin inversion.
+
+\section{A truncated convolution for prime sums}\label{sec:prime}
+
+\subsection{Independent choices on the different factors}
+We now use Dirichlet convolution, denoted by \(*\), and write
+\(\delta_1\) for its unit. Let \(\one(n)=1\), \(L_0(n)=\log n\),
+and let \(\mu,\Lambda\) be the M\"obius and von Mangoldt functions.
+Then \(\mu*\one=\delta_1\) and \(\one*\Lambda=L_0\).
+Let \(k\ge2\) be fixed. For \(Y\ge1\) take arbitrary complex
+sequences \(m_i\), \(1\le i\le k\), satisfying
+\begin{equation}\label{eq:mi}
+ m_i(n)=0\ (n>Y),\qquad |m_i(n)|\le1,
+ \qquad Z_i=\delta_1-m_i*\one.
+\end{equation}
+For a nonempty subset \(I\subseteq\{1,\ldots,k\}\) write
+\(m_I=\mathop{*}_{i\in I}m_i\). The exact identity is
+\begin{equation}\label{eq:HB}
+ \Lambda=Z_1*\cdots*Z_k*\Lambda+
+ \sum_{\emptyset\ne I\subseteq\{1,\ldots,k\}}
+ (-1)^{|I|+1}m_I*\one^{*(|I|-1)}*L_0 ,
+\end{equation}
+where \(\one^{*0}=\delta_1\). Indeed, expand the first convolution
+and use \(\one*\Lambda=L_0\) once on every nonempty subset.
+For identical truncations the subset coefficients combine into
+the binomial coefficients in the generalized Vaughan identity
+\cite{HB}. Keeping the first term in \eqref{eq:HB} is important
+below.
+
+Let \(b\) be \(Q\)-periodic on the positive integers with
+\(|b|\le1\). Define
+\begin{align}
+ \calS_b(X;\phi)&=\sum_{n\ge1} b(n)\Lambda(n)\phi(n/X),\label{eq:prime}\\
+ \calR_b(X;\phi;\boldsymbol m)&=
+ \sum_{n\ge1} b(n)(Z_1*\cdots*Z_k*\Lambda)(n)\phi(n/X).
+ \label{eq:tail}
+\end{align}
+There is no requirement that \(b\) be a Dirichlet character.
+For a subset of size \(j\) and a tuple \(d_i\le Y\), \(i\in I\),
+write \(d=\prod_{i\in I}d_i\). The sum over the remaining variables
+in the corresponding term of \eqref{eq:HB} is
+\begin{align}
+ &\sum_{u_1,\ldots,u_j\ge1}
+ b(d\,u_1\cdots u_j)\log u_j\,
+ \phi\left(\frac{u_1\cdots u_j}{X/d}\right)
+ =\calT_{B_d}(X/d;\phi),\label{eq:sumcof}\\
+ &\hspace{22mm}B_d(\boldsymbol u)=b(d\,u_1\cdots u_j).\notag
+\end{align}
+Here \(B_d\) has \(j\) arguments, with \(j\) determined by \(I\).
+Symmetry makes the logarithm on each coordinate give the same sum.
+Averaging those logarithms yields \(\log(u_1\cdots u_j)/j\).
+This step would require modification for a general nonsymmetric
+array, even though the analytic estimates in Theorem~\ref{thm:main}
+apply to such arrays.
+
+\begin{theorem}[Uniform truncation]\label{thm:cut}
+Fix a sequence satisfying \eqref{eq:reg} and \eqref{eq:sum}.
+Choose a weight as in Proposition~\ref{prop:weight} with \(h=k+1\).
+For \(X\ge2\) and \(1\le Y\le X^{1/k}/Q\), we have
+\begin{align}
+ |\calS_b(X;\phi_h)-\calR_b(X;\phi_h;\boldsymbol m)|
+ &\le C(1+\log Q)\sum_{j=1}^k
+ \binom{k}{j}(QY)^j
+ \exp\left\{-c\nu\left(\frac{X^{1/j}}{QY}\right)\right\}.
+ \label{eq:mastercut}
+\end{align}
+For every fixed \(A>0\) there is \(C_A\) such that the right side
+is \(O_A(X^{-A})\) whenever
+\begin{equation}\label{eq:cutcondition}
+ 1\le Y\le\frac{X^{1/k}}{C_A Q\, a_{\lceil\log X\rceil}}.
+\end{equation}
+The constants may depend on the fixed weight, the sequence and \(k\).
+The estimate holds simultaneously for all choices in \eqref{eq:mi}.
+\end{theorem}
+\begin{proof}
+The weight cancels every polar term in \eqref{eq:sumcof}. The argument
+of \(\nu\) there is at least \(X^{1/j}/(QY)\ge1\), since
+\(d\le Y^j\). Apply \eqref{eq:uniform} to each such term. There
+are at most \(Y^j\) outer tuples per subset, and their coefficients
+have modulus at most one. Taking the least \(c\) and greatest \(C\)
+over \(1\le j\le k\) gives \eqref{eq:mastercut}.
+
+For the last assertion let \(N=\lceil\log X\rceil\). For an integer
+\(b_0\ge1\), \eqref{eq:growth} gives
+\(a_{b_0N}\le D b_0^p a_N\). Choose \(b_0\) so large that
+\(cb_0>A+3\), and then \(C_A\ge D b_0^p\).
+All inverse counts are at least \(b_0 N\), and every \((QY)^j\)
+is at most \(X\). Since \(Q\le X^{1/k}\), the claimed bound follows.
+\end{proof}
+
+\begin{corollary}[Stability under changes of the short sequences]
+\label{cor:stability}
+Under \eqref{eq:cutcondition}, replace each \(m_i\) by either of
+two independently specified sequences \(m_i^{(0)},m_i^{(1)}\)
+satisfying \eqref{eq:mi}. For a nonempty set \(J\) of coordinates
+replace \(Z_i\) in \eqref{eq:tail} by \(Z_i^{(1)}-Z_i^{(0)}\)
+for \(i\in J\), keeping either choice fixed elsewhere. The resulting
+sum is \(O_A(2^{|J|}X^{-A})\).
+\end{corollary}
+\begin{proof}
+Multilinearity gives an alternating sum of \(2^{|J|}\) tails.
+The common term \(\calS_b(X;\phi_h)\) in Theorem~\ref{thm:cut}
+cancels, leaving just the error terms.
+\end{proof}
+
+For instance, with \(k=2\), a change on an arbitrary subset of
+the first short sequence can be paired with the entire unchanged
+second factor. This assertion permits the subset to depend on \(X\).
+It gives no smallness for an arbitrary part of the second factor
+chosen after the long variables have been summed.
+
+\section{Necessity for independently varying sharp cutoffs}\label{sec:necessary}
+
+We now restrict all short sequences to actual M\"obius truncations.
+For a real \(y\ge1\) put
+\[
+ m_y(n)=\mu(n)\one_{n\le y},\qquad
+ Z_y(n)=\sum_{\substack{d\mid n\\d>y}}\mu(d).
+\]
+These agree with \eqref{eq:mi} by M\"obius inversion. In particular
+\(Z_y(n)=0\) for \(n\le y\). For a vector
+\(\boldsymbol y=(y_1,\ldots,y_k)\) abbreviate the corresponding
+remainder in \eqref{eq:tail} by \(\calR_b(X;\phi;\boldsymbol y)\).
+The following result tests the uniformity in the sharp cutoffs.
+No lower bound on the size of a M\"obius partial sum is needed.
+
+\begin{theorem}[The threshold for rectangular truncation]\label{thm:rectangle}
+Fix \(k\ge2\), a nonzero \(Q\)-periodic function \(b\) with
+\(|b|\le1\), and a sequence satisfying \eqref{eq:reg}.
+For any \(\delta>0\), the following assertions are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item \(\sum_{n\ge1}1/a_n<\infty\).
+ \item Some nonzero \(\phi\in C_c^\infty(0,\infty)\), supported in
+ \([\e^{-\delta},\e^\delta]\), has the following property for every
+ \(A>0\). There is \(C_A>0\) such that, uniformly in the box
+ \[
+ 1\le y_i\le X^{1/k}/(C_AQ a_{\lceil\log X\rceil})
+ \qquad(1\le i\le k),
+ \]
+ one has \(\calS_b(X;\phi)-\calR_b(X;\phi;\boldsymbol y)
+ =O_A(X^{-A})\) for all sufficiently large real \(X\).
+ \item For some nonzero fixed \(\phi\in C_c^\infty(0,\infty)\),
+ some \(A,C>0\) and all sufficiently large real \(X\), the same
+ error estimate with exponent \(A\) holds at every corner
+ \(\boldsymbol y\in\{d-1,d\}^k\) whenever \(d\ge2\) is squarefree,
+ \(d\equiv1\pmod Q\) and
+ \begin{equation}\label{eq:cornerbox}
+ d\le X^{1/k}/(CQ a_{\lceil\log X\rceil}).
+ \end{equation}
+\end{enumerate}
+All implied constants in \textup{(c)} are independent of \(d,X\)
+and the corner.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:cut} proves (a) implies (b), and the second
+assertion implies the third by restriction. Suppose (c) holds.
+Write \(\delta_d\) for the arithmetic function supported at \(d\)
+with value one there. The one-coordinate difference is
+\[
+ Z_d-Z_{d-1}=-\mu(d)\delta_d*\one .
+\]
+The alternating sum of the \(2^k\) tails, with coefficient
+\((-1)^{\#\{i:y_i=d-1\}}\), therefore has convolution factor
+\begin{equation}\label{eq:diff}
+ (-\mu(d))^k\delta_{d^k}*\one^{*k}*\Lambda
+ =(-\mu(d))^k\delta_{d^k}*\one^{*(k-1)}*L_0 .
+\end{equation}
+By symmetry the coefficient of \(n\) in \(\one^{*(k-1)}*L_0\)
+equals \(d_k(n)\log n/k\). Since \(d\equiv1\pmod Q\),
+\(b(d^k n)=b(n)\). Set \(B(\bfn)=b(\prodv(\bfn))\) in degree \(k\).
+Thus the alternating sum is exactly
+\[
+ (-\mu(d))^k\calT_B(X/d^k;\phi).
+\]
+The common prime term cancels, and squarefreeness makes the
+prefactor have modulus one. Hence
+\begin{equation}\label{eq:cornerbound}
+ |\calT_B(X/d^k;\phi)|\ll 2^kX^{-A}.
+\end{equation}
+
+We explain how to obtain this estimate at \emph{every} sufficiently
+large argument \(V\) with a useful \(X\). For any large real \(T\)
+there is a squarefree \(d\equiv1\pmod Q\) in \([T,2T]\).
+Of the \(T/Q+O(1)\) candidates, those divisible by a prime square
+are at most
+\[
+ \sum_{\substack{p\le\sqrt{2T}\\ p\nmid Q}}
+ \left(\frac{T}{Qp^2}+1\right)
+ \le \frac{T}{Q}\sum_{n\ge2}n^{-2}+O(\sqrt T).
+\]
+This leaves a positive number for fixed \(Q\). Now take
+\[
+ t=V^{1/k},\qquad N=\nu(t/(CQ)),\qquad T=\exp(N/(2k)).
+\]
+Choose \(d\) as above and set \(X=d^kV\). Since \(N\) grows
+at least as a positive power of \(t\), we have for large \(V\)
+\[
+ N/2\le\log X\le N/2+k\log 2+\log V\le N-1 .
+\]
+Consequently \(CQ a_{\lceil\log X\rceil}\le t\), exactly
+\eqref{eq:cornerbox}. It follows from \eqref{eq:cornerbound} and
+Lemma~\ref{lem:seq} that
+\(\calT_B(V;\phi)\ll\exp(-c\nu(V^{1/k}))\).
+The polar term must vanish, since \eqref{eq:shift} with \(m=1\)
+already gives \(E_B(V;\phi)=O(V^{-1})\), while a nonzero \(V\)
+times a polynomial in \(\log V\) cannot tend to zero.
+Finally \(b_B(n)=d_k(n)b(n)\) is not identically zero.
+Corollary~\ref{cor:exist} gives (a).
+\end{proof}
+
+\begin{remark}[Quantifiers in the converse]\label{rem:quant}
+The index \(d\) was selected after \(V\), while the weight was fixed before
+this selection. In degree two the full difference in \eqref{eq:diff}
+uses the corners \((d,d)\), \((d-1,d)\), \((d,d-1)\) and
+\((d-1,d-1)\). Even symmetry in the two arguments does not supply
+the mixed value from the two diagonal values. Theorem~\ref{thm:rectangle}
+therefore gives no impossibility assertion for one synchronized
+cutoff \(y_1=\cdots=y_k=Y(X)\). It also does not address a bound of
+positive order \(X^\beta\) in place of the inverse power in (c).
+\end{remark}
+
+\subsection{Examples of uniform ranges}
+The following table records the denominator \(D_X\) in
+\(Y=X^{1/k}/(C_A Q D_X)\) for \(X\) sufficiently large.
+Factors comparable to fixed positive constants are suppressed.
+The entries describe the property in Theorem~\ref{thm:rectangle}(b).
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\(a_n\) & \(D_X\) & Fixed weight exists\\
+\midrule
+\(n^2\) & \((\log X)^2\) & yes\\
+\(n(\log(\e n))^{1+\eps}\), \(\eps>0\)
+ & \(\log X(\log\log X)^{1+\eps}\) & yes\\
+\(n\log(\e n)\) & \(\log X\log\log X\) & no\\
+\(n\) & \(\log X\) & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+The gap between the middle rows can be refined by iterating
+logarithms. For example
+\(a_n=n\log(\e n)(\log\log(\e^\e n))^{1+\eps}\)
+satisfies \eqref{eq:reg} and \eqref{eq:sum} for \(\eps>0\).
+At each step the criterion concerns an entire sequence of scales,
+rather than a comparison of finitely many cutoffs.
+
+\section{A family of weights at the logarithmic cutoff}\label{sec:moving}
+
+A finite number of regularizing convolutions suffices when the
+weight may vary with \(X\). We keep both the support and an explicit
+nonzero limit. This rules out the trivial expedient of multiplying
+the weight by a scalar tending to zero.
+
+\begin{theorem}\label{thm:moving}
+Fix \(k\ge2\), \(h=k+1\) and \(\delta>0\). There are real weights
+\(\Phi_N\) for \(N\in\N\), all supported in
+\([\e^{-\delta},\e^\delta]\), satisfying the Mellin zero and
+positivity conditions in Corollary~\ref{cor:exist} and
+\(\widehat{\Phi_N}(0)=1\). In logarithmic coordinates they
+converge to a nonzero smooth weight in every fixed \(C^r\) norm.
+With \(N=\lceil\log X\rceil\), for every \(A>0\) there exists
+\(C_A\) such that
+\begin{equation}\label{eq:moving}
+ \calS_b(X;\Phi_N)=\calR_b(X;\Phi_N;\boldsymbol m)+O_A(X^{-A})
+ \qquad
+ \left(1\le Y\le\frac{X^{1/k}}{C_A Q\lceil\log X\rceil}\right)
+\end{equation}
+for all choices in \eqref{eq:mi} and all periodic \(b\) as in
+Theorem~\ref{thm:cut}. The family is independent of \(A,Q,b\).
+\end{theorem}
+\begin{proof}
+Take a fixed \(W_0\) as in Proposition~\ref{prop:weight} with
+\(a_n=n^2\) and support radius \(\delta/2\). Write
+\(g_0=(1+\partial_x)^h W_0\) and define
+\[
+ g_N=g_0*_{\R} U_{\delta/(2N)}^{*_{\R}N},\qquad
+ \Phi_N(u)=g_N(\log u),
+\]
+where \(*_{\R}\) denotes additive convolution. The support assertion
+follows by addition of radii. With \(\Phi_0(u)=g_0(\log u)\),
+\[
+ \widehat{\Phi_N}(s)=\widehat{\Phi_0}(s)
+ \left(\frac{\sinh(\delta s/(2N))}{\delta s/(2N)}\right)^N .
+\]
+This gives all claimed transform properties. The sum of the \(N\)
+uniform variables is centered with variance \(\delta^2/(12N)\).
+Taylor's formula applied to \(g_0^{(r)}\) thus shows that
+\begin{equation}\label{eq:Crlimit}
+ \norm{g_N^{(r)}-g_0^{(r)}}_\infty
+ \le \frac{\delta^2}{24N}\norm{g_0^{(r+2)}}_\infty .
+\end{equation}
+
+For \(0\le r\le N\), differentiating distinct box factors gives
+\begin{equation}\label{eq:boxder}
+ \norm{g_N^{(r)}}_\infty\le\norm{g_0}_\infty(2N/\delta)^r .
+\end{equation}
+In the term of degree \(j\) in \eqref{eq:sumcof}, take
+\(m=\lfloor N/(2j)\rfloor\). For all sufficiently large \(N\),
+\(jm\ge N/3\) and \(jm+j+4\le N\). Put
+\(R=(X/d)^{1/j}/Q\), so \(R\ge C_A N\).
+By \eqref{eq:finite} and \eqref{eq:boxder}, since the polar terms
+vanish, the contribution of one outer tuple is at most
+\[
+ C Q^j(1+\log Q)N^{j+4}
+ \left(\frac{C' N}{R}\right)^{jm}.
+\]
+The constants \(C,C'\) can be chosen for all \(j\le k\).
+Choose \(C_A\ge C'\exp(3(A+4))\). The last power is at most
+\(\exp(-(A+4)N)\). The cost of the tuple count times \(Q^j\)
+is at most \((QY)^j\le X\). The residual powers of \(N\)
+and \(1+\log Q\) are absorbed for large \(X\). Summing the finitely
+many subsets proves \eqref{eq:moving}.
+\end{proof}
+
+\begin{remark}
+The convergence in \eqref{eq:Crlimit} is at fixed derivative order.
+It does not transfer the estimate in \eqref{eq:moving} to \(\Phi_0\).
+For example, bounding the difference in the prime sums by the
+sup norm and \(\Lambda(n)\le\log n\) costs \(O(X\log X/N)\).
+The proof of \eqref{eq:moving} uses derivatives of order comparable
+to \(N\), precisely where \eqref{eq:Crlimit} offers no such transfer.
+\end{remark}
+
+\section{Two restrictions on the long variables}\label{sec:bands}
+
+We specialize to \(k=2\) and a common sharp cutoff \(Y\).
+The expansion of the last convolution in \eqref{eq:HB} is
+\begin{equation}\label{eq:original}
+ \calR_b(X;\phi;(Y,Y))=\sum_{m,n,l\ge1}
+ Z_Y(m)Z_Y(n)\Lambda(l)b(mnl)\phi(mnl/X).
+\end{equation}
+For \(H\ge1\), \(G\ge2\), write \(\calR_b^*(X;\phi;Y,H,G)\)
+for the same sum restricted by \(|m-n|>H\) and \(\gcd(m,n)<G\).
+These restrictions couple the variables. They must be imposed
+after applying the unrestricted convolution identity.
+
+\begin{proposition}\label{prop:band}
+Suppose \(|b|\le1\), \(\supp\phi\subset[\e^{-\delta},\e^\delta]\),
+\(\norm\phi_\infty\le C_\phi\) and \(1\le H\le Y/2\). For \(X\ge2\)
+and \(G\ge2\), the total absolute contribution deleted from
+\eqref{eq:original} is
+\begin{equation}\label{eq:band}
+ \ll_{\delta,C_\phi} X\left(\frac{H}{Y}(\log(2X))^4+
+                    \frac{(\log(2X))^8}{G}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write \(\tau=d_2\) and \(L=\log(2X)\).
+The elementary inequality \(\tau(n)^2\le d_4(n)\) follows by
+checking \((a+1)^2\le\binom{a+3}{3}\) at prime powers.
+Summing over three of the four factors and using the harmonic
+sum yields
+\[
+ \sum_{n\le T}\tau(n)^2\ll T\log^3(2T),\qquad
+ \sum_{n\ge T}\frac{\tau(n)^2}{n^2}\ll T^{-1}\log^3(2T)
+ \quad(T\ge1).
+\]
+The second estimate follows by dyadic summation.
+
+We have \(|Z_Y(n)|\le\tau(n)\) and the two long variables exceed
+\(Y\). For \(|m-n|\le H\) they are comparable. Sum over \(l\)
+using \(\sum_{l\le z}\Lambda(l)\le z\log(2z)\) for \(z\ge1\).
+Use \(2\tau(m)\tau(n)\le\tau(m)^2+\tau(n)^2\) and symmetry.
+There are at most \(2H+1\) choices of \(n\) for each \(m\), including
+the diagonal. The result is
+\[
+ \ll XL H\sum_{Y<m\le \e^\delta X}\frac{\tau(m)^2}{m^2}
+ \ll X L^4 H/Y .
+\]
+An empty range contributes zero.
+
+For the other restriction write \(m=hu,\ n=hv\) with \(h\ge G\).
+Counting every such representation is an upper bound. Since
+\(\tau(hu)\le\tau(h)\tau(u)\) and
+\(\sum_{u\le z}\tau(u)/u\ll\log^2(2z)\), the sum of
+\(\tau(u)\tau(v)\Lambda(l)\) over \(uvl\le z\) is
+\(O(z\log^5(2z))\) for \(z\ge1\). Hence the second cost is at most
+\[
+ \ll X L^5\sum_{G\le h\le(\e^\delta X)^{1/2}}
+                 \frac{\tau(h)^2}{h^2}
+ \ll X L^8/G .
+\]
+Taking the sum of the two costs proves the assertion even when
+the exceptional sets overlap.
+\end{proof}
+
+\begin{corollary}[A localized identity]\label{cor:localized}
+Fix a periodic \(b\) with \(|b|\le1\) and the degree-two weight
+from the end of Section~\ref{sec:weights}. Put \(L=\log X\).
+For fixed \(1/2<\beta<1\), take
+\begin{equation}\label{eq:params}
+ Y=\frac{\sqrt X}{B_0 L^2},\qquad
+ H=\frac{X^{\beta-1/2}}{L^{10}},\qquad
+ G=X^{1-\beta}L^{12},
+\end{equation}
+where \(B_0\) is a sufficiently large constant depending on the
+period and weight. Then
+\begin{equation}\label{eq:localized}
+ \calS_b(X;\phi_3)=\calR_b^*(X;\phi_3;Y,H,G)+
+ O_{b,\beta,B_0}(X^\beta L^{-4}).
+\end{equation}
+Here \(\phi_3\) means \eqref{eq:kernel} with \(h=3\) and \(b_n=1/(8n^2)\).
+Only \(Y<m,n\le 2 B_0\sqrt X L^2\) and \(l\le 2 B_0^2 L^4\)
+can contribute.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:cut} with \(a_n=n^2\) and \(A=1\).
+For large \(X\) we have \(1\le H\le Y/2\). In \eqref{eq:band},
+\(XL^4 H/Y=B_0 X^\beta L^{-4}\) and
+\(XL^8/G=X^\beta L^{-4}\). The support follows from
+\(mnl\le\e^{1/4}X<2X\).
+\end{proof}
+
+\subsection{A residue class application}
+Let \(q=18480\), let \(d\) be a fixed prime congruent to
+\(9239\bmod q\), and let \(\chi_d\) be the Legendre symbol
+modulo \(d\). Define
+\[
+ b(n)=\tfrac12\one_{n\equiv1\bmod q}\one_{d\nmid n}
+       (1-\chi_d(n)),\qquad b_{13}(n)=b(n)\one_{13\mid n}.
+\]
+The latter has period \(13qd\). If \(13\mid n\) and
+\(\Lambda(n)\ne0\), then \(n=13^r\). For odd \(r\) one has
+\(13^r\equiv-1\bmod 7\), while \(7\mid q\).
+For even \(r\) the number is a square prime to \(d\), and
+\(\chi_d(n)=1\). Thus \(b_{13}(n)\Lambda(n)=0\) for every \(n\).
+Take \(B_0\) in \eqref{eq:params} large enough for both periods.
+For \(\beta=25/36\), \eqref{eq:localized} proves the signed estimate
+\begin{equation}\label{eq:13}
+ \left|\sum_{\substack{|m-n|>H,\ \gcd(m,n)<G\\13\mid mnl}}
+ Z_Y(m)Z_Y(n)\Lambda(l)b(mnl)\phi_3(mnl/X)\right|
+ \ll_{d,B_0} X^{25/36}(\log X)^{-4}.
+\end{equation}
+The sum includes all positive \(m,n,l\) satisfying the conditions.
+It includes the cases where \(13\) divides a long variable, as well
+as those where \(l\) is a power of \(13\).
+
+The exponent in \eqref{eq:13} was selected through the two deletion
+parameters. It does not give a saving for the unrestricted prime sum.
+Removing \(13\mid mnl\) leaves \(\calS_b(X;\phi_3)\) in
+\eqref{eq:localized}. In particular the argument does not prove a
+lower bound of order \(-X^{25/36}\) for the unrestricted signed
+remainder. The nonvanishing statement in \eqref{eq:nonzero}
+concerns the test function only.
+
+\section{Repeated crossings of the divisor partial sums}\label{sec:level}
+
+We finish the two-variable application by using the decay theorem
+on the cofactor sum itself. The following estimate identifies a
+portion of the remaining convolution on which taking absolute
+values \emph{after} a particular grouping is affordable. This
+portion is defined by the actual M\"obius coefficients. Its size
+as a fraction of the full sum is not estimated.
+
+Keep the weight \(\phi_3\) and parameters of
+Corollary~\ref{cor:localized}. Let the period be fixed. Partition
+\((Y,2X/Y]\) into intervals \(I=(U,2U]\cap(Y,2X/Y]\) with
+\(U=2^iY,\ i\ge0\). In each interval and residue \(a\bmod Q\)
+start a new partial sum
+\[
+ P_{I,a}(u)=\sum_{\substack{h\in I,\ h\le u\\h\equiv a\bmod Q}}\mu(h).
+\]
+Place each squarefree \(h\in I\) of that residue in the class
+\(E_{I,a,p}\) with
+\[
+ p=\min(P_{I,a}(h-1),P_{I,a}(h)).
+\]
+Write \(N_{I,a,p}=|E_{I,a,p}|\). Thus a class records the steps
+across the interval between integers \(p\) and \(p+1\), in either
+direction. For a second interval \(J\), residue \(c\) and height
+\(r\), abbreviate the two classes by \(E,E'\), of sizes \(N,N'\).
+Let \(S(E,E')\) be the part of \eqref{eq:original} obtained by
+expanding \(Z_Y(m),Z_Y(n)\) and retaining the respective divisors
+\(h\in E,\ v\in E'\). Let \(S^*(E,E')\) use the two restrictions
+in Proposition~\ref{prop:band}. This groups individual divisor
+terms, so a pair \((m,n)\) can contribute to several groups.
+
+\begin{proposition}\label{prop:cross}
+For all sufficiently large \(X\) one has
+\begin{align}
+ \sum_{E,E'} NN'|S(E,E')|&\ll_{b,B_0} X\log\log X,\label{eq:cross}\\
+ \sum_{NN'\ge X^{1-\beta}\log\log X}|S^*(E,E')|
+ &\ll_{b,\beta,B_0} X^\beta .\label{eq:crossstar}
+\end{align}
+The sums are over ordered pairs of nonempty classes.
+\end{proposition}
+\begin{proof}
+For fixed residues, the cofactor weight at \(s=\log h,\ t=\log v\)
+is
+\begin{align*}
+ T_{a,c}(s,t)
+ &=\sum_{i,u,l\ge1}\Lambda(l)b(aciul)
+          \phi_3(\e^{s+t}iul/X)\\
+ &=\sum_{i,w\ge1}(\log w)b(aciw)\phi_3(\e^{s+t}iw/X).
+\end{align*}
+The second equality uses \(\sum_{l\mid w}\Lambda(l)=\log w\).
+As in \eqref{eq:sumcof} this is a degree-two sum at
+\(V=X\e^{-s-t}\). The functions \(T_{a,c}\),
+\(\partial_sT_{a,c}\), \(\partial_tT_{a,c}\) and
+\(\partial_s\partial_tT_{a,c}\) are uniformly bounded for fixed
+\(Q\). Indeed the latter three use one or two logarithmic derivatives
+of the weight. Such derivatives preserve the derivative class by
+Lemma~\ref{lem:seq} and multiply its transform by \(-z\) or
+\(z^2\) at the Mellin variable \(z\), preserving the triple zero.
+Apply \eqref{eq:uniform} for \(V\ge Q^2\) and use the bounded
+number of possible products for \(V<Q^2\).
+
+At a step in a fixed interval, with \(P=P_{I,a}\), we have
+\[
+ \mu(h)\one_{h\in E_{I,a,p}}=
+ \one_{P(h)>p}-\one_{P(h-1)>p}.
+\]
+This follows from \(P(h)-P(h-1)\in\{-1,0,1\}\).
+Every partial sum on the left therefore has modulus at most
+one. On the rectangle \(\log I\times\log J\) write \(s_1,t_1\)
+for its upper endpoints. Two applications of partial summation
+give, with \(T=T_{a,c}\),
+\begin{align*}
+ |S(E,E')|&\le |T(s_1,t_1)|
+ +\int_{\log I}|T_s(s,t_1)|\dd s
+ +\int_{\log J}|T_t(s_1,t)|\dd t\\
+ &\quad+\iint_{\log I\times\log J}|T_{st}(s,t)|\dd s\dd t
+ \ll_b 1.
+\end{align*}
+Each interval has logarithmic length at most \(\log2\).
+Summing \(NN'\) over the heights and residues in \(I,J\)
+costs \(O(UU')\), where \(U'\) is the left endpoint of \(J\).
+The support requires \(UU'\le2X\). For each \(U\) the sum
+of the admissible \(U'\) is \(O(X/U)\). The number of \(U\)'s
+is \(O(\log\log X)\) because \(2X/Y^2=2 B_0^2(\log X)^4\).
+This proves \eqref{eq:cross}.
+
+Divide \eqref{eq:cross} by the threshold in \eqref{eq:crossstar}
+on the indicated classes. Restore the restrictions only after
+this division. Every deleted divisor term belongs to at most
+one ordered pair of classes and the number of divisor terms for
+\(m,n\) is at most \(\tau(m)\tau(n)\).
+The absolute estimate in the proof of Proposition~\ref{prop:band}
+therefore bounds the total restoration error by
+\(O_{b,\beta,B_0}(X^\beta(\log X)^{-4})\).
+\end{proof}
+
+There is an explicit reason why the weight \(NN'\) in
+\eqref{eq:cross} cannot simply be discarded while retaining the
+saving in \eqref{eq:crossstar}. If a partial sum ends at \(p_0\),
+its net sign across height \(p\) is
+\[
+ \one_{p_0>p}-\one_{0>p}.
+\]
+All its nonzero values have the same sign. In two intervals the
+upper-corner term after summing the heights is exactly
+\(p_0p'_0 T_{a,c}(s_1,t_1)\). The other three terms in partial
+summation still matter. The calculation identifies the scope of
+the crossing estimate without determining the sign of the complete
+sum.
+
+\section{Verification and limitations}\label{sec:checks}
+
+Two accompanying programs check finite identities used in the
+argument. The exact checks treat \(\log n\) as the formal vector
+\((v_p(n))_p\) with basis entries \(\log p\). This representation
+allows comparison of the arithmetic coefficients before choosing
+a floating-point weight. No decision about a zero of a special
+function enters these checks.
+
+For \eqref{eq:HB}, the program \texttt{replay.py} compares each
+coefficient through \(4096\) in degrees \(2,3,4\) for two families
+of short sequences. In the sharp family the long coefficients are
+constructed by summing large divisors directly. For
+\eqref{eq:diff}, it computes every corner and compares the alternating
+sum with the predicted coefficient at each \(n\). The nonzero counts
+are given below.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\((d,Q)\) & \(k=2\) & \(k=3\) & \(k=4\)\\
+\midrule
+\((3,2)\) &454&150&49\\
+\((6,5)\) &112&17&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts equal \(\lfloor4096/d^k\rfloor-1\), since the
+coefficient at the first multiple has logarithm zero. The opposite
+values of \(\mu(3)\) and \(\mu(6)\) distinguish the sign at odd
+degree. The program also checks Example~\ref{ex:parity}, polynomial
+versions of the vanishing moments, the step identity used in
+Proposition~\ref{prop:cross}, and the first thousand powers of \(13\) with \(d=9239\) in
+the congruence argument for \eqref{eq:13}.
+
+A separate comparison tests the grouping in
+Proposition~\ref{prop:cross} with \(Y=3,\ H=1,\ G=4\) and
+\(b(n)=\one_{n\text{ odd}}\). One evaluation forms the short
+divisor complements in \eqref{eq:mi} and sums over \(m,n,l\).
+The other constructs the crossing classes from the large divisors.
+It uses the collapsed logarithm for the unrestricted sum and keeps
+both cofactors for the restricted sum. The two evaluations agree
+coefficient by coefficient through \(4096\), with \(527\) nonzero
+sites before deletion and \(493\) afterwards. These small parameters
+test the algebra of grouping independently of the asymptotic choices
+in \eqref{eq:params}.
+
+The optional program \texttt{reflection.py} checks
+\eqref{eq:reflection} and its derivative for three arrays at each of
+\(s=-3\pm5.25i\). It evaluates the source via \eqref{eq:hurwitz}
+and the reflected expression by splitting each additive series into
+residue classes at \(1-s\). The two evaluations use the same
+special-function library. They are useful checks on normalization,
+signs and differentiation. They give no independent error bounds for the
+special functions. The comparison uses \(80\) decimal digits and
+a tolerance of \(10^{-52}\max(1,|u|,|v|)\) for values \(u,v\).
+
+The proofs of decay and necessity concern arbitrarily high derivatives
+and all sufficiently large scales. Neither numerical agreement nor
+the finite coefficient identities can verify those quantifiers.
+The distinction between independent and equal cutoffs in
+Remark~\ref{rem:quant} remains essential.
+
+\begin{thebibliography}{9}
+
+\bibitem{HB}
+D.~R. Heath-Brown,
+\emph{Prime numbers in short intervals and a generalized Vaughan identity},
+Canad. J. Math. \textbf{34} (1982), no.~6, 1365--1377.
+\href{https://doi.org/10.4153/CJM-1982-095-9}{doi:10.4153/CJM-1982-095-9}.
+
+\bibitem{Ingham}
+A.~E. Ingham,
+\emph{A note on Fourier transforms},
+J. London Math. Soc. \textbf{s1-9} (1934), no.~1, 29--32.
+\href{https://doi.org/10.1112/jlms/s1-9.1.29}{doi:10.1112/jlms/s1-9.1.29}.
+
+\bibitem{MS}
+S.~D. Miller and W.~Schmid,
+\emph{Summation formulas, from Poisson and Voronoi to the present},
+preprint (2003).
+\href{https://arxiv.org/abs/math/0304187}{arXiv:math/0304187}.
+
+\bibitem{DLMF}
+F.~W.~J. Olver et al., eds.,
+\emph{NIST Digital Library of Mathematical Functions},
+National Institute of Standards and Technology.
+\href{https://dlmf.nist.gov/5.11}{Sec.~5.11} and
+\href{https://dlmf.nist.gov/25.11}{Sec.~25.11},
+in particular \href{https://dlmf.nist.gov/25.11.E9}{Eq.~25.11.9}.
+
+\bibitem{Rainer}
+A.~Rainer,
+\emph{Ultradifferentiable extension theorems: a survey},
+Expo. Math. \textbf{40} (2022), no.~3, 679--757.
+\href{https://doi.org/10.1016/j.exmath.2021.12.001}{doi:10.1016/j.exmath.2021.12.001}.
+\end{thebibliography}
+\end{document}

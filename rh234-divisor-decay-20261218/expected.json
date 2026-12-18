@@ -1,0 +1,23 @@
+{
+  "convolution_equalities": 24576,
+  "corner_equalities": 24576,
+  "dual_coefficients": 256,
+  "limit": 4096,
+  "localized": {
+    "equalities": 8192,
+    "restricted_sites": 493,
+    "unrestricted_sites": 527
+  },
+  "nonzero_corner_sites": {
+    "k2_d3": 454,
+    "k2_d6": 112,
+    "k3_d3": 150,
+    "k3_d6": 17,
+    "k4_d3": 49,
+    "k4_d6": 2
+  },
+  "polynomial_moment_cases": 4,
+  "powers_of_13": 1000,
+  "status": "PASS",
+  "unit_steps": 52488
+}
