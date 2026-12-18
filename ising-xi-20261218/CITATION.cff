@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using this reproduction package."
+title: "Zeros of weighted Ising chains and the Riemann xi function"
+authors:
+  - family-names: Choi
+    given-names: Jongmin
+    affiliation: "Independent Researcher, Seoul, Korea"
+    orcid: "https://orcid.org/0009-0008-7448-514X"
+version: "1.0.0"
+date-released: 2026-12-18
+license: CC-BY-NC-4.0
+url: "https://github.com/serabing-hash/theta-weighted-certificate/tree/main/ising-xi-20261218"
+preferred-citation:
+  type: unpublished
+  title: "Zeros of weighted Ising chains and the Riemann xi function"
+  authors:
+    - family-names: Choi
+      given-names: Jongmin
+      orcid: "https://orcid.org/0009-0008-7448-514X"
+  year: 2026
+  url: "https://github.com/serabing-hash/theta-weighted-certificate/tree/main/ising-xi-20261218"

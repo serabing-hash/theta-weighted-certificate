@@ -1,0 +1,27 @@
+{
+  "note": "Finite checks only. Not a proof certificate.",
+  "phase": [
+    75,
+    9000
+  ],
+  "weight_cases": 3,
+  "mobius_max": 3000,
+  "scales": {
+    "cut_exponent": "11/20",
+    "R_exponent_max": "136107/500",
+    "lower": "3/5",
+    "upper": "639/500",
+    "subset_sum_exponents": [
+      208,
+      209,
+      210
+    ],
+    "moment_exponents": [
+      51,
+      53,
+      75
+    ]
+  },
+  "disk_cases": 5152,
+  "enumerated_chains": 84
+}
