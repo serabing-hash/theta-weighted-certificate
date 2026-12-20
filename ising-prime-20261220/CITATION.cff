@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the accompanying research materials."
+title: "Weighted Ising chains near perfect correlation and the Riemann xi function"
+authors:
+  - family-names: Choi
+    given-names: Jongmin
+    affiliation: "Independent Researcher, Seoul, Korea"
+    orcid: "https://orcid.org/0009-0008-7448-514X"
+version: "1.0.0"
+date-released: 2026-12-20
+license: CC-BY-NC-4.0
+url: "https://github.com/serabing-hash/theta-weighted-certificate/tree/main/ising-prime-20261220"

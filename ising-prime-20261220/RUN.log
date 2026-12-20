@@ -1,0 +1,9 @@
+Exact base rows 243 and single-weight increments 972 PASS
+Laurent polynomial evaluation digest ff8439416359d33a29e31d2580ac2100aa38fa5301076179d50502edd7ebc920
+40 ratio, signed jumps, eigenbasis and curvature checks PASS
+C = 2.528645700943878366604   c_b/b = 0.09379322866985564596819
+50 signed pulse comparisons PASS, largest normalized remainder = 0.030595922122439
+real projection, baseline integral and unresolved pulse loss PASS
+exponent checks PASS
+GENERAL UNIFORM NONAPPROXIMATION HOLD
+EXTERNAL REVIEW PENDING
