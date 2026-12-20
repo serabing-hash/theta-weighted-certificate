@@ -127,3 +127,10 @@ The [public reproduction ZIP and checksum distribution](releases/2026-10-20-inve
 
 [Integrated 256-page working manuscript, self-contained TeX, verification scope, and portable exact-arithmetic artifacts](papers/2026-11-03-unified-theta-energy-v2/). The historical `-v2` folder URL is retained for existing links; its current manuscript is Version 3 (working integration). All 268 files of the preceding 244-page release are preserved unchanged in [the Version 2 archive](papers/2026-11-03-unified-theta-energy-v2/versions/v2-244-pages/), and existing reproducibility packets remain at their original paths. The global half inequality and the Riemann hypothesis remain unproved.
 
+## Weighted Ising chains near perfect correlation and the Riemann xi function
+
+Choi, J. (2026). *Weighted Ising chains near perfect correlation and the Riemann xi function* (Version 1.0.0) [Preprint]. Zenodo. [10.5281/zenodo.25436708](https://doi.org/10.5281/zenodo.25436708)
+
+[Publication record](https://zenodo.org/records/25436708) · [29-page PDF](ising-prime-20261220/Ising_Prime_Selection.pdf) · [Sources and finite checks](ising-prime-20261220/) · [Reproducibility archive](ising-prime-20261220/Ising_Prime_Selection_Reproducibility.zip) · [한국어 요약](ising-prime-20261220/SUMMARY_KO.md)
+
+The paper treats correlations tending to one. It proves obstructions under specified hypotheses and constructs a smooth density that meets one prime-weighted test. The general approximation problem and the Riemann hypothesis remain open. The [fixed-correlation preprint](ising-xi-20261218/) is a separate record.
