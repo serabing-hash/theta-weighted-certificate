@@ -2,6 +2,8 @@
 
 Jongmin Choi · 23 December 2026 · v1.0.0 · Preprint without independent peer review
 
+[Zenodo DOI 10.5281/zenodo.25539627](https://doi.org/10.5281/zenodo.25539627) · [Exact archived commit](https://github.com/serabing-hash/theta-weighted-certificate/commit/00700629782a160e422783727ac6c24e99a36e5c)
+
 [Article](green.pdf) · [TeX](green.tex) · [Bibliography](references.bib) · [Prior results and scope](PRIOR_ART.md) · [License](LICENSE.md)
 
 Theorem 1 bounds a prime-weighted average for each fixed observation cut. Equation (2) takes the supremum after averaging. Equation (3) permits arbitrary finite added measures with bounded total mass per group. Theorem 2 excludes the normalized xi function only for limits satisfying its grid, total mass and time-slope hypotheses. There is no assertion of unrestricted nonapproximation or a proof of the Riemann hypothesis.
