@@ -1,0 +1,172 @@
+{
+  "local": {
+    "tree": {
+      "sizes": [
+        2,
+        129
+      ],
+      "contiguous_lists": 366144,
+      "equal_size_splits": 8256,
+      "one_sided_tests": 84967
+    },
+    "cover": {
+      "windows": 19,
+      "endpoint_and_fubini": true
+    },
+    "harmonic": {
+      "diagonal_comparisons": 68,
+      "tolerance": 1e-10,
+      "poisson_checks": 612
+    },
+    "powers": {
+      "log_powers": [
+        3,
+        4,
+        5
+      ],
+      "degree_loss_before_log": -9,
+      "prime_power": "-19/2"
+    }
+  },
+  "transfer": {
+    "ports": {
+      "cells": [
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "determinant_error": "below 1e-10",
+      "inverse_frobenius_error": "below 1e-9",
+      "flux": true
+    },
+    "trace": {
+      "cases": 12,
+      "derivative_vs_circle": "below 1e-6",
+      "nuclear_inequality": true
+    },
+    "repeated": [
+      {
+        "cells": 32,
+        "same_phase_runs": 4,
+        "jensen_error": "below 2e-6",
+        "first_hit_counts": {
+          "0": 7368,
+          "4": 5424,
+          "8": 1206,
+          "16": 1982,
+          "32": 404
+        }
+      },
+      {
+        "cells": 64,
+        "same_phase_runs": 8,
+        "jensen_error": "below 2e-6",
+        "first_hit_counts": {
+          "0": 9980,
+          "8": 728,
+          "16": 4706,
+          "32": 264,
+          "64": 706
+        }
+      },
+      {
+        "cells": 128,
+        "same_phase_runs": 16,
+        "jensen_error": "below 2e-6",
+        "first_hit_counts": {
+          "0": 12298,
+          "16": 1576,
+          "32": 1906,
+          "64": 272,
+          "128": 332
+        }
+      },
+      {
+        "cells": 256,
+        "same_phase_runs": 32,
+        "jensen_error": "below 2e-6",
+        "first_hit_counts": {
+          "0": 13564,
+          "32": 2378,
+          "64": 56,
+          "128": 344,
+          "256": 42
+        }
+      }
+    ],
+    "empirical": [
+      [
+        1,
+        0.14854803
+      ],
+      [
+        2,
+        0.15182208
+      ],
+      [
+        4,
+        0.15440292
+      ],
+      [
+        8,
+        0.1559711
+      ],
+      [
+        16,
+        0.15683343
+      ]
+    ],
+    "exponents": [
+      [
+        "9/25",
+        "9/20",
+        "12/25",
+        "3/100"
+      ]
+    ],
+    "mirrors": [
+      {
+        "j": 2,
+        "per_boundary": "0.693146556785316",
+        "total": "0.693146556785316"
+      },
+      {
+        "j": 3,
+        "per_boundary": "0.693147180209799",
+        "total": "1.3862943604196"
+      },
+      {
+        "j": 4,
+        "per_boundary": "0.693147180558105",
+        "total": "2.07944154167432"
+      },
+      {
+        "j": 6,
+        "per_boundary": "0.693147180559944",
+        "total": "3.46573590279972"
+      },
+      {
+        "j": 8,
+        "per_boundary": "0.693147180559945",
+        "total": "4.85203026391962"
+      },
+      {
+        "j": 12,
+        "per_boundary": "0.693147180559945",
+        "total": "7.6246189861594"
+      },
+      {
+        "j": 16,
+        "per_boundary": "0.693147180559945",
+        "total": "10.3972077083992"
+      },
+      {
+        "j": 24,
+        "per_boundary": "0.693147180559945",
+        "total": "15.9423851528787"
+      }
+    ]
+  }
+}

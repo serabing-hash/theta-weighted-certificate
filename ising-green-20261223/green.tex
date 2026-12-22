@@ -1,0 +1,623 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=teal,pdfauthor={Jongmin Choi},pdftitle={A prime-weighted Green function bound for layered Ising chains}]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=5mm}
+\setlength{\emergencystretch}{1em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\fast}{O_*(1)}
+\newcommand{\Dlt}{\mathcal D}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Rea}{\operatorname{Re}}
+\title{\vspace{-2em}\bfseries A prime-weighted Green function bound for layered Ising chains}
+\author{Jongmin Choi\\[-1pt]\small Independent Researcher, Seoul, Korea\\
+\small\texttt{24ping@naver.com}\quad\small ORCID iD: \href{https://orcid.org/0009-0008-7448-514X}{0009-0008-7448-514X}}
+\date{\small 23 December 2026 \quad Preprint v1.0.0 \quad No independent peer review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a prime-weighted mean bound for the diagonal Green response at each fixed cut of a layered two-state transfer system. The estimate is uniform in the cut and permits arbitrarily many repetitions of a fixed phase. A family of repeated blocks shows why a uniform pointwise bound for the change of a two-line logarithmic statistic fails. We combine a stopping argument, positivity of the matrix real part and sampling of a finite flip measure to exclude the normalized Riemann xi function from a restricted class of Ising limits. The application requires a prescribed spatial grid, a bound on the total added mass per group and a low-rank condition on the time slopes. It does not settle unrestricted approximation or the Riemann hypothesis.
+\end{abstract}
+\section{The estimate and its hypotheses}
+Write $L=\log T$, $\ell=\log L$ and fix
+\[
+ Y=L^{0.96},\quad H=e^Y,\quad h=\eta=1/\ell,\quad s=L^{-0.30},
+ \quad n=\lceil L^{0.94}\rceil,\quad M=\sqrt{Y/\ell}.
+\]
+Put $\tau=t-T$ and $\av{f}=H^{-1}\int_T^{T+H} f(t)\dd t$. A bound $\fast$ is
+$O_b(L^{-b})$ for every fixed $b>0$. Let $B=\lfloor H^{1/100}\rfloor$.
+On primes in $[L^A,L^{A+1}]$ put $a(p)=\lambda M/\sqrt p$.
+Extend multiplicatively to squarefree products of these primes, including
+$a(1)=1$, and set all other values to zero. Our weight is
+\[
+ S(t)=\sum_{j\le B}a(j)j^{\ii t},\qquad W(t)=|S(t)|^2/\av{|S|^2}.
+\]
+Choose $A$ sufficiently large in terms of the fixed polynomial bounds below,
+then fix a sufficiently small $\lambda>0$. All limits are taken afterwards.
+
+\paragraph{One group.}
+Let $D=\diag(1,-1)$, $R(z)=\exp(zD)$ and let $K$ exchange the two coordinates.
+For $L\le N\le L^C$, $d=1/N$ and $\zeta=v+\ii\tau$, use the ordered cells
+\begin{equation}\label{cells}
+ P_j^0=R(a_j\zeta+\ii\phi_j)H_j,\quad
+ c_0d\le a_j\le C_0d,\quad H_j^*DH_j=D,\quad
+ \det H_j=1,\quad |(H_j)_{21}|\le C_0\sqrt d .
+\end{equation}
+Later factors act on the left. The matrices and real phases are fixed on the window. All constants $c_0,C_0,C,G_0$ are fixed and positive.
+The slopes satisfy $a_j=b_j\cdot\Omega$ with $b_j\in\mathbb Z^{m_0}$,
+$\|b_j\|_1\le L^C$ and $m_0=o(Y/\ell)$ uniformly. The entries of $\Omega$ may
+be arbitrary real numbers. Fixed rotations inside the free part of a cell are additive
+and have total angle $\phi_j$. We allow measurable cumulative phases.
+For a nonnegative measure $\gamma$ of mass $g\le G_0$, insert $K\dd\gamma$
+along the free lengths, in spatial order, with an atom of mass $c$ acting by $e^{cK}$.
+At ties fix the order. Equivalently use the ordered series in the interaction
+coordinates of the free rotations, with sorted product measure divided by $k!$
+at order $k$. Denote the first entry of the full product by $U_\gamma$ and put
+\[
+ D_\gamma(t)=h\sum_j a_j+
+ \log|U_\gamma(h+\ii\tau)|-\log|U_\gamma(2h+\ii\tau)|.
+\]
+
+\paragraph{The event and the observation.}
+Split the cells into consecutive intervals $I$ of length comparable to $s$.
+In each, bisect the cell count recursively, rounding either way, down to single cells.
+For each node $J$ let $r_J=\log\norm{P_J^0(\ii\tau)}$ in Euclidean operator norm.
+Set $r_I^*=\max_{J\text{ in the tree of }I}r_J$ and let
+$\chi_I=\min(1,\max(0,2r_I^*/\eta-1))$.
+For a fixed added measure $Z$, multiply up to cut $i$ (the right end of cell $i$)
+and apply to $e_1$ to obtain $A_i$. Write $B_i^t$ for the first row of the remaining
+product. Put $l=(A_i)_2/(A_i)_1$, $r=(B_i)_2/(B_i)_1$ and
+\[
+ q_i(v,\tau)=\Rea\frac{1-lr}{1+lr}=\frac{1-|lr|^2}{|1+lr|^2}.
+\]
+This is a diagonal trace of a matrix with nonnegative real part, as shown below.
+\begin{thm}[Fixed cuts and arbitrary added measures]\label{main}
+Under \eqref{cells} and the slope condition, let $Z$ be fixed independently of
+$t$, supported on $O(n+s^{-1})$ atoms with total mass at most $G_0$. Then
+\begin{equation}\label{mean}
+ \sup_{i\in I}\av{(W+1)\chi_I
+  \left(1+\int_h^{1/d}q_i(v,\tau)\frac{\mathrm dv}{v}\right)}
+ \ll s\ell^5+L^{-6}.
+\end{equation}
+For every added measure $\gamma$ as above, including continuous measures,
+\begin{equation}\label{mass}
+ |\av{(W-1)D_\gamma}|
+ \ll \ell^3 g^2/(ns^2)+\ell^6 s g+L^{-4}.
+\end{equation}
+The constants are uniform in the cuts, fixed phase patterns and locations.
+\end{thm}
+The supremum in \eqref{mean} is outside the average. We do not estimate an
+average after a time-dependent choice of the cut. The number of occurrences
+of a phase has no separate upper bound. The polynomial cell count and the
+condition on the slopes remain in force.
+
+\paragraph{Physical chains.}
+On a spatial interval with nonnegative locally finite flip measure $\kappa$ use
+\[
+ \dd P=(zD\dd x+K\dd\kappa)P,\quad P_{\rm initial}=\Id,\qquad
+ G_C(z)=\tfrac12 e^{-\kappa(C)}(1,1)P_C(z)(1,1)^t .
+\]
+This is the free transform of the integral of a symmetric sign that switches at
+Poisson events of intensity $\kappa$, taking parity at atoms. Indeed the normalized
+jump is the transition $e^{c(K-\Id)}$, with correlation $e^{-2c}$.
+More explicitly, for symmetric signs with transitions $(1+r_k ab)/2$
+from $a$ to $b$, $0<r_k<1$, and weights $w_k\ge0$, the generating
+function $\E\exp(z\sum_k w_k\sigma_k)$ has free lengths $w_k$ separated
+by flips of mass $-\tfrac12\log r_k$. Use the normalization
+$\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$.
+Consider any locally uniformly convergent exhaustion by independent products of
+finite free transforms, with limit $G(0)=1$. A designated half-line component
+persists with its length and measure fixed on each compact part.
+
+\begin{thm}[Restricted exclusion]\label{physical}
+On that half-line take background $w(v)\dd v$, with
+$w(v)\gg e^{2v}$ and $\sup_{[0,V]}w+\mathrm{TV}_{[0,V]}w
+ \ll(1+V)^C e^{2V}$. For every sufficiently large integer $j$ set
+\[
+ x=j^{5/4},\quad N=j^{20},\quad d=N^{-1},\quad
+ b=\sqrt d,\quad \epsilon=e^{-x^3}.
+\]
+In $[x-\epsilon,x+1-\epsilon]$ put basic mass $b$ of arbitrary profile
+within $\epsilon$ of each $x+id$, $0\le i<N$. Add any nonnegative measure
+in the gaps, of total mass $g_x\ll x^{-1/20}$ per group. Elsewhere use only
+the background. Count endpoints once.
+Along some sequence $L\to\infty$ assume $L/2$ stays at least $20L^{0.18}$
+from all centers. Choose a start between groups in $[L^{0.35},2L^{0.35}]$
+and end at $L/2-\ell^4$. On every included group assume uniformly
+\begin{equation}\label{slope}
+ \int_{x+id}^{x+(i+1)d}\frac{T\dd v}{\sqrt{T^2-w(v)^2}}
+     = \beta_i\cdot\Omega+H^{-1}\fast,\quad
+ \|\beta_i\|_1\le L^C,\quad\beta_i\in\mathbb Z^{m_0},\quad m_0=o(Y/\ell).
+\end{equation}
+The generator list may vary between groups. Then
+$G\ne F$, where $F(z)=\xi(1/2+z)/\xi(1/2)$.
+Consequently a sequence of weighted Ising transforms with such a locally
+uniform subsequential limit cannot converge uniformly to $F$ on $[0,1]$.
+\end{thm}
+For example, a background constant at $e^{2x}$ throughout each group
+(including the last full cell), and $e^{2v}$ between them, permits one
+slope per group. Admissible heights exist in this example since the excluded
+length in $[R,2R]$ is $O(R^{0.98})$. The hypothesis permits, for instance, the entire
+$x^{-1/20}$ in a single interior gap, a factor $N$ above an equal
+per-gap budget. No claim is made that a general array has the stated
+limiting geometry.
+
+\paragraph{Relation to earlier results.}
+Lee and Yang \cite[Theorem 3]{LY} locate zeros in a fugacity variable.
+Newman's cumulant inequalities \cite[Theorem 3]{N} and the weak closure
+theorem of Newman and Wu \cite[Theorem 7]{NW} constrain laws with the
+Lee--Yang property. Newman's classification \cite[Theorem 2]{N76} requires
+a family of Gaussian reweightings. The zero-free arc in \cite[Theorem 4.1]{D}
+and the gap labels in \cite[Theorem 1.1]{DEF} concern a common field.
+For related local estimates on Weyl functions see \cite[Theorem 1.1]{LPW}.
+Here the question is how much diagonal response lies on a transfer event
+under a prime resonator, and whether one may move a whole finite measure
+through such events. The resonance method itself is classical \cite{S}.
+
+\section{A pointwise obstruction}
+We first rule out a constant bound on $|D_{Z+}-D_Z|$ independent of the
+number of repeated blocks. The elementary amplification mechanism is familiar.
+We record its size for this particular two-line statistic.
+Take $L=j^{5/4}/0.31$, $N=j^{20}$, $b=j^{-10}$, $d=b^2$,
+$J=j$ blocks of $m=j^{19}$ cells and $H_i=e^{bK}$. At $\tau=0$ use
+zero phase except in the $J-1$ joining gaps, each with two rotations of
+$\pi/4$. Insert mass $c=x^{-1/20}/(J-1)$ between those rotations, with
+$x=j^{5/4}$. The reference uses $c=0$. At $u=h,2h$ put $a=ud$ and
+\[
+ S_u=R(a/2)e^{bK}R(a/2),\qquad C_c=R(\ii\pi/4)e^{cK}R(\ii\pi/4).
+\]
+Splitting the free gaps in half gives the first entry of
+$S_u^m(C_cS_u^m)^{J-1}$, since end diagonal conjugations cancel there.
+Write $\cosh\lambda_u=\cosh b\cosh a$ and take the positive unit leading
+eigenvector $p$ and orthogonal unit vector $q$. Then
+\[
+ e^{-m\lambda_u}S_u^m=pp^t+e^{-2m\lambda_u}qq^t,\quad
+ \chi_u=p_1^2-p_2^2=\frac{\cosh b\sinh a}{\sinh\lambda_u}\sim ub,\quad
+ |p^t C_c p|^2=\chi_u^2+\sinh^2 c .
+\]
+Indeed $p^t C_c p=\ii\chi_u\cosh c+2p_1p_2\sinh c$.
+The leading entry after scaling is $p_1^2(p^t C_c p)^{J-1}$.
+The remaining terms have total modulus at most
+$e^{(J-1)c}((1+e^{-2m\lambda_u})^J-1)$.
+Since $m\lambda_u\ge j^9$ and the main modulus is at least
+$\exp(-O(j\log j))$ even at $c=0$, the relative error tends to zero. Thus
+\begin{equation}\label{counter}
+ \frac{D_{Z+}(T)-D_Z(T)}{J-1}
+ =\frac12\log\frac{1+\sinh^2(c)/\chi_h^2}
+ {1+\sinh^2(c)/\chi_{2h}^2}+o(1)\longrightarrow\log 2.
+\end{equation}
+This example uses one time slope. It concerns a single time and does not
+contradict \eqref{mean}.
+
+\section{The surviving mean estimate}
+\subsection{Flux and the local stopping scale}
+On free pieces $\dd(y^*Dy)=2v\norm{y}^2\dd x$. Rotations and flips
+preserve this form. These facts also hold for the reversed transposed
+product, since transposes of the constant $D$-unitaries are $D$-unitary.
+For $0<v\le U_*=1/d$, each partial cell and its inverse have bounded norm
+by \eqref{cells} and the total mass bound. Consequently a complete cell $P$
+obeys
+\begin{equation}\label{flux}
+ P^*DP-D\ \ge c vd\,\Id.
+\end{equation}
+Indeed the integrand is bounded below by a constant times the squared
+input norm. Both ratios at a cut lie in the disk, and after a whole cell
+$1-|l|^2\gg vd$ on the left, with the corresponding bound on the right.
+The empty product has ratio zero. In particular $q_i$ is nonnegative harmonic
+in the right half-plane, and $|U|\ge e^{v\sum a_j}$ by the flux inequality
+along the first column.
+
+For a basic node $J$ of $N_J$ cells and length $a(J)$,
+$p_J=\log|U_J^0|-v a(J)$ is nonnegative harmonic and continuous up to $v=0$.
+At $v=U_*$ the incoming ratio has modulus $O(\sqrt d)$ at each cell:
+the fractional linear action of $H_j$ increases the modulus by at most
+$O(\sqrt d)$, followed by contraction by at most $e^{-2c_0}$. Hence each
+normalized first-coordinate logarithm is at most $O(d)$, by
+$|(H_j)_{11}|^2=1+|(H_j)_{21}|^2$. Thus $p_J(U_*,\tau)\ll N_Jd$.
+For a positive harmonic function the value at distance $b$ from a
+vertical line dominates the integral on that line with kernel
+$b/(\pi(b^2+t^2))$. This follows from the disk mean formula and Fatou's
+lemma. Applying it on intervals of radius $U_*$ covering $[-H,2H]$ gives
+$\int_{-H}^{2H}p_J(0,\tau)\dd\tau\ll H N_J d$.
+On the imaginary axis $|U_J^0|=\cosh r_J$ by the singular values of a
+determinant-one $D$-unitary. Summing the resulting level estimates over
+the $O(\ell)$ depths gives
+\begin{equation}\label{event}
+ E^+=\{r_I^*\ge\eta/4\},\qquad |E^+\cap[-H,2H]|\ll Hs\ell^3 .
+\end{equation}
+
+At $\chi_I(\tau_0)>0$ choose, in the \emph{whole} tree of $I$, a node
+with $r_J\ge\eta/2$ minimizing $k=N_J$, and put $a=kd$.
+We have $k\ge2$ since a single basic cell has log norm $O(\sqrt d)$.
+Every contiguous list of at most $k$ cells throughout $I$ has bounded
+partial products and inverses at $\ii\tau_0$. Indeed its maximal complete
+nodes number at most two per depth, from the two boundary paths.
+Split any node of size $k$ once more. The product of norm bounds is
+$\exp(O(\ell\eta))$, with bounded partial end cells. Inserting
+$\ii\delta D$ on a free interval of length $a(J)$ in the ordered series
+changes the selected product by at most $C|\delta|a e^{C|\delta|a}$.
+Its norm is at least one, so for a sufficiently small constant $c_1$,
+\begin{equation}\label{time}
+ [\tau_0-\rho,\tau_0+\rho]\subset E^+,\qquad \rho=c_1\eta/a .
+\end{equation}
+
+Independently, at \emph{every} cut of $I$, at least $\lceil k/2\rceil$
+cells are available on one side within $I$. For $1/a\le v\le U_*$
+take length $c_*/v$ on that side, $c_*=\min(1,c_0/4)$.
+Inserting $vD$ and the fixed flips of $Z$ costs at most a constant
+times $\exp(C(c_*+G_0))$ by the same ordered series.
+All partial propagators and inverses there are bounded. Integrating the
+flux gives $A_i^*DA_i\gg\norm{A_i}^2$ if the piece is on the left,
+and the transposed estimate if it is on the right. Thus
+\begin{equation}\label{one}
+ q_i(v,\tau_0)\ll1\qquad(1/a\le v\le U_*).
+\end{equation}
+The witnessing node need not touch the cut.
+
+Fix $i$ and $h\le v\le U_*$. The part with $v\ge1/a$ is covered by
+\eqref{event} and \eqref{one}. At remaining centers use the Poisson
+inequality from $2/a\le U_*$ down to $v$. The distance is in $(1/a,2/a]$,
+so the kernel is $\gg a$ on the triple interval of radius $3\rho$.
+By \eqref{one} the integral of $q_i(v,\cdot)$ there is $O(1/a)=O(\rho/\eta)$.
+Choose disjoint original intervals greedily in decreasing radius,
+maximally at each of the finitely many radii. Their triples cover the centers,
+whereas the originals lie in $E^+\cap[-H,2H]$ by \eqref{time}.
+Consequently
+\begin{equation}\label{unweighted}
+ \av{\chi_I q_i(v,\tau)}\ll s\ell^4,\qquad
+ \av{F_i}\ll s\ell^5,\qquad
+ F_i=\chi_I\left(1+\int_h^{U_*}q_i(v,\tau)\frac{\mathrm dv}{v}\right).
+\end{equation}
+Here $\log(U_*/h)=O(\ell)$. No sum over the possible locations of $i$
+has been used.
+
+\subsection{Arithmetic comparison}
+\begin{lem}\label{arithmetic}
+Let $f$ on an $m$-torus have supremum and coordinate Lipschitz constants
+bounded by fixed powers of $L$, with $m=o(Y/\ell)$. For any fixed $b>0$
+and sufficiently large fixed $A$, uniformly in real $\omega$,
+$\big|\av{(W-1)f(\tau\omega)}\big|\ll L^{-b}$.
+\end{lem}
+\begin{proof}
+Convolve in each coordinate with a Fej\'er kernel of degree $J=\lceil L^P\rceil$.
+Its normalized first absolute moment is $O(\log(2J)/J)$ by the bound
+$O(\min(J,1/(J\theta^2)))$ on $[-\pi,\pi]$. Choose $P$ so the summed
+error is $O(L^{-b-1})$. The polynomial has norm at most $L^Q$ for fixed $Q$.
+With $S_B=\sum_{j\le B}a(j)^2$, log spacing and Cauchy--Schwarz give
+$\av{|S|^2}=S_B(1+O(B^2/H))$. Group the frequencies of $W$ by reduced
+ratio $a/c$. Their coefficients are nonnegative, sum to at most $2B$,
+and the constant is $1+O(B^2/H)$. A nonconstant ratio with $r$ distinct
+prime factors in $ac$ has coefficient at most
+$2(\lambda M L^{-A/2})^r$: the sum of squares of the common multipliers
+is at most $S_B$.
+
+Call a ratio near if $|\log(a/c)+j\cdot\omega|\le H^{-1/2}$
+for some $\|j\|_\infty\le J$. Far ratios cost at most
+$4BH^{-1/2}L^Q(1+2J)^m=\fast$ by direct integration.
+Among near ratios of fixed $r\ge1$, retain at least a fraction $2^{-r}$
+by coloring primes with two colors and requiring opposite prescribed colors
+on numerator and denominator. Fix one witness per ratio.
+Since $r\le Y/(50A\ell)$, for $A\ge10$ we can take
+$k=\lfloor Y/(8(A+1)r\ell)\rfloor\ge Y/(16(A+1)r\ell)$.
+An ordered product of $k$ retained ratios has no cancellations and numerator
+and denominator at most $e^{Y/8}$. Equal witness sums imply equal products:
+their log difference is at most $2ke^{-Y/2}$, while distinct products are
+separated by at least $e^{-Y/4}$. A product determines its $kr$ prime
+occurrences and allows at most $k^{kr}$ assignments to slots.
+Taking $k$th roots bounds the original count by
+\[
+ (2k)^r(1+2kJ)^{m/k}\le L^{3r},
+\]
+since $(m/k)\log(1+2kJ)=o(r\ell)$ uniformly for fixed $A$.
+For each near ratio integrate against the \emph{whole} polynomial,
+at cost at most $L^Q$. The resulting bound is
+$2L^Q\sum_{r\ge1}L^{(3.5-A/2)r}$, sufficient on increasing $A$.
+\end{proof}
+
+For $Z$ use one extra angle per sampled relative position in its cell.
+Use differences of angles for adjacent positions and the given generators
+for total slopes. The real lengths are unchanged. Then $m=m_0+O(n+s^{-1})=o(Y/\ell)$.
+Throughout this torus \eqref{flux} is unchanged. At every intermediate
+point $1-|l|^2\gg vd$ by the last whole cell and a bounded partial
+cell, or by the initial flux in the first cell. The reverse estimate holds
+for $r$. Constant disk automorphisms preserve $|dz|/(1-|z|^2)$ and free
+contractions decrease it. Differentiating each rotation therefore costs
+at most a polynomial times $(vd)^{-1}$ in this metric. Summing polynomially
+many contributions and using $|1+lr|\gg vd$ bounds $q_i$ and its coordinate
+derivatives polynomially. The logarithm of the first-coordinate modulus
+is a sum of free growths and logs of factors $|\alpha+\beta l|$ with
+$|\alpha|-|\beta|$ bounded below for each flip or basic matrix.
+Thus $D_Z$ has the same polynomial regularity.
+On the transition set of $\chi_I$ all node norms are at most $e^\eta$.
+The tree argument bounds partial products, so differentiating each node
+also costs a polynomial. The clipped maximum is absolutely continuous
+on coordinate lines and has derivative zero almost everywhere off the
+transition. This proves the required Lipschitz bounds for $F_i$.
+Lemma~\ref{arithmetic} and \eqref{unweighted} now give
+$\av{(W+1)F_i}=2\av{F_i}+O(L^{-6})$, proving \eqref{mean}.
+
+\section{From a fixed cut to a finite measure}
+\subsection{All changed cells at once}
+At each cell end insert a jump $f_i$ with $y_i^+=y_i^-+f_i$.
+Set the initial second and final first coordinates to zero. The solution
+is unique since $U_Z\ne0$. Let $G^- f=(y_i^-)_i$, $\Dlt=\diag(D,\ldots,D)$,
+and $\HH=-\Dlt(G^-+\Id/2)$. Telescoping flux gives
+\begin{equation}\label{energy}
+ 2\Rea(f^*\HH f)=|y_1(0)|^2+|y_2(\text{end}+)|^2+
+       2v\int\norm{y}^2\dd x .
+\end{equation}
+In particular $\Rea\HH=(\HH+\HH^*)/2\ge0$.
+The diagonal block of $G^-$ is $-A_iB_i^t/(B_i^t A_i)$ by the terminal
+condition, so $\tr\Rea\HH_{ii}=q_i$. The last integral dominates
+$cd\norm{G^-f}^2$ by partial cell bounds. Comparing with the left side yields
+$\norm{G^-}+\norm{\HH}\ll(vd)^{-1}$ for $v\le U_*$.
+
+Replace cell matrices $P_i$ by $(\Id+V_i)P_i$ using another allowed
+added measure. Set $V=\diag(V_i)$. The exact identities are
+\begin{equation}\label{det}
+ U'/U=\det(\Id-G^-V),\qquad
+ (\Id-G^-V)^{-1}=\Id+(\Id+V)^{-1}G_{\rm new}^- V .
+\end{equation}
+Indeed the unconstrained pre-jump map is strictly block lower triangular,
+say $N_0$, and $G^-=N_0-AB^t/U$ by eliminating the initial first
+coordinate, with stacked column and row of the above responses.
+The new first entry is $U+B^tV(\Id-N_0V)^{-1}A$, proving the determinant
+formula. For external jumps $f$ the old coordinates obey
+$y^-=G^-(f+Vy^-)$ and $(\Id+V)y^-=G_{\rm new}^-f$, giving the inverse.
+
+Let $\delta_i$ be a large constant times the sum of old and new added
+masses in a changed cell and zero elsewhere. Bounded partial cells and
+variation of constants give $\norm{V_i}\le\delta_i$.
+With $S_\delta=\diag(\sqrt{\delta_i}\Id_2)$ write $V=S_\delta C S_\delta$,
+$\norm C\le1$. At $u=h,2h$ both the inverse in \eqref{det} and $G^-V$
+are polynomially bounded. Hence each eigenvalue $\lambda'$ of $G^-V$
+satisfies $|\log|1-\lambda'||\ll\ell|\lambda'|$, by separating
+$|\lambda'|\le1/2$ from the rest. Cyclic permutation preserves eigenvalues,
+and their absolute sum is bounded by the trace norm (apply unitary triangularization).
+Thus $|\log|U'/U||\ll\ell\norm{S_\delta G^- S_\delta}_1$.
+
+For $\mathcal B=S_\delta\HH S_\delta$ freeze $\delta$ at the time in
+question. The first Fourier coefficient of its Hermitian real part on
+the circle of radius $v/2$ centered at $v+\ii\tau$ is $v\mathcal B'/4$.
+Positivity turns the trace norm of that real part into its trace.
+The mean value property gives
+\[
+ \norm{\mathcal B'}_1\le (4/v)\sum_i\delta_i q_i(v,\tau).
+\]
+At $U_*$, $\norm{\mathcal B}_1\le\norm{\HH}\norm{S_\delta}_{\rm HS}^2
+\ll\sum_i\delta_i$. Integrating back and using
+$G^-=-\Dlt\HH-\Id/2$ gives
+\begin{equation}\label{change}
+ |D_{\rm new}-D_Z|\ll\ell\sum_i\delta_i
+ \left(1+\int_h^{U_*}q_i(v,\tau)\frac{\mathrm dv}{v}\right).
+\end{equation}
+This allows the changed list to depend on time. All responses on the
+right are computed in the fixed chain.
+
+\subsection{Sampling and bias}
+For $g>0$ and each $g_I=\gamma(I)>0$, take $n_I=\lceil n g_I/g\rceil$
+independent samples from $\gamma|_I/g_I$, each of mass $g_I/n_I$.
+Use the same sample $Z$ at every time and on both lines.
+It has at most $n+O(s^{-1})$ atoms. Let $Z^*$ retain the actual measure
+where $r_I^*\ge\eta$ and use the sample elsewhere. For fixed $Z$, in
+\eqref{change} take $\delta_i\ll p_i\chi_I$ with $p_i$ the actual plus
+sampled cell mass. Since $\sum_i p_i=2g$, \eqref{mean} gives
+\begin{equation}\label{bad}
+ \av{(W+1)|D_{Z^*}-D_Z|}\ll \ell^6 sg+O(L^{-5}).
+\end{equation}
+This is where a uniform estimate at each fixed cut suffices.
+
+On a remaining interval $I$, all partial basic products at $\ii\tau$
+are bounded by the tree argument. Inserting $uD$ and either added
+measure preserves boundedness, by the ordered series. For actual and
+sampled transfers $P,\widehat P$ there,
+\[
+ \norm{\E(\widehat P-P)}\ll g_I^2/n_I,\qquad
+ \E\norm{\widehat P-P}^2\ll g_I^2/n_I .
+\]
+Indeed the order $k$ kernel is bounded by $C^{k+1}$ with coefficient
+$g_I^k/k!$. Sampling labels with replacement gives the correct expectation
+unless labels collide, with probability at most $k(k-1)/(2n_I)$.
+Changing one sample changes the product by $O(g_I/n_I)$.
+Orthogonality of successive conditional expectation differences, entry
+by entry, bounds the variance. The squared bias is absorbed since $g$ is bounded.
+
+Condition on the other intervals and make one replacement. With $A,B^t$
+the column and row at its right end before replacement, the ratio of
+first entries is $1+w$, where
+\[
+ w=B^t(\widehat P-P)P^{-1}A/(B^tA).
+\]
+The flux over length comparable to $s$ gives
+$\norm A\norm B/|B^tA|\ll(hs)^{-1}$. The reversed replacement has the
+same bound. Hence the ratio and its reciprocal have polynomial modulus,
+so $|\log|1+w|-\Rea w|\ll\ell|w|^2$, using Taylor expansion for $|w|\le1/2$.
+The linear contribution uses the bias. Telescoping replacements at fixed time gives
+\[
+ |\E D_{Z^*}-D_\gamma|\ll
+ \ell(hs)^{-2}\sum_I g_I^2/n_I\ll\ell^3g^2/(ns^2).
+\]
+The absolute value is outside the expectation. Apply Lemma~\ref{arithmetic}
+to $D_Z$ for each sample, use \eqref{bad}, and use $\av{|W-1|}\le2$
+for the bias. This proves \eqref{mass}, with $g=0$ immediate.
+No torus comparison was applied to $Z^*$.
+
+\section{The restricted exclusion}
+\subsection{The upper bound in physical coordinates}
+Write $D_C=h|C|+\log|U_C(h+\ii t)|-\log|U_C(2h+\ii t)|$
+for a physical segment. On the selected segment in Theorem~\ref{physical}
+we have $(\sup w+\mathrm{TV}(w))/T=\fast$.
+On any background subinterval $[a,b]$ of length at most $L$, put
+$\Phi=u(b-a)+\ii\int_a^b\sqrt{t^2-w^2}\dd v$. Uniformly for $h\le u\le2h$,
+\begin{equation}\label{bg}
+ e^{-\Phi}P_w=\diag(1,e^{-2\Phi})+\fast .
+\end{equation}
+For a constant step the eigenvalues are $\pm k$ with
+$k=\sqrt{(u+\ii t)^2+w^2}$ near $u+\ii t$. The eigenvectors are
+$(1,e)^t,(-e,1)^t$ with $e=w/(u+\ii t+k)$. Their matrix differs from
+identity by $O(\sup w/T)$ and varies by $O(\mathrm{TV}(w)/T)$.
+Also $k=u+\ii\sqrt{t^2-w^2}+O(u(\sup w/T)^2)$ by differentiation in $u$.
+After removing the growing scalar, the intervening basis changes thus
+cost $\fast$ in total by the product bound $\prod(1+x_i)\le e^{\sum x_i}$.
+Step approximation in $L^1$ at fixed $T$ proves \eqref{bg} for bounded variation.
+
+In one group $H\epsilon=\fast$ since $x^3\ge L^{1.05}$. Freeze each
+basic layer without background at $\ii T$, removing the free rotations
+to and from its center. This gives $H_i$ as in \eqref{cells} with
+$\norm{H_i-\Id}\le e^b-1$ by the ordered interaction series.
+The neglected background mass and the change across the window cost
+$O(\epsilon(\sup w+H+1)e^{O(b)})=\fast$ there. The possibly large
+$T\epsilon$ has been retained. Use \eqref{bg} on each free subinterval.
+Linearizing its imaginary phase at $T$ costs $O(LH^2/T)=\fast$.
+The fixed angle is its value at $T$ and the slope is the integral
+in \eqref{slope} over that subinterval. Extend to the nominal full cell
+by free propagation through the tiny end pieces. At the actual boundaries
+shifted left by $\epsilon$, the opposite diagonal rotations of angle
+$T\epsilon$ cancel at joins and preserve the end modulus.
+Rescale all slopes inside each nominal cell by the common positive factor
+that makes the total $a_{i+1}=\beta_i\cdot\Omega$ of \eqref{slope}.
+The resulting phase error is $\fast$. Using these lengths also for real
+growth costs $O(d(\sup w/T)^2)+H^{-1}\fast$ per cell.
+
+The ordered series in the extra mass propagates uniform subinterval errors
+at cost $O((1+g_x)e^{C g_x})$ per cell. Cell partial transfers remain
+bounded on both sides of the comparison, by the same argument using
+\eqref{bg}. Each actual cell has length $d$ and satisfies the analogue of
+\eqref{flux}. Replacing one cell at a time therefore costs at most a
+polynomial factor $O(1/(hd))$ per absolute matrix error in the log modulus,
+by the two-way ratio argument above. Thus \eqref{mass} applies to the
+physical group statistic $D_x$ up to $\fast$.
+
+Its ordinary mean is $\fast$. To see this, divide the physical group
+into $O(1+Nb+g_x)$ pieces of small bounded non-background mass, splitting
+atoms if needed. On each piece \eqref{bg} and the ordered series put the
+ratio of the first entry to the background first entry within $1/2$ of
+one, for sufficiently small mass. Each join contributes a factor $1+lr$
+in the right half-plane, for both chains. Summing principal logarithms gives
+a holomorphic branch of $\log(U_x/U_w)$ with imaginary part
+$O(1+Nb+g_x)$ on the rectangle. Integrating the Cauchy--Riemann equations
+bounds the mean difference of real logs by $O(h(1+Nb+g_x)/H)$.
+The background contribution is $\fast$ by \eqref{bg}.
+
+Successive groups are separated by $\gg L^{0.07}$.
+Between them the normalized transmission in \eqref{bg} in the second
+coordinate is $O(e^{-c h L^{0.07}})+\fast$. Thus the join errors sum
+to $\fast$: after adjoining a background interval the first coordinate
+changes by the removed scalar times $1+\fast$ and the new ratio is $\fast$
+for every incoming ratio of modulus at most one. End intervals alone also
+cost $\fast$. For the single selected segment $C$ we conclude
+\begin{equation}\label{upper}
+ |\av{WD_C}|\le\sum_x|\av{WD_x}|+\fast
+ \ll \ell^3 L^{0.70-0.94+0.60}+\ell^6L^{0.75-0.30}+o(1)=o(M).
+\end{equation}
+Here $\sum_xg_x^2\ll L^{0.70}$ and $\sum_xg_x\ll L^{0.75}$.
+
+\subsection{Why equality forces a positive mean}
+We include the lower bound to make the assumptions on the limiting product
+explicit. The free transform on a finite segment is even, entire of
+exponential type and zero-free in $\Rea z>0$. Indeed for input $(1,1)^t$
+the flux becomes strictly positive on positive length, so the sum of
+the output coordinates cannot vanish. Zero length gives the constant one.
+By evenness all zeros are imaginary. Pairing opposite zeros in Hadamard
+factorization gives $\Rea(G_C'/G_C)\ge0$ there, since each reciprocal
+of $z\pm\ii\gamma$ has positive real part. The same zero restriction
+passes to $G$ by Hurwitz's theorem and $G(0)=1$.
+
+A join of first entries has multiplier $1+lr$, and the conversion to a
+free boundary has multiplier
+\[
+ \frac{G_C}{e^{-\kappa(C)}U_C}
+ =\tfrac12(1+P_{12}/U_C)
+ \left(1+\frac{P_{21}+P_{22}}{P_{11}+P_{12}}\right).
+\]
+Each parenthesis has positive real part. Its principal log has bounded
+imaginary part, so the harmonic gradient estimate on a disk of radius
+$u/2$ bounds the log derivative by $O(1/u)$. Thus each operation costs
+$O(1)$ in the difference of the real logs. Cut at the two ends of $C$,
+convert complements to free boundaries, and use their nonnegative
+increments from $h$ to $2h$. Passage to the exhaustion gives
+\[
+ D_C\ge h|C|-\log|G(2h+\ii t)/G(h+\ii t)|-O(1).
+\]
+Suppose $G=F$. The zero restriction then applies to the completed zeta
+function. Stirling's formula gives
+\begin{equation}\label{lower}
+ D_C\ge h(|C|-L/2)+Z(t)-O(1),\qquad
+ Z(t)=\log\left|\frac{\zeta(1/2+h+\ii t)}{\zeta(1/2+2h+\ii t)}\right|.
+\end{equation}
+In this subsection $\zeta$ denotes the Riemann zeta function.
+The missing length costs $O(h(L^{0.35}+\ell^4))=o(M)$.
+
+Here are details of the prime calculation. Put $X=H^{1/40}$ and
+$z_0=1/2+u+\ii t$ with $u=h,2h$. On the zero restriction just deduced,
+Mellin inversion gives uniformly
+\[
+ \log\zeta(z_0)=\sum_{2\le m\le X^2}
+ \frac{\Lambda(m)e^{-m/X}}{m^{z_0}\log m}+o(1).
+\]
+Indeed integrate $\log\zeta(z_0+w)\Gamma(w)X^w$ on $\Rea w=2$
+with factor $1/(2\pi\ii)$, truncate at $|\Im w|=L^2$ and move to
+$\Rea w=-u/2$. Only the gamma pole at zero contributes.
+At ordinates in the rectangle use disks centered at $2+\ii v$ with
+radii $3/2-u/4$ and $3/2-u/2$. The larger disk misses the zeros and
+pole. Euler summation up to $\lfloor T^2\rfloor$ gives
+$|\zeta|\le T^{O(1)}$ there (the remainder is
+$O(|z|T^{-2\Rea z}/\Rea z)$). Borel--Carath\'eodory applied to the log
+from the right gives $O(L/u)$ on the smaller disk. Absolute convergence
+covers $\Rea z\ge2$. Stirling gives exponentially small horizontal and
+tail errors, and $O(Lu^{-2}X^{-u/2})=o(1)$ on the new line.
+The sum past $X^2$ is negligible.
+
+With $f(v)=e^{-v}-e^{-2v}$ the prime powers of degree at least two
+cost $O(1+\log\log X)=O(\ell)$, giving
+\[
+ Z(t)=\Rea\sum_{p\le X^2}e^{-p/X}f(h\log p)p^{\ii t}/\sqrt p+O(\ell).
+\]
+In the product with $W$ the off-diagonal logarithms $\log(pm/j)$
+have modulus at least $1/(BX^2)$. Since the weight coefficient sum
+is at most $2B$, they cost $O(B^2X^3/H)=o(1)$.
+For each prime in the band the diagonal coefficient before the
+$1+O(B^2/H)$ normalization is
+\[
+ \frac{a(p)}{S_B}\sum_{\substack{m\le B/p\\p\nmid m}}a(m)^2\ge a(p)/2 .
+\]
+Indeed under the full probability proportional to $a(m)^2$ without
+truncation the inclusion probabilities are $a(p)^2/(1+a(p)^2)=o(1)$.
+The prime number theorem gives $\E\log m\ll_A\lambda^2 M^2\ell$.
+Markov's inequality with $\lambda$ small makes the omitted tail
+probability less than $1/4$. The full normalizing sum dominates $S_B$.
+Finally $\sum_{p\text{ in band}} f(h\log p)/p\to
+\int_A^{A+1}f(v)\dd v/v>0$ by partial summation.
+We have $p/X=o(1)$ on the band and $\ell=o(M)$, whence
+$\av{WZ}\ge c_A M$ for some $c_A>0$. This contradicts \eqref{upper}
+via \eqref{lower}. The approximation assertion follows by the identity
+theorem on passing to the specified subsequence. This proves
+Theorem~\ref{physical}.
+
+\paragraph{Scope and reproducibility.}
+The proof uses no zero hypothesis as an input. Neither the grid nor
+\eqref{slope} is deduced for arbitrary limits.
+The \href{https://github.com/serabing-hash/theta-weighted-certificate/tree/main/ising-green-20261223}{companion package}
+contains a comparison with prior work, finite tests and expected output.
+They check selected identities, including the growth in \eqref{counter}.
+They cannot certify the limiting estimates.
+AI assistance was used for mathematical development, drafting and computational
+checks. This preprint has not undergone independent external peer review.
+Original text and accompanying original materials are licensed under
+\href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
