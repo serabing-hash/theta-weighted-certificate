@@ -1,0 +1,28 @@
+{
+  "N": 9,
+  "P": 4096,
+  "T": 512,
+  "X": 9,
+  "checks": [
+    "complex_projection",
+    "divisor_sum",
+    "exit_root",
+    "fourier_trace",
+    "ordered_flow",
+    "reduced_ratios",
+    "window_multiplicity"
+  ],
+  "mean_window_energy": 2.77284696,
+  "samples": 163,
+  "tolerance": 1e-09,
+  "windows": 155
+}
+Maximum scaled residuals
+complex_projection       1.266e-15
+divisor_sum              0.000e+00
+exit_root                5.551e-15
+fourier_trace            2.351e-16
+ordered_flow             1.181e-14
+reduced_ratios           1.378e-13
+window_multiplicity      2.911e-16
+PASS (finite identities only)
