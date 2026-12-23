@@ -1,0 +1,19 @@
+{
+  "N": 9,
+  "P": 4096,
+  "T": 512,
+  "X": 9,
+  "checks": [
+    "complex_projection",
+    "divisor_sum",
+    "exit_root",
+    "fourier_trace",
+    "ordered_flow",
+    "reduced_ratios",
+    "window_multiplicity"
+  ],
+  "mean_window_energy": 2.77284696,
+  "samples": 163,
+  "tolerance": 1e-09,
+  "windows": 155
+}
