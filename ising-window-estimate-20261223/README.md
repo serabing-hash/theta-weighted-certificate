@@ -2,6 +2,10 @@
 
 Jongmin Choi · Reproducibility materials · 23 December 2026
 
+[Published preprint, version 1.0](https://doi.org/10.5281/zenodo.25559774) · [Original materials cited in the paper](https://github.com/serabing-hash/theta-weighted-certificate/tree/2baa15887195adf35a4cfc4a4301308df522f11f/ising-window-estimate-20261223)
+
+The post-publication update adds the DOI to this guide and refreshes the manifest. The code and test data are unchanged.
+
 ## Run from this directory
 
 Save the files together or check out this repository and enter
